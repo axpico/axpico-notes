@@ -4,107 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "572a799415067559",
+        "id": "920d3fa906c67036",
         "type": "tabs",
         "children": [
           {
-            "id": "3bfb28ecd89710eb",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-23 08.02.27.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-23 08.02.27.excalidraw"
-            }
-          },
-          {
-            "id": "30e18f1cdd85f70c",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-25 10.27.25.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-25 10.27.25.excalidraw"
-            }
-          },
-          {
-            "id": "07ee693468d6a203",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-25 15.31.24.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-25 15.31.24.excalidraw"
-            }
-          },
-          {
-            "id": "80a1905cf916bb17",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale"
-            }
-          },
-          {
-            "id": "6a3a6a30a188c661",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12bis Forme quadratiche.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "12bis Forme quadratiche"
-            }
-          },
-          {
-            "id": "33fe292bebedce18",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12tres Criterio di Sylvester.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "12tres Criterio di Sylvester"
-            }
-          },
-          {
-            "id": "a8013b7804808aa3",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale"
-            }
-          },
-          {
-            "id": "1e8938da579bbcce",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-27 15.13.33.excalidraw"
-            }
-          },
-          {
-            "id": "f28d44e18912229c",
+            "id": "75e6caa9cb8c10ea",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -113,8 +17,7 @@
               "title": "New tab"
             }
           }
-        ],
-        "currentTab": 7
+        ]
       }
     ],
     "direction": "vertical"
@@ -361,10 +264,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "1e8938da579bbcce",
+  "active": "75e6caa9cb8c10ea",
   "lastOpenFiles": [
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale.pdf",
     "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md",
+    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale.pdf",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12tres Criterio di Sylvester.pdf",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12bis Forme quadratiche.pdf",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf",

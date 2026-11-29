@@ -137,7 +137,11 @@ $$Q^TQ=I.$$
 > [!warning] Nome ingannevole
 > "Matrice ortogonale" vuol dire colonne **ortonormali**, non solo ortogonali. $\begin{bmatrix}2&0\\0&1\end{bmatrix}$ ha colonne perpendicolari ma **non** è ortogonale: $Q^TQ=\mathrm{diag}(4,1)\ne I$.
 
-Geometricamente una matrice ortogonale è una rotazione o una riflessione: non cambia lunghezze né angoli.
+**Interpretazione (p. 13).** $Q=[\underline u_1|\dots|\underline u_n]$ è la **matrice di passaggio dalla base canonica alla base ortonormale** $\mathcal B=\{\underline u_1,\dots,\underline u_n\}$ (vedi [[Cambio di base e matrice di passaggio]]). Per questo cambiare base verso una base ortonormale costa poco: l'inversa della matrice di passaggio è solo la trasposta.
+
+Notazione: $\delta_{ij}$ è il **simbolo di Kronecker** ($\delta_{ij}=1$ se $i=j$, $0$ altrimenti), quindi $I=[\delta_{ij}]$.
+
+Geometricamente una matrice ortogonale **non cambia lunghezze né angoli** (è un'isometria). Da Binet, $\det Q=\pm1$: $+1$ per le rotazioni, $-1$ quando c'è una riflessione. Questo si vede in dettaglio nella Lezione 14: [[Isometrie, orientazione, complemento ortogonale e prodotto vettoriale]].
 
 ## 6. Diagonalizzazione ortogonale (pp. 17–26)
 
@@ -149,6 +153,14 @@ Geometricamente una matrice ortogonale è una rotazione o una riflessione: non c
 $$\langle\underline v,\underline w\rangle=\sum_{i,j}b_ic_j\langle\underline u_i,\underline u_j\rangle=\sum_i b_ic_i=\langle\underline b,\underline c\rangle.$$
   Con una base non ortonormale questo fallirebbe. Ecco perché si fissa una base ortonormale.
 - Quindi basta studiare matrici $A$ $n\times n$ con il prodotto scalare standard.
+
+**Dalla mappa alla matrice (pp. 23–25).** Questo è il passaggio che giustifica la definizione qui sotto.
+1. Sia $L:\mathbb R^n\to\mathbb R^n$, $L(\underline x)=A\underline x$ (teorema di rappresentazione).
+2. Supponi che esista una base **ortogonale** $\{\underline v_1,\dots,\underline v_n\}$ di autovettori. Con $S=[\underline v_1|\dots|\underline v_n]$ hai $S^{-1}AS$ diagonale (diagonalizzazione normale).
+3. Normalizza: $\underline u_i=\underline v_i/\|\underline v_i\|$. Un multiplo non nullo di un autovettore è ancora autovettore, quindi la base resta di autovettori, ma ora è **ortonormale**.
+4. La nuova matrice di passaggio $Q=[\underline u_1|\dots|\underline u_n]$ è ortogonale (§5), quindi $Q^{-1}=Q^T$ e $Q^TAQ$ è diagonale.
+
+In breve: **trovare $Q$ ortogonale con $A=QDQ^T$ equivale a trovare una base ortonormale di autovettori** ($A\underline u_i=\lambda_i\underline u_i$, $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$).
 
 **Definizione.** $A$ reale quadrata è **ortogonalmente diagonalizzabile** se esiste $Q$ ortogonale tale che
 $$Q^TAQ=D\ \text{diagonale}\qquad\Longleftrightarrow\qquad A=QDQ^T.$$
@@ -163,9 +175,9 @@ Rispetto alla diagonalizzazione normale ($S^{-1}AS=D$): ora la matrice di passag
 - $\begin{bmatrix}1&0&4\\0&2&5\\4&5&3\end{bmatrix}$ è simmetrica.
 - $\begin{bmatrix}0&-1\\1&1\end{bmatrix}$ non lo è.
 
-**Teorema spettrale.** Una matrice reale quadrata $A$ è ortogonalmente diagonalizzabile $\iff$ $A$ è **simmetrica**.
+**Teorema 1 (teorema spettrale, pp. 28–29).** Una matrice reale quadrata $A$ è ortogonalmente diagonalizzabile $\iff$ $A$ è **simmetrica**.
 
-**Dimostrazione di $\Rightarrow$ (quella facile, in programma).** Se $A=QDQ^T$:
+**Dimostrazione di $\Rightarrow$ (l'unico verso dimostrato nel PDF, pp. 27–28).** Se $A=QDQ^T$:
 $$A^T=(QDQ^T)^T=(Q^T)^TD^TQ^T=QDQ^T=A,$$
 perché $D$ diagonale ha $D^T=D$. Il verso $\Leftarrow$ è enunciato senza dimostrazione.
 
@@ -175,6 +187,7 @@ perché $D$ diagonale ha $D^T=D$. Il verso $\Leftarrow$ è enunciato senza dimos
 
 **Dimostrazione di 2.** Prima un lemma valido per ogni $A$:
 $$\langle A\underline x,\underline y\rangle=(A\underline x)^T\underline y=\underline x^TA^T\underline y=\langle\underline x,A^T\underline y\rangle.$$
+(Il PDF, p. 30, la scrive come $\langle A\underline x,\underline y\rangle=\langle A^T\underline y,\underline x\rangle$: è la stessa cosa, perché il prodotto scalare è simmetrico. Il passo chiave è che uno scalare è uguale al proprio trasposto: $\underline y^T(A\underline x)=(A\underline x)^T\underline y$.)
 Sia $A=A^T$, $A\underline v=\lambda_1\underline v$, $A\underline w=\lambda_2\underline w$, $\lambda_1\ne\lambda_2$. Calcolo $\langle A\underline v,\underline w\rangle$ in due modi:
 - direttamente: $\langle\lambda_1\underline v,\underline w\rangle=\lambda_1\langle\underline v,\underline w\rangle$;
 - spostando $A$ (lemma, $A^T=A$): $\langle\underline v,A\underline w\rangle=\lambda_2\langle\underline v,\underline w\rangle$.
@@ -199,7 +212,7 @@ Quindi $(\lambda_1-\lambda_2)\langle\underline v,\underline w\rangle=0$. Siccome
 > [!warning] Errore tipico
 > Applicare Gram-Schmidt a **tutti** gli autovettori insieme, mescolando autospazi diversi. I vettori risultanti sono ortogonali ma **non sono più autovettori**. Gram-Schmidt va fatto **dentro** ogni autospazio separatamente.
 
-## 9. Esempio 1 — autovalori semplici (pp. 32–38)
+## 9. Esempio 1 — autovalori semplici (pp. 31–38)
 
 $L(x,y,z)=(x+y,\ x+y,\ 3z)$. Matrice: $A=\begin{bmatrix}1&1&0\\1&1&0\\0&0&3\end{bmatrix}$, simmetrica, quindi ortogonalmente diagonalizzabile.
 
@@ -242,8 +255,15 @@ $$Q=\begin{bmatrix}0&-\frac{\sqrt2}2&\frac{\sqrt2}2\\[2pt]1&0&0\\[2pt]0&\frac{\s
 
 Base ortonormale di autovettori di $A=\begin{bmatrix}2&-1&-1\\-1&2&1\\-1&1&2\end{bmatrix}$ (simmetrica, quindi esiste).
 
-**Autovalori.** Con $R_3\to R_3-R_2$, raccogliendo $(1-\lambda)$ e semplificando:
+**Autovalori (pp. 49–50), passo per passo.**
+$$\det(A-\lambda I)=\begin{vmatrix}2-\lambda&-1&-1\\-1&2-\lambda&1\\-1&1&2-\lambda\end{vmatrix}$$
+1. $R_3\to R_3-R_2$: la riga 3 diventa $(0,\ \lambda-1,\ 1-\lambda)$.
+2. Raccogli $(1-\lambda)$ dalla riga 3, che diventa $(0,-1,1)$.
+3. $R_1\to R_1+R_3$ e $R_2\to R_2-R_3$ (servono a creare zeri nella 3ª colonna):
+$$(1-\lambda)\begin{vmatrix}2-\lambda&-2&0\\-1&3-\lambda&0\\0&-1&1\end{vmatrix}.$$
+4. Sviluppo lungo la 3ª colonna:
 $$\det(A-\lambda I)=(1-\lambda)\begin{vmatrix}2-\lambda&-2\\-1&3-\lambda\end{vmatrix}=(1-\lambda)(\lambda^2-5\lambda+4)=(1-\lambda)^2(4-\lambda).$$
+(Controllo: $(2-\lambda)(3-\lambda)-2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$.)
 $\lambda=1$ doppio, $\lambda=4$ semplice.
 
 **$\lambda=1$.** $A-I=\begin{bmatrix}1&-1&-1\\-1&1&1\\-1&1&1\end{bmatrix}$ si riduce a una sola equazione $x-y-z=0$.
@@ -253,9 +273,10 @@ Base: $\underline v_1=(1,1,0)$, $\underline v_2=(1,0,1)$. **Non ortogonale**: $\
 $$\underline w_1=(1,1,0),\qquad\underline w_2=(1,0,1)-\tfrac12(1,1,0)=\left(\tfrac12,-\tfrac12,1\right).$$
 Verifica: $\tfrac12-\tfrac12+0=0$ ✓. $\underline w_2$ sta ancora in $W_1$: $\tfrac12+\tfrac12-1=0$ ✓.
 $$\underline u_1=\tfrac1{\sqrt2}(1,1,0),\qquad\underline u_2=\tfrac{1}{\sqrt{3/2}}\left(\tfrac12,-\tfrac12,1\right)=\tfrac1{\sqrt6}(1,-1,2).$$
+Forma razionalizzata (come nel PDF, p. 54): $\underline u_1=\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2,0\right)$, $\underline u_2=\left(\tfrac{\sqrt6}6,-\tfrac{\sqrt6}6,\tfrac{\sqrt6}3\right)$.
 
 **$\lambda=4$ senza sistema.** Normale del piano $x-y-z=0$: $W_4=\mathrm{span}\{(1,-1,-1)\}$.
-Verifica: $A(1,-1,-1)^T=(4,-4,-4)^T$ ✓. Normalizzato: $\underline u_3=\tfrac1{\sqrt3}(1,-1,-1)$.
+Verifica: $A(1,-1,-1)^T=(4,-4,-4)^T$ ✓. Normalizzato: $\underline u_3=\tfrac1{\sqrt3}(1,-1,-1)=\left(\tfrac{\sqrt3}3,-\tfrac{\sqrt3}3,-\tfrac{\sqrt3}3\right)$. $W_4$ ha dimensione 1: ogni sua base è automaticamente ortogonale.
 
 **Risultato.** $\{\underline u_1,\underline u_2,\underline u_3\}$ è base ortonormale di autovettori. Con $Q=[\underline u_1|\underline u_2|\underline u_3]$ si ha $D=\mathrm{diag}(1,1,4)$ (la slide si ferma alla base).
 

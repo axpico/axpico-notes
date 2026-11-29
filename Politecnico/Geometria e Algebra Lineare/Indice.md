@@ -66,7 +66,7 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
     - Esercizi: [[Autovalori e autospazi — Esercizi svolti|Autovalori e autospazi — Esercizi svolti]] (include esercitazione 11-11)
     - HTML interattivo: [[Lezione 10 — Autovalori, autovettori e autospazi.html|Lezione 10 parte 1 (definizioni, Teorema 1, lab 2×2, esempi, quiz)]]
 29. [[Criterio di diagonalizzabilità e invarianza del polinomio caratteristico|Criterio di diagonalizzabilità e invarianza del polinomio caratteristico]] (parte 2)
-    - Esercizi: [[Diagonalizzazione — Esercizi svolti|Diagonalizzazione — Esercizi svolti]] (include esercizi con parametro, potenze, EDO)
+    - Esercizi: [[Diagonalizzazione — Esercizi svolti|Diagonalizzazione — Esercizi svolti]] (include esercizi con parametro, potenze, EDO, esercitazione 25/11)
     - HTML interattivo: [[Lezione 10 parte 2 — Criterio di diagonalizzabilità.html|Lezione 10 parte 2 (criterio, diagonalizzatore 2×2, Fibonacci, similitudine, e^{tA}, quiz)]]
 
 ## 10. Prodotti scalari (Lezione 11)
@@ -74,6 +74,12 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 
 ## 11. Gram-Schmidt e teorema spettrale (Lezione 12)
 31. [[Gram-Schmidt, matrici ortogonali e teorema spettrale|Gram-Schmidt, matrici ortogonali e teorema spettrale]] (proiezione su sottospazi, Gram-Schmidt, matrici ortogonali, diagonalizzazione ortogonale, matrici simmetriche)
+
+## 12. Forme quadratiche (Lezioni 12bis–12tres)
+32. [[Forme quadratiche e criterio di Sylvester|Forme quadratiche e criterio di Sylvester]] (matrice associata, segno, Teorema 4 sugli autovalori, caso 2×2, hessiana, minori di testa, semidefinite)
+
+## 13. Isometrie e complemento ortogonale (Lezione 14)
+33. [[Isometrie, orientazione, complemento ortogonale e prodotto vettoriale|Isometrie, orientazione, complemento ortogonale e prodotto vettoriale]] (isometrie = matrici ortogonali, det ±1, orientazione di basi, $W^\perp$, prodotto vettoriale)
 
 ## Video
 - [[GAL3-1 Nucleo e immagine.mp4|GAL3-1 Nucleo e immagine]]

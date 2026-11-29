@@ -49,6 +49,9 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
 16. [[Teoremi di Rolle e Lagrange, monotonia|Teoremi di Rolle e Lagrange, monotonia]] (18/11: max/min su [a,b], Rolle, Lagrange, test di monotonia, punti critici, limite della derivata)
     - Esercizi: [[Derivate — Esercizi|Derivate — Esercizi]] (esercitazione 20/11)
     - Dimostrazioni: [[5.6 Teorema di Rolle (★)|5.6]] · [[5.7 Teorema di Lagrange (★)|5.7]] · [[5.8 Test di monotonia e funzioni costanti (★)|5.8]] · [[5.9 Natura dei punti stazionari (★★)|5.9]] · [[5.10 Limite della derivata e derivabilità (★★)|5.10]]
+17. [[Derivate successive, convessità e studio di funzione|Derivate successive, convessità e studio di funzione]] (23/11: derivabilità a tratti, derivata seconda, convessità, criteri 1° e 2° ordine, flessi, schema dello studio di funzione)
+    - Esercizi: [[Convessità e studio di funzione — Esercizi|Convessità e studio di funzione — Esercizi]] (23/11 + esercitazione 25/11)
+18. [[Teorema di de L'Hôpital e formula di Taylor|Teorema di de L'Hôpital e formula di Taylor]] (27/11: de L'Hôpital, forme indeterminate, Taylor con resto di Peano e Lagrange, sviluppi di Mac-Laurin, limiti con Taylor)
 
 ## HTML
 - [[1 - Successioni.html|1 - Successioni]]

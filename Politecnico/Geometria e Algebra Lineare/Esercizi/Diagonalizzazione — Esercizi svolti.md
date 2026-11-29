@@ -116,5 +116,111 @@ Verifica: $y_1'=e^t\cos2t-2e^t\sin2t=y_1-y_2$ ✓.
 
 ---
 
+## Parte C — Esercitazione del 25/11
+
+Fonte: appunti a mano [[Drawing 2026-11-25 15.31.24.excalidraw|esercitazione del 25/11]]. Ho corretto o completato i punti segnati con ⚠.
+
+### C0. Richiami usati nell'esercitazione
+- $A\sim B$ ($A$ **simile** a $B$) $\iff$ esiste $P$ con $\det P\ne0$ e $P^{-1}AP=B$.
+- $A$ diagonalizzabile $\iff$ $A\sim\Delta$, con $\Delta$ diagonale.
+- $A-\lambda I$ = **matrice caratteristica**; $\chi(\lambda)=\det(A-\lambda I)$ = **polinomio caratteristico**; $\chi(\lambda)=0$ = **equazione caratteristica**. Le sue radici sono gli autovalori, e il loro insieme è lo **spettro** $\mathrm{spec}\,A$.
+- $\det A=\prod\lambda_i$ e $\mathrm{tr}A=\sum\lambda_i$.
+- $\bar\lambda$ è **regolare** $\iff$ $m_a(\bar\lambda)=m_g(\bar\lambda)$, dove $m_g(\bar\lambda)=n-\mathrm{rk}(A-\bar\lambda I)$. $A$ è diagonalizzabile $\iff$ tutti gli autovalori sono regolari. Gli autovalori semplici sono sempre regolari.
+
+**Simili o no? I tre casi.**
+1. $A$ e $B$ entrambe diagonalizzabili **con gli stessi autovalori** (contati con molteplicità) ⇒ $A\sim\Delta\sim B$, quindi $A\sim B$ (la similitudine è transitiva). ⚠ Negli appunti manca "con gli stessi autovalori": senza, è falso. Esempio: $\mathrm{diag}(1,2)\not\sim\mathrm{diag}(1,3)$.
+2. Una diagonalizzabile e l'altra no ⇒ $A\not\sim B$. Se fossero simili, anche l'altra sarebbe simile a $\Delta$.
+3. Nessuna delle due diagonalizzabile ⇒ **nessuna conclusione immediata**. Si controllano le condizioni necessarie: stesso $\chi$ (quindi stessi $\det$, $\mathrm{tr}$, autovalori) e stesso $\mathrm{rk}(A-\lambda I)$ per ogni autovalore. Se una di queste fallisce, non sono simili.
+
+### C1. Polinomio caratteristico di una 2×2
+$A=\begin{bmatrix}2&1\\3&5\end{bmatrix}$: $\chi(\lambda)=(2-\lambda)(5-\lambda)-3=\lambda^2-7\lambda+7$.
+Scorciatoia per le $2\times2$: $\chi(\lambda)=\lambda^2-(\mathrm{tr}A)\lambda+\det A=\lambda^2-7\lambda+(10-3)$ ✓.
+
+### C2. Spettro da informazioni indirette ($A\in M_2(\mathbb R)$)
+**(a)** $|A-2I|=|A-I|=0$. Allora $\chi(2)=\chi(1)=0$, e un polinomio di grado 2 ha al massimo 2 radici: $\mathrm{spec}\,A=\{1,2\}$.
+
+**(b)** $|I-A|=4$ e $|4I-A|=1$. Trova $\mathrm{spec}\,A$.
+> [!success]- Soluzione
+> Usa $|\alpha M|=\alpha^n|M|$ con $\alpha=-1$, $n=2$: $|I-A|=(-1)^2|A-I|$. Quindi $\chi(1)=4$ e $\chi(4)=1$.
+> Per $n=2$, $\chi(\lambda)=\lambda^2+p\lambda+q$:
+> $$\begin{cases}1+p+q=4\\16+4p+q=1\end{cases}\Rightarrow 3p=-18,\quad p=-6,\quad q=9.$$
+> $\chi(\lambda)=\lambda^2-6\lambda+9=(\lambda-3)^2$, quindi $\mathrm{spec}\,A=\{3,3\}$: autovalore $3$ con $m_a=2$.
+> Diagonalizzabile? Solo se $m_g(3)=2$, cioè $A-3I=0$, cioè $A=3I$. Con i soli dati non si può dire.
+
+### C3. Endomorfismo con $f^2+f=0$
+Se $f\in\mathrm{End}(V)$ e $f^2+f=0$ (cioè $f(f(\underline v))+f(\underline v)=\underline0$ per ogni $\underline v$), allora $\mathrm{spec}\,f\subseteq\{0,-1\}$.
+
+*Dim.* Sia $f(\bar{\underline v})=\bar\lambda\bar{\underline v}$ con $\bar{\underline v}\ne\underline0$. Allora
+$$\underline0=(f^2+f)(\bar{\underline v})=f(\bar\lambda\bar{\underline v})+\bar\lambda\bar{\underline v}=\bar\lambda^2\bar{\underline v}+\bar\lambda\bar{\underline v}=\bar\lambda(\bar\lambda+1)\bar{\underline v}.$$
+Siccome $\bar{\underline v}\ne\underline0$: $\bar\lambda(\bar\lambda+1)=0$, cioè $\bar\lambda=0$ oppure $\bar\lambda=-1$. $\blacksquare$
+
+> [!tip] Schema generale
+> Se $p(f)=0$ per un polinomio $p$, ogni autovalore soddisfa $p(\lambda)=0$. Esempi: $f^2=f$ (proiezione) dà $\lambda\in\{0,1\}$; $f^2=\mathrm{id}$ (involuzione) dà $\lambda\in\{1,-1\}$.
+
+### C4. Esercizio completo 3×3
+$A=\begin{bmatrix}0&6&0\\1&0&1\\1&0&1\end{bmatrix}$. (i) $\mathrm{spec}\,A$; (ii) autospazi; (iii) $A$ è diagonalizzabile?
+
+> [!success]- Soluzione
+> **(i)** Sviluppo lungo la prima riga:
+> $$\chi(\lambda)=-\lambda\begin{vmatrix}-\lambda&1\\0&1-\lambda\end{vmatrix}-6\begin{vmatrix}1&1\\1&1-\lambda\end{vmatrix}=\lambda^2(1-\lambda)+6\lambda=-\lambda(\lambda^2-\lambda-6)=-\lambda(\lambda-3)(\lambda+2).$$
+> $\mathrm{spec}\,A=\{0,3,-2\}$. Controllo: $\mathrm{tr}A=1=0+3-2$ ✓, $\det A=0$ ✓ (due righe uguali).
+>
+> **(iii)** Tre autovalori distinti, tutti semplici e quindi regolari: **sì**.
+>
+> **(ii)**
+> - $\lambda=0$: $6y=0$, $x+z=0$, quindi $E_0=\langle(-1,0,1)\rangle$.
+> - $\lambda=3$: $-3x+6y=0$, $x-2z=0$, quindi $x=2y$, $z=y$, e $E_3=\langle(2,1,1)\rangle$.
+> - $\lambda=-2$: $2x+6y=0$, $x+3z=0$, quindi $x=-3y$, $z=y$, e $E_{-2}=\langle(-3,1,1)\rangle$. (⚠ negli appunti è scritto $E_2$.)
+>
+> Con $P=\begin{bmatrix}-1&-3&2\\0&1&1\\1&1&1\end{bmatrix}$ (colonne nell'ordine $E_0,E_{-2},E_3$) si ha $P^{-1}AP=\Delta=\mathrm{diag}(0,-2,3)$.
+> Il diagramma del cambio di base: $(\mathbb R^3,e)\xrightarrow{A}(\mathbb R^3,e)$ in alto, $(\mathbb R^3,\mathcal B)\xrightarrow{\Delta}(\mathbb R^3,\mathcal B)$ in basso, collegati da $P$ e $P^{-1}$. Quindi $\Delta=P^{-1}AP$.
+
+### C5. Diagonalizzabilità con parametro
+$A=\begin{bmatrix}-5&0&6\\k&1&-3\\-9&0&10\end{bmatrix}$, $k\in\mathbb R$. (i) autovalori; (ii) per quali $k$ è diagonalizzabile; (iii) $P$ con $P^{-1}AP=\Delta$.
+
+> [!success]- Soluzione
+> **(i)** La seconda colonna ha un solo elemento non nullo: sviluppo lungo di essa.
+> $$\chi(\lambda)=(1-\lambda)\begin{vmatrix}-5-\lambda&6\\-9&10-\lambda\end{vmatrix}=(1-\lambda)(\lambda^2-5\lambda+4)=(4-\lambda)(1-\lambda)^2.$$
+> $\mathrm{spec}\,A=\{4,1,1\}$. Nota: $\chi$ non dipende da $k$.
+>
+> **(ii)** $\lambda=4$ è semplice, quindi regolare. $\lambda=1$ ha $m_a=2$: serve $m_g(1)=3-\mathrm{rk}(A-I)=2$, cioè $\mathrm{rk}(A-I)=1$.
+> $$A-I=\begin{bmatrix}-6&0&6\\k&0&-3\\-9&0&9\end{bmatrix}.$$
+> Le righe 1 e 3 sono proporzionali. Il minore $\begin{vmatrix}-6&6\\k&-3\end{vmatrix}=18-6k$ è $\ne0$ $\iff$ $k\ne3$.
+> - $k\ne3$: $\mathrm{rk}=2$, $m_g(1)=1<2$, **non** diagonalizzabile.
+> - $k=3$: tutte le righe proporzionali a $(1,0,-1)$, $\mathrm{rk}=1$, $m_g(1)=2$: **diagonalizzabile**.
+>
+> **(iii)** con $k=3$:
+> - $\lambda=4$: $A-4I=\begin{bmatrix}-9&0&6\\3&-3&-3\\-9&0&6\end{bmatrix}$ dà $z=\tfrac32x$ e $y=x-z=-\tfrac12x$. Con $x=2$: $E_4=\langle(2,-1,3)\rangle$. (⚠ Negli appunti la prima componente è tagliata; $(-2,1,-3)$ va bene uguale.)
+> - $\lambda=1$: $x-z=0$, $y$ libera: $E_1=\langle(0,1,0),(1,0,1)\rangle$.
+>
+> $P=\begin{bmatrix}2&0&1\\-1&1&0\\3&0&1\end{bmatrix}$ e $\Delta=\mathrm{diag}(4,1,1)$.
+> ⚠ Negli appunti c'è scritto $\mathrm{diag}(1,4,1)$: l'ordine degli autovalori in $\Delta$ **deve** seguire l'ordine delle colonne di $P$.
+> Verifica: $A(2,-1,3)^T=(-10+18,\ 6-1-9,\ -18+30)^T=(8,-4,12)^T=4\,(2,-1,3)^T$ ✓.
+
+### C6. Possono rappresentare lo stesso endomorfismo?
+$A=\begin{bmatrix}1&0&-1\\1&-1&h\\0&0&1\end{bmatrix}$ e $B=\begin{bmatrix}h&-1&0\\-1&1&h\\0&0&1\end{bmatrix}$. Per quali $h$ possono rappresentare lo stesso endomorfismo in basi diverse, cioè essere simili?
+
+> [!success]- Soluzione
+> Condizione necessaria: $\chi_A=\chi_B$.
+> - $\chi_A=(1-\lambda)\begin{vmatrix}1-\lambda&0\\1&-1-\lambda\end{vmatrix}=-(1-\lambda)^2(1+\lambda)=-\lambda^3+\lambda^2+\lambda-1$.
+>   ⚠ Negli appunti c'è $-\lambda^3-\lambda^2+\dots$: il segno di $\lambda^2$ è sbagliato. La tabella dei coefficienti, invece, è giusta.
+> - $\chi_B=(1-\lambda)\big[(h-\lambda)(1-\lambda)-1\big]=-\lambda^3+(h+2)\lambda^2-2h\lambda+(h-1)$.
+>
+> Confronto dei coefficienti:
+>
+> | | $\lambda^3$ | $\lambda^2$ | $\lambda$ | $1$ |
+> |---|---|---|---|---|
+> | $\chi_A$ | $-1$ | $1$ | $1$ | $-1$ |
+> | $\chi_B$ | $-1$ | $h+2$ | $-2h$ | $h-1$ |
+>
+> - $\lambda^2$: $h+2=1$, quindi $h=-1$.
+> - $\lambda$: $-2h=1$, quindi $h=-\tfrac12$.
+> - $1$: $h-1=-1$, quindi $h=0$.
+>
+> Le tre condizioni sono incompatibili. ⚠ Gli appunti si fermano a $h=-1$, ma bisogna controllare **tutti** i coefficienti.
+> **Risposta: per nessun $h$.** Controllo più veloce: $\mathrm{tr}A=1$ e $\mathrm{tr}B=h+2$ danno $h=-1$; ma allora $\det A=-1$ e $\det B=(h-1)\cdot1=-2$ (sviluppo lungo la 3ª riga). Diversi.
+
+---
+
 ## Esercizi assegnati dal docente (p. 46)
 ALG (Mauri–Schlesinger): 6.1, 6.3, 6.4 · 6.5, 6.6, 6.7 · 6.8, 6.13, 6.14, 6.15, 6.17, 6.18, 6.24.
