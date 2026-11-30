@@ -11,12 +11,10 @@
             "id": "c7381f2bfc36ef89",
             "type": "leaf",
             "state": {
-              "type": "html-viewer",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html"
-              },
-              "icon": "code",
-              "title": "Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -268,10 +266,12 @@
   },
   "active": "c7381f2bfc36ef89",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 12-14 — Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, complemento ortogonale, prodotto vettoriale.html",
+    "Politecnico/Geometria e Algebra Lineare/HTML/sedCBNCkM",
     "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html",
     "Politecnico/Geometria e Algebra Lineare/HTML/sedn13OrS",
     "Politecnico/Geometria e Algebra Lineare/HTML/sedKt6lnK",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Isometrie, orientazione, complemento ortogonale e prodotto vettoriale.md",
     "Politecnico/Geometria e Algebra Lineare/Indice.md",
     "Excalidraw/Drawing 2026-11-30 08.01.28.excalidraw.md",
@@ -283,8 +283,6 @@
     "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale.pdf",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12tres Criterio di Sylvester.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12bis Forme quadratiche.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf",
     "Excalidraw/Drawing 2026-11-25 15.31.24.excalidraw.md",
     "Excalidraw/Drawing 2026-11-25 10.27.25.excalidraw.md",
     "Excalidraw/Drawing 2026-11-23 08.02.27.excalidraw.md",

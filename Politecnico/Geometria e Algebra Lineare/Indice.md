@@ -71,17 +71,19 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 
 ## 10. Prodotti scalari (Lezione 11)
 30. [[Prodotti scalari, spazi euclidei e basi ortonormali|Prodotti scalari, spazi euclidei e basi ortonormali]] (Pitagora, Carnot, C.S.B., basi ortogonali e ortonormali)
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–14 (prodotto scalare, Carnot, l'ombra, basi ortogonali)]]
 
 ## 11. Gram-Schmidt e teorema spettrale (Lezione 12)
 31. [[Gram-Schmidt, matrici ortogonali e teorema spettrale|Gram-Schmidt, matrici ortogonali e teorema spettrale]] (proiezione su sottospazi, Gram-Schmidt, matrici ortogonali, diagonalizzazione ortogonale, matrici simmetriche)
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–14 (Gram-Schmidt con la lampada, matrici ortogonali, prisma spettrale)]]
 
 ## 12. Forme quadratiche (Lezioni 12bis–12tres)
 32. [[Forme quadratiche e criterio di Sylvester|Forme quadratiche e criterio di Sylvester]] (matrice associata, segno, Teorema 4 sugli autovalori, caso 2×2, hessiana, minori di testa, semidefinite)
-    - HTML interattivo: [[Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html|Lezioni 12bis–14 (mappa del segno, assi principali, Sylvester, isometrie, W⊥ 3D, prodotto vettoriale, quiz)]]
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–14 (Gram-Schmidt, spettrale, mappa del segno, assi principali, Sylvester, isometrie, W⊥ 3D, prodotto vettoriale, quiz)]]
 
 ## 13. Isometrie e complemento ortogonale (Lezione 14)
 33. [[Isometrie, orientazione, complemento ortogonale e prodotto vettoriale|Isometrie, orientazione, complemento ortogonale e prodotto vettoriale]] (isometrie = matrici ortogonali, det ±1, orientazione di basi, $W^\perp$, prodotto vettoriale)
-    - HTML interattivo: [[Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html|stessa pagina delle lezioni 12bis–14]]
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|stessa pagina delle lezioni 11–14]]
 
 ## Video
 - [[GAL3-1 Nucleo e immagine.mp4|GAL3-1 Nucleo e immagine]]
