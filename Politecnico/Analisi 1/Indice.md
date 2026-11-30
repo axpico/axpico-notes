@@ -52,6 +52,11 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
 17. [[Derivate successive, convessità e studio di funzione|Derivate successive, convessità e studio di funzione]] (23/11: derivabilità a tratti, derivata seconda, convessità, criteri 1° e 2° ordine, flessi, schema dello studio di funzione)
     - Esercizi: [[Convessità e studio di funzione — Esercizi|Convessità e studio di funzione — Esercizi]] (23/11 + esercitazione 25/11)
 18. [[Teorema di de L'Hôpital e formula di Taylor|Teorema di de L'Hôpital e formula di Taylor]] (27/11: de L'Hôpital, forme indeterminate, Taylor con resto di Peano e Lagrange, sviluppi di Mac-Laurin, limiti con Taylor)
+    - Esercizi: [[Taylor — Esercizi|Taylor — Esercizi]] (30/11: sviluppo di $\log(1+\sin x)$, limiti con Taylor)
+
+## 7. Calcolo integrale
+19. [[Integrali indefiniti|Integrali indefiniti]] (30/11: primitive, struttura dell'integrale indefinito, integrali immediati, linearità, sostituzione)
+    - Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
 
 ## HTML
 - [[1 - Successioni.html|1 - Successioni]]

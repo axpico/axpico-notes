@@ -77,9 +77,11 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 
 ## 12. Forme quadratiche (Lezioni 12bis–12tres)
 32. [[Forme quadratiche e criterio di Sylvester|Forme quadratiche e criterio di Sylvester]] (matrice associata, segno, Teorema 4 sugli autovalori, caso 2×2, hessiana, minori di testa, semidefinite)
+    - HTML interattivo: [[Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html|Lezioni 12bis–14 (mappa del segno, assi principali, Sylvester, isometrie, W⊥ 3D, prodotto vettoriale, quiz)]]
 
 ## 13. Isometrie e complemento ortogonale (Lezione 14)
 33. [[Isometrie, orientazione, complemento ortogonale e prodotto vettoriale|Isometrie, orientazione, complemento ortogonale e prodotto vettoriale]] (isometrie = matrici ortogonali, det ±1, orientazione di basi, $W^\perp$, prodotto vettoriale)
+    - HTML interattivo: [[Lezioni 12bis-14 — Forme quadratiche, Sylvester, isometrie, complemento ortogonale, prodotto vettoriale.html|stessa pagina delle lezioni 12bis–14]]
 
 ## Video
 - [[GAL3-1 Nucleo e immagine.mp4|GAL3-1 Nucleo e immagine]]
