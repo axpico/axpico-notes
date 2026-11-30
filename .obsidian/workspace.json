@@ -247,8 +247,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 272.8125,
-    "collapsed": true
+    "width": 272.8125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -266,7 +265,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "75e6caa9cb8c10ea",
+  "active": "a4a367f756b05e11",
   "lastOpenFiles": [
     "Excalidraw/Drawing 2026-11-30 08.01.28.excalidraw.md",
     "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md",
