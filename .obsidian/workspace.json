@@ -18,8 +18,21 @@
               "icon": "excalidraw-icon",
               "title": "Drawing 2026-11-30 08.01.28.excalidraw"
             }
+          },
+          {
+            "id": "b030e40afc356482",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -90,8 +103,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 266.01171875,
-    "collapsed": true
+    "width": 266.01171875
   },
   "right": {
     "id": "b659e220362ddd7a",
@@ -247,7 +259,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 272.8125
+    "width": 272.8125,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -265,7 +278,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a4a367f756b05e11",
+  "active": "b030e40afc356482",
   "lastOpenFiles": [
     "Excalidraw/Drawing 2026-11-30 08.01.28.excalidraw.md",
     "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md",
