@@ -1,52 +1,37 @@
 {
   "main": {
-    "id": "879ef74323aeb8f7",
+    "id": "33d786fa942a4ef5",
     "type": "split",
     "children": [
       {
-        "id": "920d3fa906c67036",
+        "id": "70809eb5a4c779f3",
         "type": "tabs",
         "children": [
           {
-            "id": "75e6caa9cb8c10ea",
+            "id": "ff44a181710d64ea",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-11-30 08.01.28.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-30 08.01.28.excalidraw"
-            }
-          },
-          {
-            "id": "b030e40afc356482",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
   },
   "left": {
-    "id": "6622be3c61ed49df",
+    "id": "64c405c82c9120e2",
     "type": "split",
     "children": [
       {
-        "id": "56adf3e9d054237e",
+        "id": "fe9fce7d2fc2941e",
         "type": "tabs",
         "children": [
           {
-            "id": "41c9241263f38e27",
+            "id": "5c6a5bb3ae9c7525",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -61,7 +46,7 @@
             }
           },
           {
-            "id": "77bc0d509a2da546",
+            "id": "f004991fedaebd2f",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -78,73 +63,39 @@
             }
           },
           {
-            "id": "c24a4d7a404f9c68",
+            "id": "e2cce8046f3dbbbd",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
-            }
-          },
-          {
-            "id": "0881fbd30f9e8300",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/Esami/Vecchi/2025-2026/0. Prova parziale 11 nov 2025.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "0. Prova parziale 11 nov 2025"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 266.01171875
+    "width": 300,
+    "collapsed": true
   },
   "right": {
-    "id": "b659e220362ddd7a",
+    "id": "942553058958a3c4",
     "type": "split",
     "children": [
       {
-        "id": "43a9ce0342a5b549",
+        "id": "36d0a2f877741e4d",
         "type": "tabs",
         "children": [
           {
-            "id": "a4a367f756b05e11",
-            "type": "leaf",
-            "state": {
-              "type": "git-view",
-              "state": {},
-              "icon": "git-pull-request",
-              "title": "Source Control"
-            }
-          },
-          {
-            "id": "a41c5ab6a83aad7e",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "file": "Politecnico/Analisi 1/Esercizi/Asintotici, o piccolo e serie a termini non negativi.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "Outline"
-            }
-          },
-          {
-            "id": "d85be51b2182ebe2",
+            "id": "236de568fbf56987",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Excalidraw/Drawing 2026-11-06 15.02.34.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -158,21 +109,20 @@
             }
           },
           {
-            "id": "b05284a511ba3836",
+            "id": "81ac2d6e86ec49aa",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Excalidraw/Drawing 2026-09-09 13.50.54.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Collegamenti in uscita"
+              "title": "Outgoing links"
             }
           },
           {
-            "id": "93cf460bf03b267c",
+            "id": "7a16dc02c7365089",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -183,11 +133,11 @@
                 "searchQuery": ""
               },
               "icon": "lucide-tags",
-              "title": "Etichette"
+              "title": "Tags"
             }
           },
           {
-            "id": "8b1461ce249b2b52",
+            "id": "8153f238eb571e33",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -197,69 +147,28 @@
                 "searchQuery": ""
               },
               "icon": "lucide-archive",
-              "title": "Tutte le proprietà"
+              "title": "All properties"
             }
           },
           {
-            "id": "56efc63866208b00",
+            "id": "223afbc5c9974bf6",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "52c78f5dbf3a6e90",
-            "type": "leaf",
-            "state": {
-              "type": "file-properties",
+              "type": "outline",
               "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi GAL1-4 da svolgere.html"
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
-              "icon": "lucide-info",
-              "title": "File properties"
-            }
-          },
-          {
-            "id": "278df55cbb664f14",
-            "type": "leaf",
-            "state": {
-              "type": "claudian-view",
-              "state": {
-                "tabWorkspace": {
-                  "version": 1,
-                  "openTabs": [
-                    {
-                      "tabId": "tab-1793102960619-cha4m60",
-                      "conversationId": null,
-                      "draftModel": "opus",
-                      "providerId": "claude"
-                    }
-                  ],
-                  "activeTabId": "tab-1793102960619-cha4m60"
-                }
-              },
-              "icon": "bot",
-              "title": "Claudian"
-            }
-          },
-          {
-            "id": "c8d405af0c3ca2f1",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw-sidepanel",
-              "state": {},
-              "icon": "excalidraw-icon",
-              "title": "Excalidraw Sidepanel"
+              "icon": "lucide-list",
+              "title": "Outline"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 272.8125,
+    "width": 300,
     "collapsed": true
   },
   "left-ribbon": {
@@ -278,55 +187,19 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "b030e40afc356482",
+  "active": "ff44a181710d64ea",
   "lastOpenFiles": [
-    "Excalidraw/Drawing 2026-11-30 08.01.28.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-27 15.13.33.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/14 Isomorfismi e isometrie. Orientazione. Completamento ortogonale. Prodotto vettoriale.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12tres Criterio di Sylvester.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12bis Forme quadratiche.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf",
-    "Excalidraw/Drawing 2026-11-25 15.31.24.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-25 10.27.25.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-23 08.02.27.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html",
-    "Excalidraw/Drawing 2026-11-18 10.28.05.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-13 16.48.57.excalidraw.md",
-    "Excalidraw/Drawing 2026-11-20 15.01.11.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/Indice.md",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html.tmp.391577.7dc902deacf0",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html.tmp.391577.0d9b8fe3dd99",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html.tmp.391577.d30f51f42ee0",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezione 11-12 — Prodotti scalari, Gram-Schmidt e teorema spettrale.html.tmp.391577.7118db22d678",
-    "Politecnico/Analisi 1/Teoria/Punti di non derivabilità, massimi e minimi relativi.md",
-    "Politecnico/Analisi 1/Indice.md",
-    "Politecnico/Analisi 1/Esercizi/Derivate — Esercizi.md",
-    "Politecnico/Analisi 1/Esercizi/Derivate — Esercizi.md.tmp.97807.2d5f70b9c4a8",
-    "Politecnico/Analisi 1/Teoria/Teoremi di Rolle e Lagrange, monotonia.md",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Gram-Schmidt, matrici ortogonali e teorema spettrale.md",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Prodotti scalari, spazi euclidei e basi ortonormali.md",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Criterio di diagonalizzabilità e invarianza del polinomio caratteristico.md",
-    "Politecnico/Analisi 1/Teoria/Funzioni continue e punti di discontinuità.md",
-    "file:/home/axpico/Projects/nova-and-friends/README.md",
-    "Politecnico/Analisi 1/Teoria/Derivate.md",
-    "Politecnico/Geometria e Algebra Lineare/Esercizi/Diagonalizzazione — Esercizi svolti.md",
-    "Excalidraw/Drawing 2026-11-11 15.31.26.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/Esercizi/Autovalori e autospazi — Esercizi svolti.md",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Autovalori, autovettori, autospazi e molteplicità.md",
-    "Excalidraw/Drawing 2026-11-11 10.12.34.excalidraw.md",
-    "Politecnico/Analisi 1/Dimostrazioni/Indice Dimostrazioni.md",
-    "Formulario/Cinematica/Spostamento come area sotto v(t).md",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Calcolo dimensione.svg",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Iniettiva suriettiva.svg",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Giro matrice rappresentativa.svg",
-    "Untitled.canvas",
-    "Pasted Image 20260927165845_769.png",
-    "Politecnico/Fondamenti di Informatica/Diagrammi di flusso/Diagramma di flusso - minimo.canvas",
-    "Pasted Image 20260909152139_057.png",
-    "Pasted Image 20260909152157_367.png",
-    "Ripasso uni/POK/Img/Campo elettrico/Principio di sovrapposizione 3.png",
-    "Ripasso uni/POK/Img/Campo elettrico/Principio di sovrapposizione 2.png",
-    "Ripasso uni/POK/Img/Campo elettrico/Principio di sovrapposizione 1.png",
-    "Ripasso uni/POK/Img/Campo elettrico/Linne di forza.png"
+    "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",
+    "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md.tmp.368853.b51c86d9c74e",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/sedKpHbnj",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Quadriche e coniche — forme canoniche e classificazione.md",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Quadriche e coniche — forme canoniche e classificazione.md.tmp.368853.2bed7e49dd37",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Distanza tra sottospazi affini e proiezioni ortogonali.md",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Distanza tra sottospazi affini e proiezioni ortogonali.md.tmp.368853.d88c61891f4d",
+    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/DISTANZA (aggiornato).pdf",
+    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche.pdf",
+    "Excalidraw/Drawing 2026-12-02 15.41.32.excalidraw.md",
+    "Excalidraw/Drawing 2026-12-02 10.41.40.excalidraw.md",
+    "Excalidraw/Drawing 2026-12-02 10.30.03.excalidraw.md"
   ]
 }

@@ -7,10 +7,11 @@ tags:
 ---
 # Integrali indefiniti
 
-Fonte: appunti a mano [[Drawing 2026-11-30 08.01.28.excalidraw|lezione del 30/11]] (seconda parte).
+Fonte: appunti a mano [[Drawing 2026-11-30 08.01.28.excalidraw|lezione del 30/11]] (seconda parte) e del 02/12 (§3.4–3.5).
 Prerequisiti: [[Derivate]], [[Teoremi di Rolle e Lagrange, monotonia]] (corollario di Lagrange: derivata nulla su un intervallo ⟹ funzione costante).
 Prosegue da [[Teorema di de L'Hôpital e formula di Taylor]].
-Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
+Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.2 Integrazione per parti (★★)|6.2]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
+Prosegue in [[Integrale definito e teorema fondamentale del calcolo integrale]].
 
 ## 0. L'idea in parole povere
 
@@ -136,9 +137,75 @@ $$\boxed{\int\frac{dx}{1+\sqrt{1+x}}=2\sqrt{1+x}-2\log\big(1+\sqrt{1+x}\big)+c,\
 > - Nella seconda riga il denominatore è scritto $1-\sqrt{1+x}$: è un refuso, va $1+\sqrt{1+x}$.
 > - Nel risultato finale manca il fattore $2$ davanti al logaritmo. Il $2$ moltiplica tutta la parentesi graffa.
 
+### 3.4 Integrazione per parti
+
+Fonte: [[Drawing 2026-12-02 10.30.03.excalidraw|lezione del 02/12]] e [[Drawing 2026-12-02 10.41.40.excalidraw|seguito]].
+
+**Da dove viene.** È la regola della derivata del prodotto letta al contrario:
+$$D\big[f(x)g(x)\big]=f'(x)g(x)+f(x)g'(x)\ \Longrightarrow\ f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx.$$
+$$\boxed{\int f(x)\,g'(x)\,dx=f(x)\,g(x)-\int f'(x)\,g(x)\,dx}$$
+$f$ è il **fattore da derivare** (deve semplificarsi), $g'$ il **fattore da integrare** (devo saperne una primitiva).
+
+**Esempio 1.** $\displaystyle\int(x+1)e^x\,dx$. Pongo $f=x+1\to f'=1$, $g'=e^x\to g=e^x$:
+$$\int(x+1)e^x\,dx=(x+1)e^x-\int e^x\,dx=(x+1)e^x-e^x+c=xe^x+c.$$
+
+**Esempio 2 — il "fattore 1".** $\displaystyle\int\log x\,dx=\int\log x\cdot1\,dx$, con $f=\log x\to f'=\frac1x$, $g'=1\to g=x$:
+$$\int\log x\,dx=x\log x-\int\frac xx\,dx=x\log x-x+c.$$
+> [!warning] Correzione agli appunti
+> Negli appunti il risultato è scritto $x\log(x-1)+c$: va letto $x\log x-x+c=x(\log x-1)+c$. Verifica: $D[x\log x-x]=\log x+1-1=\log x$ ✓.
+
+**Esempio 3 — l'integrale che "ritorna".** $I=\displaystyle\int\sin^2x\,dx$, con $f=\sin x\to f'=\cos x$, $g'=\sin x\to g=-\cos x$:
+$$I=-\sin x\cos x+\int\cos^2x\,dx=-\sin x\cos x+\int(1-\sin^2x)\,dx=-\sin x\cos x+x-I.$$
+Porto $I$ a sinistra: $2I=x-\sin x\cos x$, quindi
+$$\int\sin^2x\,dx=\frac{x-\sin x\cos x}{2}+c.$$
+
+> [!tip] Chi derivare?
+> - $\text{polinomio}\times e^x$, $\sin x$, $\cos x$: deriva il **polinomio** (cala di grado).
+> - $\text{polinomio}\times\log x$ o $\operatorname{arctg}x$: deriva **$\log$/$\operatorname{arctg}$** (diventano razionali).
+> - $\sin^2$, $e^x\sin x$, …: dopo una o due volte ricompare l'integrale di partenza → risolvi l'equazione in $I$.
+
+### 3.5 Integrali di funzioni razionali $\dfrac{P(x)}{Q(x)}$, $Q$ di grado 2
+
+Se $\deg P\ge2$, prima si fa la **divisione** $P=S\cdot Q+R$ con $\deg R\le1$:
+$$\int\frac PQ\,dx=\int S\,dx+\int\frac RQ\,dx,$$
+il primo è un polinomio, il secondo rientra nei tre casi seguenti (numeratore di grado $\le1$). Si guarda il **discriminante** di $Q$.
+
+**1° caso — $\Delta>0$**, $Q=(x-x_1)(x-x_2)$ con $x_1\ne x_2$. Cerco $A,B$ con
+$$\frac PQ=\frac A{x-x_1}+\frac B{x-x_2}\ \Longrightarrow\ \int\frac PQ\,dx=A\log|x-x_1|+B\log|x-x_2|+c.$$
+*Esempio.* $\displaystyle\int\frac{x+7}{x^2-x-2}\,dx$, $Q=(x+1)(x-2)$.
+$x+7=A(x-2)+B(x+1)=(A+B)x+(-2A+B)$ ⇒ $A+B=1$, $-2A+B=7$ ⇒ $A=-2$, $B=3$.
+$$\int\frac{x+7}{x^2-x-2}\,dx=-2\log|x+1|+3\log|x-2|+c.$$
+(Scorciatoia: $A$ = numeratore valutato in $x=-1$ diviso $(x-2)$ valutato in $-1$, cioè $\frac{6}{-3}=-2$.)
+
+**2° caso — $\Delta=0$**, $Q=(x-x_0)^2$. Cerco $A,B$ con
+$$\frac PQ=\frac A{x-x_0}+\frac B{(x-x_0)^2}\ \Longrightarrow\ \int\frac PQ\,dx=A\log|x-x_0|-\frac B{x-x_0}+c.$$
+*Esempio.* $\displaystyle\int\frac{x}{x^2+2x+1}\,dx$, $Q=(x+1)^2$. $x=A(x+1)+B$ ⇒ $A=1$, $B=-1$:
+$$\int\frac{x}{(x+1)^2}\,dx=\log|x+1|+\frac1{x+1}+c.$$
+> [!warning] Correzione agli appunti
+> Negli appunti c'è $\log|x+1|-\frac1{x+1}$. Con $B=-1$: $-\frac{B}{x+1}=+\frac1{x+1}$. Verifica: $D\left[\log|x+1|+\frac1{x+1}\right]=\frac1{x+1}-\frac1{(x+1)^2}=\frac{x}{(x+1)^2}$ ✓.
+
+**3° caso — $\Delta<0$**, $Q$ sempre di un segno. Scrivo il numeratore come multiplo di $Q'$ più una costante:
+$$\frac PQ=\frac{A\,Q'(x)+B}{Q(x)}\ \Longrightarrow\ \int\frac PQ\,dx=A\underbrace{\int\frac{Q'}{Q}\,dx}_{\log|Q|}+\underbrace{\int\frac B{Q}\,dx}_{\operatorname{arctg}}.$$
+Il secondo si fa **completando il quadrato** e riconducendosi a $\int\frac{du}{1+u^2}=\operatorname{arctg}u$.
+
+*Esempio.* $\displaystyle\int\frac{1-2x}{x^2+2x+5}\,dx$. $\Delta=4-20<0$, $Q'=2x+2$.
+- $1-2x=A(2x+2)+B$ ⇒ $2A=-2$, $2A+B=1$ ⇒ $A=-1$, $B=3$.
+- $I_1=\int\frac{2x+2}{x^2+2x+5}\,dx=\log(x^2+2x+5)$ (niente modulo: $Q>0$).
+- $I_2=\int\frac{3}{(x+1)^2+4}\,dx=\frac34\int\frac{dx}{\left(\frac{x+1}2\right)^2+1}$. Con $u=\frac{x+1}2$, $dx=2\,du$: $I_2=\frac32\operatorname{arctg}\frac{x+1}2$.
+$$\int\frac{1-2x}{x^2+2x+5}\,dx=-\log(x^2+2x+5)+\frac32\operatorname{arctg}\frac{x+1}2+c.$$
+
+> [!summary] Schema funzioni razionali
+> | $\Delta$ di $Q$ | Scomposizione | Primitive |
+> |---|---|---|
+> | $>0$ | $\frac A{x-x_1}+\frac B{x-x_2}$ | due $\log$ |
+> | $=0$ | $\frac A{x-x_0}+\frac B{(x-x_0)^2}$ | $\log$ + $\frac{-B}{x-x_0}$ |
+> | $<0$ | $\frac{AQ'+B}{Q}$ | $\log Q$ + $\operatorname{arctg}$ |
+
 ## 4. Mini-quiz
 
 1. Perché $\int f(x)\,dx=F(x)+c$ richiede che il dominio sia un intervallo?
 2. $\int\frac{2x}{1+x^2}\,dx=$ ? *(Risposta: $\log(1+x^2)+c$, caso $\frac{g'}{g}$.)*
 3. $\int\cos(3x)\,dx=$ ? *(Risposta: $\frac13\sin(3x)+c$.)*
 4. $\int x\,e^{x^2}\,dx=$ ? *(Risposta: $\frac12e^{x^2}+c$.)*
+5. $\int x\cos x\,dx=$ ? *(Risposta: per parti con $f=x$: $x\sin x+\cos x+c$.)*
+6. $\int\frac{dx}{x^2-1}=$ ? *(Risposta: $\frac12\log\left|\frac{x-1}{x+1}\right|+c$.)*

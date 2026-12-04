@@ -66,7 +66,7 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
     - Esercizi: [[Autovalori e autospazi — Esercizi svolti|Autovalori e autospazi — Esercizi svolti]] (include esercitazione 11-11)
     - HTML interattivo: [[Lezione 10 — Autovalori, autovettori e autospazi.html|Lezione 10 parte 1 (definizioni, Teorema 1, lab 2×2, esempi, quiz)]]
 29. [[Criterio di diagonalizzabilità e invarianza del polinomio caratteristico|Criterio di diagonalizzabilità e invarianza del polinomio caratteristico]] (parte 2)
-    - Esercizi: [[Diagonalizzazione — Esercizi svolti|Diagonalizzazione — Esercizi svolti]] (include esercizi con parametro, potenze, EDO, esercitazione 25/11)
+    - Esercizi: [[Diagonalizzazione — Esercizi svolti|Diagonalizzazione — Esercizi svolti]] (include esercizi con parametro, potenze, EDO, esercitazioni 25/11 e 02/12)
     - HTML interattivo: [[Lezione 10 parte 2 — Criterio di diagonalizzabilità.html|Lezione 10 parte 2 (criterio, diagonalizzatore 2×2, Fibonacci, similitudine, e^{tA}, quiz)]]
 
 ## 10. Prodotti scalari (Lezione 11)
@@ -84,6 +84,12 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 ## 13. Isometrie e complemento ortogonale (Lezione 14)
 33. [[Isometrie, orientazione, complemento ortogonale e prodotto vettoriale|Isometrie, orientazione, complemento ortogonale e prodotto vettoriale]] (isometrie = matrici ortogonali, det ±1, orientazione di basi, $W^\perp$, prodotto vettoriale)
     - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|stessa pagina delle lezioni 11–14]]
+
+## 14. Distanze e proiezioni ortogonali
+34. [[Distanza tra sottospazi affini e proiezioni ortogonali|Distanza tra sottospazi affini e proiezioni ortogonali]] (sottospazi affini, algoritmo della distanza, punti più vicini, rette sghembe, matrice di proiezione)
+
+## 15. Quadriche e coniche (Lezione 15)
+35. [[Quadriche e coniche — forme canoniche e classificazione|Quadriche e coniche — forme canoniche e classificazione]] (centro, forma canonica metrica e affine, classificazione delle coniche, ellissoide, vertice e asse di una parabola)
 
 ## Video
 - [[GAL3-1 Nucleo e immagine.mp4|GAL3-1 Nucleo e immagine]]
@@ -116,6 +122,8 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 - [[10 parte 2. Diagonalizzazione (continuata). Criterio di diagonalibilita. Invarianza del polinomio caratteristico rispetto a similitudine.pdf|Lezione 10 (parte 2)]]
 - [[11 Prodotti scalari. Spazi euclidei. Teoremi di Pitagora e di Carnot. Disuguaglianza di C.S.B. Basi ortogonali ed ortonormali.pdf|Lezione 11]]
 - [[12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf|Lezione 12]]
+- [[15 Quadriche.pdf|Lezione 15 (Quadriche)]]
+- [[DISTANZA (aggiornato).pdf|Distanza tra sottospazi affini]]
 
 ## PDF — Esercizi
 - [[EserciziGAL1.pdf|EserciziGAL1]]

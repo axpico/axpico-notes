@@ -222,5 +222,86 @@ $A=\begin{bmatrix}1&0&-1\\1&-1&h\\0&0&1\end{bmatrix}$ e $B=\begin{bmatrix}h&-1&0
 
 ---
 
+## Parte D — Esercitazione del 02/12
+
+Fonte: appunti a mano [[Drawing 2026-12-02 15.41.32.excalidraw|esercitazione del 02/12]].
+
+### D1. Diagonalizzabile? Autovalori distinti
+$A=\begin{bmatrix}1&0&-2\\3&2&0\\0&2&6\end{bmatrix}$. (i) $A$ è diagonalizzabile? (ii) Se sì, trovare $\Delta$ e la matrice di passaggio.
+
+> [!success]- Soluzione
+> $$p_A(\lambda)=\det(A-\lambda I)=-\lambda(\lambda-4)(\lambda-5)\quad\Rightarrow\quad\mathrm{Spec}A=\{0,4,5\}.$$
+> Tre autovalori **distinti** in $M_3$: ognuno ha $m_a=m_g=1$, quindi $A$ è diagonalizzabile (basta questo, non serve calcolare i ranghi).
+>
+> Autospazi (non svolti negli appunti, aggiunti):
+> - $E_0=\ker A=\langle(2,-3,1)^T\rangle$;
+> - $E_4=\ker(A-4I)=\langle(2,3,-3)^T\rangle$;
+> - $E_5=\ker(A-5I)=\langle(1,1,-2)^T\rangle$.
+>
+> $$P=\begin{bmatrix}2&2&1\\-3&3&1\\1&-3&-2\end{bmatrix},\qquad \Delta=P^{-1}AP=\mathrm{diag}(0,4,5).$$
+> Verifica su $E_5$: $A(1,1,-2)^T=(1+4,\ 3+2,\ 2-12)^T=(5,5,-10)^T=5\,(1,1,-2)^T$ ✓.
+
+### D2. Base di autovettori, matrice in quella base, nucleo e immagine
+$A=\begin{bmatrix}1&2&1\\0&1&0\\0&-2&0\end{bmatrix}$, $f_A:\mathbb R^3\to\mathbb R^3$, $f_A(\underline x)=A\underline x$. Trovare:
+(i) una base $\mathcal B=\{\underline b_1,\underline b_2,\underline b_3\}$ di autovettori; (ii) $M_{\mathcal B}^{\mathcal B}(f_A)$; (iii) basi di $\ker f_A$ e $\mathrm{Im}\,f_A$.
+
+> [!success]- Soluzione
+> **Spettro.** Sviluppo lungo la 1ª colonna: $p_A(\lambda)=(1-\lambda)\big[(1-\lambda)(-\lambda)-0\big]=-\lambda(1-\lambda)^2$, quindi $\mathrm{Spec}A=\{0,1,1\}$.
+>
+> **Regolarità di $\lambda=1$.** $m_a(1)=2$;
+> $$A-I=\begin{bmatrix}0&2&1\\0&0&0\\0&-2&-1\end{bmatrix},\quad \mathrm{rk}(A-I)=1\ \Rightarrow\ m_g(1)=3-1=2.$$
+> $m_a=m_g$ per ogni autovalore ⇒ $A$ diagonalizzabile.
+>
+> **Autospazi.**
+> - $E_0$: $A\underline x=\underline0$ dà $y=0$ e $x+z=0$, quindi $E_0=\langle(-1,0,1)^T\rangle$.
+> - $E_1$: $2y+z=0$, cioè $z=-2y$ con $x$ libero, quindi $E_1=\langle(1,0,0)^T,(0,1,-2)^T\rangle$.
+>   ⚠ Negli appunti c'è $(0,1,2)$: il segno corretto è $(0,1,-2)$, perché $2y+z=0$.
+>
+> **(i)** $\mathcal B=\{(-1,0,1),\ (1,0,0),\ (0,1,-2)\}$.
+>
+> **(ii)** $f(\underline b_1)=\underline0=0\underline b_1+0\underline b_2+0\underline b_3$, $f(\underline b_2)=\underline b_2$, $f(\underline b_3)=\underline b_3$, quindi
+> $$M_{\mathcal B}^{\mathcal B}(f_A)=\begin{bmatrix}0&0&0\\0&1&0\\0&0&1\end{bmatrix}.$$
+> Diagramma: $(\mathbb R^3,\mathcal E)\xrightarrow{A}(\mathbb R^3,\mathcal E)$ in alto, $(\mathbb R^3,\mathcal B)\xrightarrow{M_{\mathcal B}^{\mathcal B}}(\mathbb R^3,\mathcal B)$ in basso, collegati da $P$ (colonne = $\underline b_i$):
+> $$P=\begin{bmatrix}-1&1&0\\0&0&1\\1&0&-2\end{bmatrix},\qquad P^{-1}=\begin{bmatrix}0&2&1\\1&2&1\\0&1&0\end{bmatrix},\qquad P^{-1}AP=M_{\mathcal B}^{\mathcal B}(f_A).$$
+> ($P^{-1}$ con i cofattori: $P^{-1}=\frac1{\det P}\,\mathrm{cof}(P)^T$, con $\det P=1$.)
+>
+> **(iii)** $A\underline x=\underline0\iff f(\underline x)=\underline0=0\cdot\underline x$: **l'autospazio di $0$ è il nucleo.**
+> - $\ker f_A=E_0=\langle(-1,0,1)^T\rangle$.
+> - $\mathrm{Im}\,f_A$: per nullità + rango ha dimensione $2$. Base: $\{f(\underline b_2),f(\underline b_3)\}=\{(1,0,0)^T,(0,1,-2)^T\}$, cioè $\mathrm{Im}\,f_A=E_1$. (Vale in generale per un endomorfismo diagonalizzabile: $\mathrm{Im}\,f$ è la somma degli autospazi degli autovalori non nulli.)
+
+### D3. Potenze di una matrice
+$A=\begin{bmatrix}5/2&-1\\3&-1\end{bmatrix}$. Calcolare $A^n$ per ogni $n\ge1$.
+
+> [!success]- Soluzione
+> **Idea.** Se $P^{-1}AP=\Delta=\mathrm{diag}(\lambda_1,\lambda_2)$, allora $A=P\Delta P^{-1}$ e
+> $$A^n=\underbrace{(P\Delta P^{-1})(P\Delta P^{-1})\cdots(P\Delta P^{-1})}_{n\text{ volte}}=P\Delta^nP^{-1},\qquad \Delta^n=\mathrm{diag}(\lambda_1^n,\lambda_2^n).$$
+> I $P^{-1}P$ interni si semplificano.
+>
+> $\mathrm{tr}A=\tfrac32$, $\det A=-\tfrac52+3=\tfrac12$, quindi $\lambda^2-\tfrac32\lambda+\tfrac12=0$ e $\lambda\in\{1,\tfrac12\}$.
+> $E_1=\langle(2,3)^T\rangle$, $E_{1/2}=\langle(1,2)^T\rangle$.
+> $$P=\begin{bmatrix}2&1\\3&2\end{bmatrix},\quad P^{-1}=\begin{bmatrix}2&-1\\-3&2\end{bmatrix},\quad \Delta^n=\begin{bmatrix}1&0\\0&2^{-n}\end{bmatrix}.$$
+> $$\boxed{A^n=\begin{bmatrix}4-\dfrac3{2^n}&-2+\dfrac2{2^n}\\[2mm]6-\dfrac6{2^n}&-3+\dfrac4{2^n}\end{bmatrix}}$$
+> Forma degli appunti (equivalente): $\begin{bmatrix}\frac{2^{n+2}-3}{2^n}&\frac{1-2^n}{2^{n-1}}\\\frac{3(2^n-1)}{2^{n-1}}&\frac{1-3\cdot2^{n-2}}{2^{n-2}}\end{bmatrix}$.
+> Verifica con $n=1$: $\begin{bmatrix}4-\frac32&-2+1\\6-3&-3+2\end{bmatrix}=\begin{bmatrix}5/2&-1\\3&-1\end{bmatrix}$ ✓. Per $n\to\infty$: $A^n\to\begin{bmatrix}4&-2\\6&-3\end{bmatrix}$ (proiezione su $E_1$).
+
+### D4. Similitudine tra matrici non diagonalizzabili
+$A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $B=\begin{bmatrix}1&0\\1&1\end{bmatrix}$. $A\sim B$? Se sì, trovare $P$ con $P^{-1}AP=B$.
+
+> [!success]- Soluzione
+> **Invarianti.** Entrambe hanno $\mathrm{Spec}=\{1,1\}$, $m_a(1)=2$ e
+> $$A-I=\begin{bmatrix}0&2\\0&0\end{bmatrix},\quad B-I=\begin{bmatrix}0&0\\1&0\end{bmatrix},\quad \mathrm{rk}=1\Rightarrow m_g(1)=2-1=1.$$
+> $\lambda=1$ non è regolare: **nessuna delle due è diagonalizzabile**. Non si può passare per una diagonale comune: si cerca $P$ direttamente.
+>
+> **Sistema.** $P^{-1}AP=B\iff AP=PB$ con $\det P\ne0$. Sia $P=\begin{bmatrix}a&b\\c&d\end{bmatrix}$:
+> $$AP=\begin{bmatrix}a+2c&b+2d\\c&d\end{bmatrix},\qquad PB=\begin{bmatrix}a+b&b\\c+d&d\end{bmatrix}.$$
+> Confronto: $a+2c=a+b\Rightarrow b=2c$; $b+2d=b\Rightarrow d=0$; $c=c+d$ ✓.
+> $$P=\begin{bmatrix}a&2c\\c&0\end{bmatrix},\qquad \det P=-2c^2\ne0\iff c\ne0.$$
+> **Sì, $A\sim B$.** Per esempio $a=0$, $c=1$: $P=\begin{bmatrix}0&2\\1&0\end{bmatrix}$.
+
+> [!tip] Morale
+> Stesso polinomio caratteristico **e** stesse $m_g$ sono necessari per la similitudine. Per matrici $2\times2$ non diagonalizzabili con lo stesso autovalore doppio bastano anche (sono entrambe simili al blocco $\begin{bmatrix}1&1\\0&1\end{bmatrix}$).
+
+---
+
 ## Esercizi assegnati dal docente (p. 46)
 ALG (Mauri–Schlesinger): 6.1, 6.3, 6.4 · 6.5, 6.6, 6.7 · 6.8, 6.13, 6.14, 6.15, 6.17, 6.18, 6.24.

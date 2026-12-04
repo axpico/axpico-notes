@@ -55,8 +55,10 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
     - Esercizi: [[Taylor — Esercizi|Taylor — Esercizi]] (30/11: sviluppo di $\log(1+\sin x)$, limiti con Taylor)
 
 ## 7. Calcolo integrale
-19. [[Integrali indefiniti|Integrali indefiniti]] (30/11: primitive, struttura dell'integrale indefinito, integrali immediati, linearità, sostituzione)
-    - Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
+19. [[Integrali indefiniti|Integrali indefiniti]] (30/11: primitive, struttura dell'integrale indefinito, integrali immediati, linearità, sostituzione; 02/12: per parti, funzioni razionali)
+    - Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.2 Integrazione per parti (★★)|6.2]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
+20. [[Integrale definito e teorema fondamentale del calcolo integrale|Integrale definito e teorema fondamentale]] (02/12: somme di Riemann, integrabilità, proprietà, media integrale, funzione integrale, teorema fondamentale)
+    - Dimostrazioni: [[6.4 Teorema della media integrale (★)|6.4]] · [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]]
 
 ## HTML
 - [[1 - Successioni.html|1 - Successioni]]
