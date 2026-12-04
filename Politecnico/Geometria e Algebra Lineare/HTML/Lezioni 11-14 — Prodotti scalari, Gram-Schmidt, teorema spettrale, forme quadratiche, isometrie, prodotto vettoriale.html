@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="it" data-t="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lezioni 11–14 — Forme quadratiche, Sylvester, isometrie, W⊥, prodotto vettoriale</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;600&family=Jost:wght@400;600;800&family=Source+Sans+3:wght@400;600&family=Work+Sans:wght@400;600&family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600&family=Syne:wght@600;800&family=Manrope:wght@400;600&family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+/* ===== temi per argomento: il <html data-t> cambia con la sezione ===== */
+:root,[data-t=base]{--bg:#151A22;--s1:#1C232E;--s2:#252D3A;--line:#323C4C;--txt:#E6EBF2;--mut:#93A0B3;
+ --acc:#86A8FF;--acc-s:rgba(134,168,255,.14);--ok:#5FD3A0;--ok-s:rgba(95,211,160,.14);--warn:#F2B45C;--warn-s:rgba(242,180,92,.14);--bad:#FF7F93;--bad-s:rgba(255,127,147,.14);
+ --vio:#B9A2FF;--vio-s:rgba(185,162,255,.07);--cv:#86A8FF;--cw:#F5A35C;--cg:#5FD3A0;--grid:#232B37;--axis:#46526A;
+ --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Instrument Sans",system-ui,sans-serif;--r:10px;--pat:none;color-scheme:dark}
+[data-t=topo]{--bg:#161E17;--s1:#1D261E;--s2:#263127;--line:#3A4A37;--txt:#E3EAD7;--mut:#9AA98C;
+ --acc:#6FB3E8;--acc-s:rgba(111,179,232,.14);--ok:#8BCF7E;--ok-s:rgba(139,207,126,.14);--warn:#E3B25A;--warn-s:rgba(227,178,90,.14);--bad:#FF7A6B;--bad-s:rgba(255,122,107,.14);
+ --vio:#C9A36A;--vio-s:rgba(201,163,106,.07);--cv:#6FB3E8;--cw:#E39A5C;--cg:#8BCF7E;--grid:#243024;--axis:#56684F;
+ --fd:"Barlow Condensed",sans-serif;--fb:"Barlow",sans-serif;--r:3px;color-scheme:dark;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23324230' stroke-width='1'%3E%3Cpath d='M-20 90c60-40 120 30 190 0s140-60 270 10'/%3E%3Cpath d='M-20 130c70-40 130 40 200 5s150-55 260 15'/%3E%3Cpath d='M-20 300c80 30 150-50 230-20s130 60 230 10'/%3E%3Cpath d='M-20 340c90 30 160-45 240-15s120 55 220 5'/%3E%3Cellipse cx='310' cy='215' rx='60' ry='34'/%3E%3Cellipse cx='310' cy='215' rx='34' ry='18'/%3E%3C/svg%3E")}
+[data-t=bau]{--bg:#1E1F22;--s1:#27282C;--s2:#303136;--line:#EDE8DF;--txt:#EDE8DF;--mut:#A9A69F;
+ --acc:#5B8DEF;--acc-s:rgba(91,141,239,.16);--ok:#5B8DEF;--ok-s:rgba(91,141,239,.16);--warn:#F2C14E;--warn-s:rgba(242,193,78,.18);--bad:#FF4D5E;--bad-s:rgba(255,77,94,.16);
+ --vio:#F2C14E;--vio-s:rgba(242,193,78,.1);--cv:#5B8DEF;--cw:#FF4D5E;--cg:#F2C14E;--grid:#2E2F34;--axis:#6A6C73;
+ --fd:"Jost",sans-serif;--fb:"Jost",sans-serif;--r:0px;--pat:none;color-scheme:dark}
+[data-t=mir]{--bg:#161A24;--s1:rgba(255,255,255,.055);--s2:rgba(255,255,255,.07);--line:rgba(200,215,240,.16);--txt:#E8ECF4;--mut:#9AA5BA;
+ --acc:#A99BFF;--acc-s:rgba(169,155,255,.14);--ok:#5FD3B8;--ok-s:rgba(95,211,184,.14);--warn:#F2B45C;--warn-s:rgba(242,180,92,.14);--bad:#FF8077;--bad-s:rgba(255,128,119,.14);
+ --vio:#A99BFF;--vio-s:rgba(169,155,255,.06);--cv:#7FA6FF;--cw:#F5A35C;--cg:#5FD3B8;--grid:rgba(255,255,255,.06);--axis:rgba(255,255,255,.28);
+ --fd:"Fraunces",Georgia,serif;--fb:"Source Sans 3",sans-serif;--r:18px;color-scheme:dark;
+ --pat:linear-gradient(115deg,rgba(255,255,255,0) 22%,rgba(170,180,255,.09) 38%,rgba(255,255,255,0) 54%),linear-gradient(180deg,#1C2130,#11141C)}
+[data-t=blue]{--bg:#0A2A50;--s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.07);--line:rgba(214,232,255,.38);--txt:#EEF5FF;--mut:#A3BCDD;
+ --acc:#8FD3FF;--acc-s:rgba(143,211,255,.14);--ok:#7CE0A3;--ok-s:rgba(124,224,163,.15);--warn:#FFD166;--warn-s:rgba(255,209,102,.15);--bad:#FF8F85;--bad-s:rgba(255,143,133,.15);
+ --vio:#C9BCFF;--vio-s:rgba(201,188,255,.08);--cv:#8FD3FF;--cw:#FFB070;--cg:#7CE0A3;--grid:rgba(255,255,255,.07);--axis:rgba(255,255,255,.45);
+ --fd:"Archivo",sans-serif;--fb:"Archivo",sans-serif;--r:0px;color-scheme:dark;
+ --pat:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/100px 100px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/100px 100px,linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/20px 20px}
+[data-t=note]{--bg:#1D3328;--s1:rgba(255,255,255,.045);--s2:rgba(255,255,255,.07);--line:rgba(230,240,225,.25);--txt:#EEF3E8;--mut:#A9BCAA;
+ --acc:#9CC9FF;--acc-s:rgba(156,201,255,.14);--ok:#9BE39F;--ok-s:rgba(155,227,159,.14);--warn:#FFD27A;--warn-s:rgba(255,210,122,.14);--bad:#FF8FA3;--bad-s:rgba(255,143,163,.14);
+ --vio:#C7A6FF;--vio-s:rgba(199,166,255,.07);--cv:#9CC9FF;--cw:#FFB36B;--cg:#FF79B0;--grid:rgba(255,255,255,.06);--axis:rgba(255,255,255,.35);
+ --fd:"Caveat",cursive;--fb:"Work Sans",sans-serif;--r:2px;color-scheme:dark;
+ --pat:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.05),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px}
+
+[data-t=lamp]{--bg:#17130F;--s1:#201A14;--s2:#2A221A;--line:#3D3226;--txt:#F3E9DC;--mut:#B3A38E;
+ --acc:#FFC46B;--acc-s:rgba(255,196,107,.13);--ok:#9DD67F;--ok-s:rgba(157,214,127,.13);--warn:#FFC46B;--warn-s:rgba(255,196,107,.13);--bad:#FF8670;--bad-s:rgba(255,134,112,.13);
+ --vio:#E6A6FF;--vio-s:rgba(255,196,107,.06);--cv:#7FB8FF;--cw:#FF9F5A;--cg:#9DD67F;--grid:#241D16;--axis:#4F4232;
+ --fd:"Syne",sans-serif;--fb:"Manrope",sans-serif;--r:6px;color-scheme:dark;
+ --pat:radial-gradient(ellipse 70% 50% at 70% -10%,rgba(255,196,107,.16),transparent 70%)}
+[data-t=dial]{--bg:#0E1C1E;--s1:#132527;--s2:#1A2F32;--line:#2A4448;--txt:#E2F1EF;--mut:#8FB0AD;
+ --acc:#4FD1C5;--acc-s:rgba(79,209,197,.13);--ok:#4FD1C5;--ok-s:rgba(79,209,197,.13);--warn:#E6C177;--warn-s:rgba(230,193,119,.14);--bad:#FF8577;--bad-s:rgba(255,133,119,.13);
+ --vio:#E6C177;--vio-s:rgba(230,193,119,.06);--cv:#4FD1C5;--cw:#E6C177;--cg:#9BE39F;--grid:#16292B;--axis:#3B5A5E;
+ --fd:"Oxanium",sans-serif;--fb:"IBM Plex Sans",sans-serif;--r:14px;color-scheme:dark;
+ --pat:radial-gradient(circle at 85% 15%,rgba(79,209,197,.08),transparent 40%)}
+[data-t=spec]{--bg:#120F1C;--s1:#1A1626;--s2:#221D31;--line:#342C49;--txt:#EDE9F7;--mut:#A39BBA;
+ --acc:#C3A6FF;--acc-s:rgba(195,166,255,.13);--ok:#7EE0B5;--ok-s:rgba(126,224,181,.13);--warn:#FFD27A;--warn-s:rgba(255,210,122,.13);--bad:#FF7FA0;--bad-s:rgba(255,127,160,.13);
+ --vio:#C3A6FF;--vio-s:rgba(195,166,255,.06);--cv:#6FC3FF;--cw:#FF9F6B;--cg:#7EE0B5;--grid:#1E1A2C;--axis:#463D60;
+ --fd:"Unbounded",sans-serif;--fb:"Figtree",sans-serif;--r:12px;color-scheme:dark;
+ --pat:linear-gradient(100deg,transparent 55%,rgba(255,90,90,.05) 62%,rgba(255,210,90,.05) 66%,rgba(90,220,140,.05) 70%,rgba(90,160,255,.05) 74%,rgba(170,110,255,.05) 78%,transparent 84%)}
+
+[data-t=metro]{--bg:#16171A;--s1:#1E2024;--s2:#272A2F;--line:#363A41;--txt:#ECEAE3;--mut:#A3A196;
+ --acc:#F5C518;--acc-s:rgba(245,197,24,.13);--ok:#7FD49B;--ok-s:rgba(127,212,155,.13);--warn:#F5C518;--warn-s:rgba(245,197,24,.13);--bad:#FF7F7F;--bad-s:rgba(255,127,127,.13);
+ --vio:#F5C518;--vio-s:rgba(245,197,24,.05);--cv:#7DB4FF;--cw:#FFA45C;--cg:#7FD49B;--grid:#22252A;--axis:#4A4E57;
+ --fd:"Big Shoulders Display",sans-serif;--fb:"Public Sans",sans-serif;--r:4px;color-scheme:dark;--pat:none}
+
+*{box-sizing:border-box}
+html{background:var(--bg);transition:background-color .45s}
+body{margin:0;min-height:100vh;background:var(--pat),var(--bg);background-attachment:fixed;color:var(--txt);font:17px/1.62 var(--fb);-webkit-font-smoothing:antialiased;transition:color .45s}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--s1);border-right:1px solid var(--line);padding:26px 14px;backdrop-filter:blur(14px)}
+.brand{padding:0 10px 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.85rem;font-weight:600;color:var(--acc)}
+.brand h1{font:800 1.5rem/1.1 var(--fd);margin:6px 0}
+.brand p{margin:0;color:var(--mut);font-size:.88rem;line-height:1.45}
+nav{display:flex;flex-direction:column;gap:2px}
+nav .grp{font-size:.8rem;font-weight:600;color:var(--mut);padding:16px 10px 4px}
+nav button{all:unset;display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:min(var(--r),8px);cursor:pointer;font-size:.95rem}
+nav button .n{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sw,var(--mut));font-size:0;opacity:.75}
+nav button:hover{background:var(--s2)}
+nav button.on{background:var(--acc-s);color:var(--acc);font-weight:600}
+nav button.on .n{opacity:1;box-shadow:0 0 0 3px var(--s1),0 0 0 4px var(--sw,var(--acc))}
+nav button.seen:not(.on) .n{opacity:1}
+[data-s=mappa],[data-s=es],[data-s=err],[data-s=quiz]{--sw:#93A0B3}
+[data-s=fq],[data-s=segno],[data-tt=topo]{--sw:#6FB3E8}
+[data-s=syl],[data-tt=bau]{--sw:#FF4D5E}
+[data-s=iso],[data-s=ori],[data-tt=mir]{--sw:#A99BFF}
+[data-s=perp],[data-tt=blue]{--sw:#8FD3FF}
+[data-s=cross],[data-tt=note]{--sw:#FF79B0}
+main{width:100%;max-width:840px;margin:0 auto;padding:46px 32px 80px}
+section{display:none}section.on{display:block}
+h2{font:700 2.6rem/1.05 var(--fd);margin:6px 0 30px;position:relative}
+h3{font:700 1.15rem/1.3 var(--fd);margin:0 0 10px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 16px;overflow-x:auto}
+.tag{display:block;font:700 1.05rem/1.3 var(--fd);margin-bottom:4px;color:var(--mut)}
+.def{border-left:4px solid var(--acc)}.def .tag{color:var(--acc)}
+.thm{border-left:4px solid var(--ok)}.thm .tag{color:var(--ok)}
+.warn{border-left:4px solid var(--warn)}.warn .tag{color:var(--warn)}
+.bug{border-left:4px solid var(--bad)}.bug .tag{color:var(--bad)}
+.easy{background:linear-gradient(var(--vio-s),var(--vio-s)),var(--s1)}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+ul,ol{padding-left:1.3em}li{margin:5px 0}
+ol.steps li::marker{color:var(--acc);font-weight:700}
+details{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);padding:0 14px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:10px 14px;margin:0 -14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mut);font-weight:400}details[open] summary::after{content:"−"}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--mut);font-weight:600;font-size:.85rem}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--ok-s);color:var(--ok)}.p-neg{background:color-mix(in srgb,var(--cv) 16%,transparent);color:var(--cv)}.p-bad{background:var(--bad-s);color:var(--bad)}.p-w{background:var(--warn-s);color:var(--warn)}
+.cv{color:var(--cv);font-weight:600}.cw{color:var(--cw);font-weight:600}.cg{color:var(--cg);font-weight:600}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.ctrl button{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--s1);color:var(--txt);border-radius:min(var(--r),8px);padding:7px 13px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ctrl button:hover{border-color:var(--acc)}
+.ctrl button:active{transform:scale(.96)}
+.ctrl button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.ctrl button.on,.ctrl button.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.dots{color:var(--mut);font-size:.88rem;font-variant-numeric:tabular-nums}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 26px}
+.chain>span{background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.92rem}
+.chain>i{color:var(--mut);font-style:normal}
+.grp-t{font:700 1.2rem/1.3 var(--fd);margin:28px 0 10px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.path li{display:flex;gap:14px;align-items:center;margin:0;background:var(--s1);border:1px solid var(--line);border-left:6px solid var(--sw);border-radius:var(--r);padding:12px 16px;cursor:pointer;transition:transform .15s}
+.path li:hover{transform:translateX(4px)}
+.path .n{flex:none;font:800 1.3rem/1 var(--fd);color:var(--sw);width:1.4em}
+.path b{display:block}.path small{color:var(--mut);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{background:var(--s2);border-radius:var(--r);padding:12px 14px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+canvas{width:100%;aspect-ratio:1;display:block;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.out{margin:0;padding:6px 18px;font-size:.95rem}
+.out .row{padding:9px 0;border-bottom:1px solid var(--line)}.out .row:last-child{border:0}
+.out .k{display:block;font-size:.82rem;font-weight:600;color:var(--mut);margin-bottom:2px}
+.screen{min-height:210px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--s2);border-radius:var(--r);padding:16px;overflow-x:auto}
+.cap{color:var(--mut);margin:12px 0 14px;text-align:center;min-height:3.2em}
+.bar{height:4px;background:var(--s2);border-radius:4px;overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.score{position:sticky;top:12px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.score b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q:first-child{padding-top:0}.q:last-child{border:0;padding-bottom:0}
+.q .opts{display:grid;gap:6px;margin-top:10px}
+.q .opts button{text-align:left;font:inherit;font-size:.95rem;background:var(--s2);color:var(--txt);border:1px solid transparent;border-radius:min(var(--r),8px);padding:9px 12px;cursor:pointer}
+.q .opts button:hover{border-color:var(--line)}
+.q .opts button.right{border-color:var(--ok);background:var(--ok-s)}
+.q .opts button.wrong{border-color:var(--bad);background:var(--bad-s)}
+.q .why{display:none;color:var(--mut);margin-top:8px;font-size:.93rem}
+.pager{display:flex;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.pager button{all:unset;cursor:pointer;flex:1;max-width:50%;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--s1);font-weight:600}
+.pager button small{display:block;color:var(--mut);font-size:.8rem;font-weight:400}
+.pager .nx{text-align:right;margin-left:auto}
+.pager button:hover{border-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer}
+input[type=range]:disabled{opacity:.35;cursor:default}
+.sl{display:grid;grid-template-columns:4.6em 1fr 3em;gap:10px;align-items:center;margin:2px 0;font-size:.93rem}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.widget{border-top:3px solid var(--acc)}
+.widget>p{margin:.2em 0 14px}
+.widget .out{padding:0;margin-top:6px}
+.prog{height:4px;background:var(--s2);border-radius:4px;margin:14px 0 4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+@keyframes swap{from{opacity:0;transform:translateX(16px)}}
+@keyframes pop{40%{transform:scale(1.035)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bump{40%{transform:scale(1.35)}}
+.swap{animation:swap .35s ease}.pop{animation:pop .4s ease}.shake{animation:shake .35s}.bump{display:inline-block;animation:bump .4s ease}
+
+/* ===== identità per argomento ===== */
+/* topografia: il titolo poggia su curve di livello */
+[data-t=topo] h2{font-size:3.1rem;padding-bottom:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='30' fill='none' stroke-width='1.4'%3E%3Cpath d='M0 8c80-10 160 12 240 2s200-8 360 4' stroke='%236FB3E8'/%3E%3Cpath d='M0 16c90-10 170 12 250 2s190-8 350 4' stroke='%23C9A36A'/%3E%3Cpath d='M0 24c100-10 180 12 260 2s180-8 340 4' stroke='%23FF7A6B'/%3E%3C/svg%3E") left bottom/600px 30px no-repeat}
+[data-t=topo] .card{box-shadow:inset 0 0 0 3px var(--s1),inset 0 0 0 4px var(--line)}
+[data-t=topo] .def,[data-t=topo] .thm,[data-t=topo] .warn,[data-t=topo] .bug{box-shadow:none}
+/* bauhaus: i minori di testa sono quadrati annidati dall'angolo in alto a sinistra */
+[data-t=bau] h2{display:flex;align-items:center;gap:22px;font-weight:800;letter-spacing:-.02em}
+[data-t=bau] h2::before{content:"";flex:none;width:66px;height:66px;border:2px solid var(--txt);
+ background:linear-gradient(#D7263D,#D7263D) 0 0/22px 22px no-repeat,linear-gradient(#F2C14E,#F2C14E) 0 0/44px 44px no-repeat,#1B4EA0;animation:nest 1.2s ease-out}
+@keyframes nest{0%{background-size:0 0,0 0,auto}35%{background-size:22px 22px,0 0,auto}70%{background-size:22px 22px,44px 44px,auto}}
+[data-t=bau] .card{border:2px solid var(--txt);box-shadow:6px 6px 0 #1B4EA0}
+[data-t=bau] .def{border-left:10px solid #1B4EA0}[data-t=bau] .thm{border-left:10px solid #F2C14E}[data-t=bau] .warn{border-left:10px solid #D7263D}
+[data-t=bau] .easy{background:rgba(242,193,78,.1)}
+[data-t=bau] .ctrl button{border:2px solid var(--txt)}
+[data-t=bau] .mat3 input.k{border-color:#D7263D;box-shadow:0 0 0 2px #D7263D;background:#F2C14E55}
+/* specchio: il titolo si riflette (verticale per le isometrie, orizzontale per l'orientazione) */
+[data-t=mir] .card{backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 14px 34px -18px rgba(0,0,0,.7)}
+[data-t=mir] h2{font-weight:700;font-size:3rem;letter-spacing:-.015em}
+#iso h2{-webkit-box-reflect:below -6px linear-gradient(transparent 35%,rgba(169,155,255,.3));margin-bottom:56px}
+#ori h2{display:flex;gap:.4em;flex-wrap:wrap}
+#ori h2::after{content:attr(data-m);transform:scaleX(-1);opacity:.28;font-style:italic}
+/* blueprint: riquadri a linee bianche con tacche d'angolo */
+[data-t=blue] h2{font-weight:800;font-stretch:115%;font-size:2.5rem;padding-left:44px}
+[data-t=blue] h2::before{content:"";position:absolute;left:0;bottom:.18em;width:28px;height:28px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+ background:linear-gradient(#fff,#fff) 7px calc(100% - 9px)/9px 2px no-repeat,linear-gradient(#fff,#fff) 7px calc(100% - 9px)/2px 9px no-repeat}
+[data-t=blue] .card{border-color:var(--line);background:linear-gradient(#fff,#fff) 0 0/12px 1px no-repeat,linear-gradient(#fff,#fff) 0 0/1px 12px no-repeat,linear-gradient(#fff,#fff) 100% 100%/12px 1px no-repeat,linear-gradient(#fff,#fff) 100% 100%/1px 12px no-repeat,var(--s1)}
+[data-t=blue] aside{background:#08223F}
+[data-t=blue] .ctrl button.on,[data-t=blue] .ctrl button.primary{color:#0A2A50}
+/* quaderno: titolo a mano, niente scatole, margine rosso */
+[data-t=note] h2{font-size:3.6rem;font-weight:700;line-height:1;padding-right:120px}
+[data-t=note] h2::after{content:"";position:absolute;right:0;top:-8px;width:110px;height:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 80' fill='none' stroke-linecap='round' stroke-width='2.4'%3E%3Cpath d='M30 66 95 62' stroke='%23FFB36B'/%3E%3Cpath d='m88 56 7 6-8 5' stroke='%23FFB36B'/%3E%3Cpath d='M30 66 58 40' stroke='%239CC9FF'/%3E%3Cpath d='m49 41 9-1-1 9' stroke='%239CC9FF'/%3E%3Cpath d='M30 66 31 8' stroke='%23FF79B0' stroke-width='3'/%3E%3Cpath d='m25 15 6-7 6 7' stroke='%23FF79B0' stroke-width='3'/%3E%3Cpath d='M14 52c-8-8 0-18 9-16' stroke='%23EEF3E8' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat}
+[data-t=note] .card{background:transparent;border:0;border-left:2px solid #E3A0A0;border-radius:0;padding:6px 0 6px 22px}
+[data-t=note] .widget{background:var(--s1);border:1px solid var(--line);border-left:2px solid #E3A0A0;padding:18px 20px;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+[data-t=note] .tag,[data-t=note] .hint,[data-t=note] h3{font-family:"Caveat",cursive;font-size:1.35rem}
+[data-t=note] .hint{font-size:1.2rem}
+/* lampada: il titolo proietta la sua ombra */
+[data-t=lamp] h2{font-weight:800;font-size:3.1rem;letter-spacing:-.02em;text-shadow:1px 2px 0 #3a2c1c,2px 4px 0 #33271a,3px 6px 0 #2c2217,4px 8px 0 #251d14,5px 10px 0 #201912,6px 12px 0 #1c1610}
+[data-t=lamp] .card{box-shadow:0 18px 30px -22px rgba(0,0,0,.9)}
+/* quadrante: il titolo accanto a un quadrante con due assi ortonormali */
+[data-t=dial] h2{display:flex;align-items:center;gap:18px;font-weight:700;letter-spacing:.01em}
+[data-t=dial] h2::before{content:"";flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--acc);
+ background:linear-gradient(var(--cw),var(--cw)) 50% 50%/24px 3px no-repeat,linear-gradient(var(--cv),var(--cv)) 50% 50%/3px 24px no-repeat,repeating-conic-gradient(var(--line) 0 2deg,transparent 2deg 30deg);
+ background-position:calc(50% + 12px) 50%,50% calc(50% - 12px),0 0;animation:turn 1.4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes turn{from{transform:rotate(-120deg)}}
+/* prisma: sotto il titolo lo spettro */
+[data-t=spec] h2{font-weight:700;font-size:2.4rem;letter-spacing:-.01em;padding-bottom:22px}
+[data-t=spec] h2::after{content:"";position:absolute;left:0;bottom:0;width:min(520px,100%);height:6px;border-radius:3px;
+ background:linear-gradient(90deg,#FF5A5A,#FFB15A,#FFE45A,#6BE08B,#5AB4FF,#8B6BFF,#D36BFF);animation:spread 1.2s ease-out;transform-origin:left}
+@keyframes spread{from{transform:scaleX(.04)}}
+[data-s=gs],[data-tt=lamp]{--sw:#FFC46B}
+[data-s=ortm],[data-tt=dial]{--sw:#4FD1C5}
+[data-s=spet],[data-tt=spec]{--sw:#C3A6FF}
+/* metro: il titolo poggia su un metro da sarto */
+[data-t=metro] h2{font-weight:800;font-size:3.4rem;letter-spacing:.01em;padding-bottom:30px}
+[data-t=metro] h2::after{content:"";position:absolute;left:0;bottom:0;width:min(560px,100%);height:22px;border-radius:2px;
+ background:repeating-linear-gradient(90deg,#16171A 0 1px,transparent 1px 10px) 0 0/100% 8px no-repeat,repeating-linear-gradient(90deg,#16171A 0 2px,transparent 2px 50px) 0 0/100% 14px no-repeat,#F5C518;animation:unroll 1s ease-out;transform-origin:left}
+@keyframes unroll{from{transform:scaleX(.05)}}
+[data-t=metro] .card{border-top:3px solid var(--line)}
+[data-s=ps],[data-s=norma],[data-tt=metro]{--sw:#F5C518}
+[data-s=lab]{--sw:#FFC46B}[data-s=basi]{--sw:#4FD1C5}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bars .b{display:grid;grid-template-columns:7.6em 1fr 3em;gap:8px;align-items:center;font-size:.9rem}
+.bars .b b{text-align:right;font-variant-numeric:tabular-nums}
+.bars .t{height:14px;background:var(--s2);border-radius:7px;overflow:hidden}
+.bars .t i{display:block;height:100%;width:0;border-radius:7px;transition:width .15s,background .3s}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.93rem;cursor:pointer}
+/* base (mappa, ripasso) */
+[data-t=base] h2{font-weight:800;font-size:3rem;letter-spacing:-.03em}
+
+@media(prefers-reduced-motion:reduce){[data-t=bau] h2::before,[data-t=dial] h2::before,[data-t=metro] h2::after,[data-t=spec] h2::after{animation:none}.swap,.pop,.shake,.bump{animation:none}html,body{transition:none}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{z-index:10;height:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand,nav .grp{display:none}
+ nav{flex-direction:row;overflow-x:auto;gap:4px;scrollbar-width:none}
+ nav button{white-space:nowrap;flex:none}
+ main{padding:26px 16px 60px}
+ h2,[data-t] h2{font-size:2rem}
+ [data-t=note] h2{font-size:2.6rem}
+ .lab,.two{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+.mat3{display:inline-grid;grid-template-columns:repeat(3,64px);gap:6px;padding:10px;border-left:2px solid var(--txt);border-right:2px solid var(--txt);border-radius:6px;margin:4px 0 10px}
+.mat3 input{font:inherit;font-size:.95rem;width:64px;text-align:center;padding:7px 2px;border:1px solid var(--line);border-radius:8px;background:var(--s1);color:var(--txt);transition:background .25s,border-color .25s,box-shadow .25s}
+.mat3 input[readonly]{background:var(--s2);color:var(--mut)}
+.mat3 input.k{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-s);background:var(--acc-s)}
+.minors{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.minors>span{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--s2);font-variant-numeric:tabular-nums;transition:border-color .25s,transform .25s}
+.minors>span.k{border-color:var(--acc);transform:translateY(-2px)}
+.hint{color:var(--mut);font-size:.85rem;margin-top:6px}
+canvas.c3{cursor:move}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="eyebrow">Geometria e algebra lineare, lezioni 11–14</div><h1>Segni e simmetrie</h1><p>Prodotto scalare, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, $W^\perp$, prodotto vettoriale</p><div class="prog"><i id="progbar"></i></div><small class="dots" id="progtxt"></small></div>
+  <nav>
+    <button data-s="mappa" class="on"><span class="n">★</span>Mappa</button>
+    <div class="grp">Lezione 11</div>
+    <button data-s="ps"><span class="n">1</span>Prodotto scalare</button>
+    <button data-s="norma"><span class="n">2</span>Lunghezze e angoli</button>
+    <button data-s="lab"><span class="n">3</span>L'ombra di un vettore</button>
+    <button data-s="basi"><span class="n">4</span>Basi ortogonali</button>
+    <div class="grp">Lezione 12</div>
+    <button data-s="gs"><span class="n">5</span>Gram-Schmidt</button>
+    <button data-s="ortm"><span class="n">6</span>Matrici ortogonali</button>
+    <button data-s="spet"><span class="n">7</span>Teorema spettrale</button>
+    <div class="grp">Lezioni 12bis–12tres</div>
+    <button data-s="fq"><span class="n">8</span>Forme quadratiche</button>
+    <button data-s="segno"><span class="n">9</span>Segno e autovalori</button>
+    <button data-s="syl"><span class="n">10</span>Criterio di Sylvester</button>
+    <div class="grp">Lezione 14</div>
+    <button data-s="iso"><span class="n">11</span>Isometrie</button>
+    <button data-s="ori"><span class="n">12</span>Orientazione</button>
+    <button data-s="perp"><span class="n">13</span>Complemento ortogonale</button>
+    <button data-s="cross"><span class="n">14</span>Prodotto vettoriale</button>
+    <div class="grp">Ripasso</div>
+    <button data-s="es"><span class="n">▶</span>Esempi passo-passo</button>
+    <button data-s="err"><span class="n">!</span>Errori tipici</button>
+    <button data-s="quiz"><span class="n">✓</span>Quiz</button>
+  </nav>
+</aside>
+
+<main>
+
+<!-- ===================== MAPPA ===================== -->
+<section id="mappa" data-t="base" class="on">
+  <h2>Mappa delle lezioni 11–14</h2>
+  <div class="card easy"><span class="tag">La storia in 30 secondi</span><br>
+  <b>11:</b> il <b>prodotto scalare</b> permette di misurare: lunghezze, angoli, perpendicolarità, l'ombra di un vettore su un altro. In una base di vettori perpendicolari le coordinate si trovano senza sistemi.<br><br><b>12:</b> con <b>Gram-Schmidt</b> trasformi una base qualsiasi in una base di vettori perpendicolari. Messi in colonna danno una <b>matrice ortogonale</b> ($Q^{-1}=Q^T$). Il <b>teorema spettrale</b> dice quando una matrice si diagonalizza così: esattamente quando è simmetrica, $A=QDQ^T$. Le lezioni successive lo usano in due modi.<br><br>
+  <b>12bis–12tres:</b> una matrice simmetrica è anche un polinomio di grado 2, la <b>forma quadratica</b> $Q(\mathbf x)=\mathbf x^TA\mathbf x$. La domanda è: <b>che segno ha?</b> Si risponde con gli autovalori, oppure senza calcolarli, con i <b>minori di testa</b> (Sylvester). Servirà in Analisi 2 per massimi e minimi.<br><br>
+  <b>14:</b> le matrici <b>ortogonali</b> sono le trasformazioni che non deformano niente (<b>isometrie</b>). Il segno del determinante dice se "ribaltano" lo spazio (<b>orientazione</b>). Poi due attrezzi per la perpendicolarità: il <b>complemento ortogonale</b> $W^\perp$ e il <b>prodotto vettoriale</b>.</div>
+
+  <div class="chain"><span>$\langle\mathbf u,\mathbf v\rangle$</span><i>→</i><span>$\|\mathbf v\|$, angoli</span><i>→</i><span>ombra</span><i>→</i><span>Gram-Schmidt</span><i>→</i><span>$Q^{-1}=Q^T$</span><i>→</i><span>$A=A^T$</span><i>→</i><span>$Q=\mathbf x^TA\mathbf x$</span><i>→</i><span>segno da $\lambda_i$</span><i>→</i><span>Sylvester</span><i>→</i><span>$Q^TQ=I$</span><i>→</i><span>$\det=\pm1$</span><i>→</i><span>$W^\perp$</span><i>→</i><span>$\mathbf u\times\mathbf v$</span></div>
+
+  <div class="grp-t">Lezione 11: misurare</div>
+  <ol class="path">
+    <li data-go="ps" data-tt="metro" tabindex="0"><span class="n">1</span><div><b>Prodotto scalare</b><small>cos'è e come riconoscerlo con 3 controlli</small></div></li>
+    <li data-go="norma" data-tt="metro" tabindex="0"><span class="n">2</span><div><b>Lunghezze e angoli</b><small>norma, Carnot, Pitagora, Cauchy–Schwarz</small></div></li>
+    <li data-go="lab" data-tt="lamp" tabindex="0"><span class="n">3</span><div><b>L'ombra di un vettore</b><small>trascina i vettori e guarda la proiezione</small></div></li>
+    <li data-go="basi" data-tt="dial" tabindex="0"><span class="n">4</span><div><b>Basi ortogonali</b><small>coordinate con un solo prodotto scalare</small></div></li>
+  </ol>
+  <div class="grp-t">Lezione 12: raddrizzare e diagonalizzare</div>
+  <ol class="path">
+    <li data-go="gs" data-tt="lamp" tabindex="0"><span class="n">5</span><div><b>Gram-Schmidt</b><small>togli le ombre e la base diventa ortogonale</small></div></li>
+    <li data-go="ortm" data-tt="dial" tabindex="0"><span class="n">6</span><div><b>Matrici ortogonali</b><small>l'inversa è la trasposta, coordinate con un prodotto scalare</small></div></li>
+    <li data-go="spet" data-tt="spec" tabindex="0"><span class="n">7</span><div><b>Teorema spettrale</b><small>simmetrica ⇔ base ortonormale di autovettori</small></div></li>
+  </ol>
+  <div class="grp-t">Lezioni 12bis–12tres: il segno di una forma</div>
+  <ol class="path">
+    <li data-go="fq" data-tt="topo" tabindex="0"><span class="n">8</span><div><b>Forme quadratiche</b><small>dalla formula alla matrice (con la "metà")</small></div></li>
+    <li data-go="segno" data-tt="topo" tabindex="0"><span class="n">9</span><div><b>Segno e autovalori</b><small>scodella, sella, grondaia · ruota negli assi principali</small></div></li>
+    <li data-go="syl" data-tt="bau" tabindex="0"><span class="n">10</span><div><b>Criterio di Sylvester</b><small>minori di testa al posto degli autovalori</small></div></li>
+  </ol>
+  <div class="grp-t">Lezione 14: cosa resta uguale</div>
+  <ol class="path">
+    <li data-go="iso" data-tt="mir" tabindex="0"><span class="n">11</span><div><b>Isometrie</b><small>conservano lunghezze ⇔ matrice ortogonale</small></div></li>
+    <li data-go="ori" data-tt="mir" tabindex="0"><span class="n">12</span><div><b>Orientazione</b><small>il segno del determinante · mano destra e sinistra</small></div></li>
+    <li data-go="perp" data-tt="blue" tabindex="0"><span class="n">13</span><div><b>Complemento ortogonale</b><small>$W^\perp$, $V=W\oplus W^\perp$, come calcolarlo</small></div></li>
+    <li data-go="cross" data-tt="note" tabindex="0"><span class="n">14</span><div><b>Prodotto vettoriale</b><small>perpendicolare a entrambi, lungo quanto l'area</small></div></li>
+  </ol>
+
+  <div class="card" style="margin-top:26px"><h3>Se hai poco tempo, impara queste 13 righe</h3>
+  <table>
+   <tr><td>Lunghezza e perpendicolarità</td><td>$\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$, $\ \mathbf u\perp\mathbf v\iff\langle\mathbf u,\mathbf v\rangle=0$</td></tr>
+   <tr><td>Ombra di $\mathbf v$ su $\mathbf w$</td><td>$\dfrac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf w\|^2}\,\mathbf w$</td></tr>
+   <tr><td>Coordinate in base ortogonale</td><td>$c_i=\dfrac{\langle\mathbf v,\mathbf v_i\rangle}{\|\mathbf v_i\|^2}$</td></tr>
+   <tr><td>Gram-Schmidt</td><td>$\mathbf w_k=\mathbf v_k-\sum_{i<k}\frac{\langle\mathbf v_k,\mathbf w_i\rangle}{\|\mathbf w_i\|^2}\mathbf w_i$</td></tr>
+   <tr><td>Matrice ortogonale</td><td>$Q^TQ=I\iff$ colonne ortonormali $\iff Q^{-1}=Q^T$</td></tr>
+   <tr><td>Teorema spettrale</td><td>$A^T=A\iff A=QDQ^T$ con $Q$ ortogonale</td></tr>
+   <tr><td>Matrice di $Q$</td><td>diagonale = coeff. di $x_j^2$; fuori diagonale = <b>metà</b> del coeff. di $x_jx_k$</td></tr>
+   <tr><td>Segno con autovalori</td><td>tutti $>0$ def. pos.; tutti $<0$ def. neg.; $\ge0$ semidef.; segni misti indefinita</td></tr>
+   <tr><td>$n=2$</td><td>$\det<0$ indefinita; $\det>0$: segno di $a_{11}$; $\det=0$ semidefinita</td></tr>
+   <tr><td>Sylvester</td><td>$+,+,+$ def. pos.; $-,+,-$ def. neg.; tutti $\ne0$ e altro: indefinita; uno $=0$: non decide</td></tr>
+   <tr><td>Isometria</td><td>$\|L\mathbf v\|=\|\mathbf v\|\iff Q^TQ=I$ (basi ortonormali) $\Rightarrow\det=\pm1$</td></tr>
+   <tr><td>$W^\perp$</td><td>$W=\ker A\Rightarrow W^\perp=\mathrm{Row}(A)$; $\ \dim W^\perp=n-\dim W$</td></tr>
+   <tr><td>$\mathbf u\times\mathbf v$</td><td>$(y_1z_2-z_1y_2,\ z_1x_2-x_1z_2,\ x_1y_2-y_1x_2)$, norma = area</td></tr>
+  </table></div>
+</section>
+
+<section id="ps" data-t="metro">
+  <h2>Il prodotto scalare</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Conosci già quello del liceo: $\langle(x_1,x_2),(y_1,y_2)\rangle=x_1y_1+x_2y_2$. Moltiplichi componente per componente e sommi.<br>
+  Esempio: $\langle(3,4),(3,4)\rangle=9+16=25$, e $\sqrt{25}=5$ è la lunghezza di $(3,4)$. Invece $\langle(1,0),(0,1)\rangle=0$: i due vettori sono perpendicolari.<br><br>
+  La lezione generalizza: un "prodotto scalare" è <b>qualsiasi regola</b> che prende due vettori, dà un numero e si comporta come quello del liceo. Quindi bisogna saper riconoscere quando una regola si comporta così.</div>
+
+  <div class="card def"><span class="tag">Definizione (forma bilineare)</span><br>
+  $L:V\times V\to\mathbb R$ è <b>bilineare</b> se è lineare in ciascun argomento quando tieni fermo l'altro:
+  $$L(\alpha\mathbf u+\beta\mathbf u',\mathbf v)=\alpha L(\mathbf u,\mathbf v)+\beta L(\mathbf u',\mathbf v),\quad\text{e lo stesso nel 2° posto.}$$
+  È la proprietà distributiva $(a+b)c=ac+bc$, scritta per vettori.</div>
+
+  <div class="card def"><span class="tag">Definizione (prodotto scalare, spazio euclideo)</span><br>
+  Un <b>prodotto scalare</b> su $V$ è una forma bilineare che è anche
+  <ol><li><b>simmetrica</b>: $\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle$;</li>
+  <li><b>definita positiva</b>: $\langle\mathbf v,\mathbf v\rangle\ge0$, e vale $0$ <b>solo</b> per $\mathbf v=\mathbf 0$.</li></ol>
+  Uno <b>spazio euclideo</b> è uno spazio vettoriale con un prodotto scalare scelto. In pratica è uno spazio dove si può misurare.</div>
+
+  <div class="card"><h3>La ricetta per l'esame: "$L$ è un prodotto scalare?"</h3>
+  <ol class="steps">
+   <li><b>Bilineare?</b> Ogni termine deve contenere <b>esattamente una</b> $x_i$ e <b>una</b> $y_j$ (tipo $x_1y_2$). Se trovi $x_1^2$, $x_1+y_1$ o una costante, la risposta è no.</li>
+   <li><b>Simmetrica?</b> Scambia ogni $x$ con la $y$ corrispondente. Se la formula resta uguale, la risposta è sì.</li>
+   <li><b>Definita positiva?</b> Metti $\mathbf y=\mathbf x$ e guarda $L(\mathbf x,\mathbf x)$.
+     <ul><li>Prova $(1,0),(0,1),(1,1),(1,-1)$. Se uno di questi dà un valore $\le0$, non è un prodotto scalare.</li>
+     <li>Se non trovi controesempi, scrivi $L(\mathbf x,\mathbf x)$ come somma di quadrati.</li></ul></li>
+  </ol></div>
+
+  <div class="card widget"><span class="tag">Prova tu: il "cerchio" di una regola</span>
+  <p>Scegli i coefficienti di $L(\mathbf x,\mathbf y)=a\,x_1y_1+b\,(x_1y_2+x_2y_1)+c\,x_2y_2$, che è già bilineare e simmetrica. La curva <span><b>blu</b></span> contiene i vettori "lunghi 1" per questa regola, cioè quelli con $L(\mathbf x,\mathbf x)=1$. Il tratteggio è il cerchio normale. Se la curva è un'<b>ellisse chiusa</b>, la regola è definita positiva. Le direzioni <span style="color:var(--bad)"><b>rosse</b></span> danno $L(\mathbf x,\mathbf x)\le0$: lì non si può misurare.</p>
+  <div class="ctrl" id="fpre"><button data-f="1,0.5,1">PDF: con ½ ✓</button><button data-f="1,3,1">PDF: con 3 ✗</button><button data-f="1,1,1">PDF: semidefinita</button><button data-f="2,0,1">$2x_1y_1+x_2y_2$</button><button data-f="3,1.4,0.5">trappola</button></div>
+  <div class="lab"><canvas id="cvF"></canvas><div>
+    <div class="sl"><label for="fa">$a$</label><input type="range" id="fa" min="-2" max="4" step="0.1" value="1"><output id="fav"></output></div><div class="sl"><label for="fb">$b$</label><input type="range" id="fb" min="-3" max="3" step="0.1" value="0.5"><output id="fbv"></output></div><div class="sl"><label for="fc">$c$</label><input type="range" id="fc" min="-2" max="4" step="0.1" value="1"><output id="fcv"></output></div>
+    <div class="out" id="fout"></div></div></div></div>
+  <div class="card"><h3>Gli esempi del PDF</h3>
+  <table>
+   <tr><th>$L(\mathbf x,\mathbf y)$</th><th>Esito</th><th>Perché</th></tr>
+   <tr><td>$x_1y_2-x_2y_1$ (det)</td><td><span class="pill p-bad">no</span></td><td>bilineare ma <b>antisimmetrica</b>: $L(\mathbf x,\mathbf y)=-L(\mathbf y,\mathbf x)$</td></tr>
+   <tr><td>$x_1y_1+x_2y_2$</td><td><span class="pill p-ok">sì</span></td><td>lo standard: $L(\mathbf x,\mathbf x)=x_1^2+x_2^2$</td></tr>
+   <tr><td>$x_1y_1+x_2y_2+\tfrac12(x_1y_2+x_2y_1)$</td><td><span class="pill p-ok">sì</span></td><td>$L(\mathbf x,\mathbf x)=x_1^2+x_1x_2+x_2^2=x_1^2(t^2+t+1)$ con $t=x_2/x_1$, e $\Delta<0$, quindi è sempre $>0$</td></tr>
+   <tr><td>$x_1y_1+x_2y_2+3(x_1y_2+x_2y_1)$</td><td><span class="pill p-bad">no</span></td><td>$L\big((1,-1),(1,-1)\big)=1+1-6=-4<0$</td></tr>
+   <tr><td>$x_1y_1+x_2y_2+(x_1y_2+x_2y_1)$</td><td><span class="pill p-bad">no</span></td><td>$L(\mathbf x,\mathbf x)=(x_1+x_2)^2\ge0$, ma vale $0$ in $(1,-1)\ne\mathbf 0$. È solo <b>semi</b>definita</td></tr>
+  </table></div>
+
+  <div class="card"><h3>Non solo $\mathbb R^n$</h3>
+  Anche le funzioni hanno un prodotto scalare: $\langle f,g\rangle=\int_a^b f(x)g(x)\,dx$ sullo spazio $L^2[a,b]$, che ha dimensione infinita. Ogni sottospazio di uno spazio euclideo è euclideo, ad esempio i polinomi $P_n$ con lo stesso integrale.
+  <div class="dots">Su $\mathbb C$ esistono gli spazi hermitiani, ma nel corso non si fanno.</div></div>
+</section>
+
+<section id="norma" data-t="metro">
+  <h2>Lunghezze, angoli e i tre teoremi</h2>
+  <div class="card def"><span class="tag">Norma e distanza</span><br>
+  $$\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}\qquad\mathrm{dist}(\mathbf u,\mathbf v)=\|\mathbf v-\mathbf u\|$$
+  Esempio: $\|(1,2,2)\|=\sqrt{1+4+4}=3$.<br>
+  Proprietà: $\|\mathbf v\|=0\iff\mathbf v=\mathbf 0$; $\ \|\alpha\mathbf v\|=|\alpha|\,\|\mathbf v\|$, cioè il numero esce in <b>valore assoluto</b>; $\ \|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|$.</div>
+
+  <div class="card def"><span class="tag">Ortogonalità</span><br>
+  $\mathbf u\perp\mathbf v$ se $\langle\mathbf u,\mathbf v\rangle=0$. Il vettore nullo è ortogonale a tutto.<br>
+  Il <b>segno</b> del prodotto scalare dice com'è l'angolo: <span class="pill p-ok">$>0$ acuto</span> <span class="pill p-w">$=0$ retto</span> <span class="pill p-neg">$<0$ ottuso</span></div>
+
+  <div class="card thm"><span class="tag">Teorema 1: Carnot e Pitagora</span>
+  $$\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2+2\langle\mathbf u,\mathbf v\rangle\qquad\text{(Carnot)}$$
+  Se $\mathbf u\perp\mathbf v$ il termine misto sparisce: $\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2$ (Pitagora).
+  <details><summary>Dimostrazione (da sapere)</summary>
+  È il quadrato di un binomio, $(a+b)^2=a^2+2ab+b^2$, fatto con i vettori:
+  $$\langle\mathbf u+\mathbf v,\mathbf u+\mathbf v\rangle\overset{\text{bilin.}}=\langle\mathbf u,\mathbf u\rangle+\langle\mathbf u,\mathbf v\rangle+\langle\mathbf v,\mathbf u\rangle+\langle\mathbf v,\mathbf v\rangle\overset{\text{simm.}}=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2.$$
+  Con la differenza: $\|\mathbf u-\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2-2\langle\mathbf u,\mathbf v\rangle$. Nel piano $\langle\mathbf u,\mathbf v\rangle=ab\cos\alpha$, e ritrovi il teorema del coseno $c^2=a^2+b^2-2ab\cos\alpha$.</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: Carnot diventa Pitagora</span>
+  <p>Cambia l'angolo tra <span class="cw">$\mathbf u$</span> e <span class="cv">$\mathbf v$</span>. La barra in mezzo è il termine misto $2\langle\mathbf u,\mathbf v\rangle$. È <span style="color:var(--ok)"><b>verde</b></span> se l'angolo è acuto e si aggiunge, <span style="color:var(--cv)"><b>blu</b></span> se è ottuso e si toglie. A $90^\circ$ sparisce.</p>
+  <div class="lab"><canvas id="cvC"></canvas><div>
+    <div class="sl"><label for="cu">$\|\mathbf u\|$</label><input type="range" id="cu" min="0.5" max="2.7" step="0.1" value="2.5"><output id="cuv"></output></div><div class="sl"><label for="cn">$\|\mathbf v\|$</label><input type="range" id="cn" min="0.5" max="2.7" step="0.1" value="2"><output id="cnv"></output></div><div class="sl"><label for="ct">angolo</label><input type="range" id="ct" min="0" max="180" step="any" value="60"><output id="ctv"></output></div>
+    <div class="ctrl" style="margin:10px 0"><button id="cplay"></button><button id="c90">Metti 90°</button></div>
+    <div class="bars">
+      <div class="b"><span>$\|\mathbf u\|^2+\|\mathbf v\|^2$</span><div class="t"><i id="cb1"></i></div><b id="cbv1"></b></div>
+      <div class="b"><span>$2\langle\mathbf u,\mathbf v\rangle$</span><div class="t"><i id="cb2"></i></div><b id="cbv2"></b></div>
+      <div class="b"><span>$\|\mathbf u+\mathbf v\|^2$</span><div class="t"><i id="cb3"></i></div><b id="cbv3"></b></div>
+    </div>
+    <div id="cmsg" style="margin-top:12px"></div></div></div></div>
+  <div class="card thm"><span class="tag">Teorema 2: Cauchy–Schwarz–Bunjakovskij (C.S.B.)</span>
+  $$|\langle\mathbf v,\mathbf w\rangle|\le\|\mathbf v\|\,\|\mathbf w\|,\qquad\text{con uguaglianza}\iff\mathbf v,\mathbf w\text{ linearmente dipendenti (paralleli).}$$
+  <b>Perché ci interessa:</b> il rapporto $\frac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf v\|\|\mathbf w\|}$ sta sempre tra $-1$ e $1$. Quindi si può <b>definire l'angolo</b> in qualsiasi spazio euclideo:
+  $$\widehat{(\mathbf v,\mathbf w)}=\arccos\frac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf v\|\,\|\mathbf w\|}\in[0,\pi]\qquad(\mathbf v,\mathbf w\neq\mathbf 0)$$
+  Esempio: $(1,2)$ e $(3,1)$: $\cos\alpha=\frac{5}{\sqrt5\sqrt{10}}=\frac1{\sqrt2}$, quindi $\alpha=\pi/4$.
+  <details><summary>Dimostrazione (da sapere): "l'ombra non è più lunga del vettore"</summary>
+  Se $\mathbf w=\mathbf 0$ entrambi i membri valgono $0$. Altrimenti scomponi $\mathbf v=\mathbf v_0+\mathbf v_\perp$, con $\mathbf v_0$ l'ombra di $\mathbf v$ su $\mathbf w$ e $\mathbf v_\perp\perp\mathbf w$ (vedi il Lab). Per Pitagora
+  $$\|\mathbf v\|^2=\|\mathbf v_0\|^2+\|\mathbf v_\perp\|^2\ge\|\mathbf v_0\|^2=\frac{\langle\mathbf v,\mathbf w\rangle^2}{\|\mathbf w\|^2}.$$
+  Moltiplica per $\|\mathbf w\|^2$ e prendi la radice. L'uguaglianza vale solo se $\mathbf v_\perp=\mathbf 0$, cioè $\mathbf v\in\mathrm{span}\{\mathbf w\}$. $\blacksquare$</details></div>
+
+  <div class="card thm"><span class="tag">Disuguaglianza triangolare</span>
+  $$\|\mathbf u+\mathbf v\|^2\overset{\text{Carnot}}=\|\mathbf u\|^2+\|\mathbf v\|^2+2\langle\mathbf u,\mathbf v\rangle\overset{\text{C.S.B.}}\le\|\mathbf u\|^2+\|\mathbf v\|^2+2\|\mathbf u\|\|\mathbf v\|=(\|\mathbf u\|+\|\mathbf v\|)^2$$
+  In un triangolo un lato non supera la somma degli altri due: la strada dritta è la più corta.</div>
+</section>
+
+<section id="lab" data-t="lamp">
+  <h2>Lab: l'ombra di un vettore</h2>
+  <div class="card">Trascina le punte di <span class="cv">$\mathbf v$</span> (blu) e <span class="cw">$\mathbf w$</span> (arancione). Il pallino pieno è l'<b>ombra</b> $\mathbf v_0$ di $\mathbf v$ sulla retta di $\mathbf w$. Il segmento <span class="cg">verde</span> va dall'ombra alla punta di $\mathbf v$ ed è sempre perpendicolare alla retta.<br>
+  <b>Questa figura è anche Gram-Schmidt in 2D:</b> con $\mathbf v_1=\mathbf w$ e $\mathbf v_2=\mathbf v$ ottieni $\mathbf w_1=\mathbf w$ e $\mathbf w_2=$ il vettore verde riportato nell'origine (tratteggiato).</div>
+  <div class="ctrl" id="labpre">
+    <button data-p="3,2,1,1">L11: $(3,2)$ su $y=x$</button>
+    <button data-p="2,2,3,1">L12: G-S $(3,1),(2,2)$</button>
+    <button data-p="-2,3,3,2">perpendicolari</button>
+    <button data-p="-2,-1,4,2">paralleli</button>
+    <button id="labplay"></button>
+  </div>
+  <div class="lab">
+    <canvas id="cvL"></canvas>
+    <div class="out" id="labout"></div>
+  </div>
+</section>
+
+<section id="basi" data-t="dial">
+  <h2>Basi ortogonali e ortonormali</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Gli assi $x,y,z$ sono il modello: tre direzioni perpendicolari, lunghe $1$. Una base così rende tutto facile. Per sapere "quanto $\mathbf v$ va lungo l'asse $i$" basta un prodotto scalare, senza sistemi.</div>
+
+  <div class="card def"><span class="tag">Definizioni</span><br>
+  <b>Sistema ortogonale</b>: vettori a due a due perpendicolari, $\langle\mathbf v_i,\mathbf v_j\rangle=0$ per $i\ne j$.<br>
+  <b>Base ortonormale</b>: base ortogonale con in più $\|\mathbf v_i\|=1$ per ogni $i$. Si scrive $\langle\mathbf v_i,\mathbf v_j\rangle=\delta_{ij}$, cioè $1$ se $i=j$ e $0$ altrimenti.<br>
+  <b>Normalizzare</b>: dividere ogni vettore per la sua lunghezza, $\mathbf u_i=\mathbf v_i/\|\mathbf v_i\|$. Esempio: $(3,4)\to(3/5,4/5)$.</div>
+
+  <div class="card thm"><span class="tag">Teorema 3</span><br>
+  Vettori <b>non nulli</b> a due a due ortogonali sono <b>linearmente indipendenti</b>.<br>
+  <b>Corollario:</b> se $\dim V=n$, allora $n$ vettori non nulli a due a due ortogonali formano una base. Non serve la riduzione a scala.
+  <details><summary>Dimostrazione (da sapere)</summary>
+  Supponi $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$. Fai il prodotto scalare di entrambi i lati con $\mathbf v_j$. A sinistra sopravvive solo il termine $j$, perché gli altri sono ortogonali: $c_j\|\mathbf v_j\|^2=0$. Siccome $\mathbf v_j\ne\mathbf 0$, segue $c_j=0$. Vale per ogni $j$. $\blacksquare$</details></div>
+
+  <div class="card thm"><span class="tag">Teorema 4: coordinate gratis</span><br>
+  Se $\{\mathbf v_1,\dots,\mathbf v_n\}$ è una base <b>ortogonale</b>, le coordinate di $\mathbf v$ sono le "ombre":
+  $$c_i=\frac{\langle\mathbf v,\mathbf v_i\rangle}{\|\mathbf v_i\|^2}\qquad\text{(se ortonormale: }c_i=\langle\mathbf v,\mathbf v_i\rangle).$$
+  La dimostrazione è la stessa del Teorema 3: fai il prodotto scalare di $\mathbf v=\sum c_i\mathbf v_i$ con $\mathbf v_j$.</div>
+
+  <div class="card widget"><span class="tag">Prova tu: coordinate come ombre</span>
+  <p>Trascina <span class="cv">$\mathbf v$</span>, ruota la base e allunga $\mathbf b_1$. Le ombre di $\mathbf v$ sulle due rette, calcolate con $c_i=\frac{\langle\mathbf v,\mathbf b_i\rangle}{\|\mathbf b_i\|^2}$, ricostruiscono $\mathbf v$ esattamente. Poi passa alla base <b>storta</b> e guarda la formula sbagliare.</p>
+  <div class="ctrl" id="bmode"><button data-b="90" class="on">Base ortogonale</button><button data-b="60">Base storta (60°)</button></div>
+  <div class="lab"><canvas id="cvB"></canvas><div>
+    <div class="sl"><label for="bp">rotazione</label><input type="range" id="bp" min="0" max="180" step="1" value="30"><output id="bpv"></output></div><div class="sl"><label for="bl">$\|\mathbf b_1\|$</label><input type="range" id="bl" min="0.5" max="2.5" step="0.1" value="1.5"><output id="blv"></output></div>
+    <div class="out" id="bout"></div></div></div></div>
+  <div class="card"><h3>Confronto: $\mathbf v=(3,2)$ nella base $\{(1,1),(1,-1)\}$</h3>
+  <div class="two">
+   <div><b>Metodo generale</b><br>Risolvi $c_1+c_2=3$, $c_1-c_2=2$.<br>Due equazioni, sostituzioni.</div>
+   <div><b>Metodo ortogonale</b><br>$c_1=\frac{3+2}{2}=\frac52$, $c_2=\frac{3-2}{2}=\frac12$.<br>Fatto.</div>
+  </div>
+  <div class="dots" style="margin-top:8px">Nota: $\frac52(1,1)=(\frac52,\frac52)$ è proprio l'ombra di $(3,2)$ sulla retta $y=x$, la stessa del Lab.</div></div>
+
+  <div class="card"><h3>Esempio del PDF (pp. 48–49)</h3>
+  $\mathbf v_1=(2,1,1)$, $\mathbf v_2=(-1,1,1)$, $\mathbf v_3=(0,-1,1)$.
+  <ol class="steps">
+   <li>Prodotti scalari: $-2+1+1=0$; $\ 0-1+1=0$; $\ 0-1+1=0$. Sono a due a due ortogonali.</li>
+   <li>Sono 3 vettori non nulli in $\mathbb R^3$, quindi formano una <b>base ortogonale</b> (Corollario).</li>
+   <li>Norme $\sqrt6,\sqrt3,\sqrt2$. Base ortonormale: $\frac1{\sqrt6}(2,1,1),\ \frac1{\sqrt3}(-1,1,1),\ \frac1{\sqrt2}(0,-1,1)$.</li>
+  </ol></div>
+</section>
+
+<!-- ===================== GRAM-SCHMIDT ===================== -->
+<section id="gs" data-t="lamp">
+  <h2>Gram-Schmidt</h2>
+  <div class="card easy"><span class="tag">L'idea in una frase</span><br>
+  Tieni il primo vettore così com'è. Da ogni vettore successivo <b>togli la sua ombra</b> sui vettori già sistemati. Quello che resta è perpendicolare a tutti loro.</div>
+
+  <div class="card def"><span class="tag">L'ombra su un sottospazio</span><br>
+  Se $W$ ha una base <b>ortogonale</b> $\{\mathbf w_1,\dots,\mathbf w_k\}$, l'ombra (proiezione ortogonale) di $\mathbf v$ su $W$ è la somma delle ombre sulle singole rette:
+  $$\mathbf v_0=\sum_{i=1}^{k}\frac{\langle\mathbf v,\mathbf w_i\rangle}{\|\mathbf w_i\|^2}\,\mathbf w_i,\qquad\mathbf v-\mathbf v_0\perp W.$$
+  Con una base <b>non</b> ortogonale questa formula è sbagliata: le ombre si sovrappongono. Ecco perché serve Gram-Schmidt.</div>
+
+  <div class="card thm"><span class="tag">Algoritmo</span>
+  $$\begin{aligned}
+  \mathbf w_1&=\mathbf v_1\\
+  \mathbf w_2&=\mathbf v_2-\frac{\langle\mathbf v_2,\mathbf w_1\rangle}{\|\mathbf w_1\|^2}\mathbf w_1\\
+  \mathbf w_3&=\mathbf v_3-\frac{\langle\mathbf v_3,\mathbf w_1\rangle}{\|\mathbf w_1\|^2}\mathbf w_1-\frac{\langle\mathbf v_3,\mathbf w_2\rangle}{\|\mathbf w_2\|^2}\mathbf w_2\\
+  &\ \ \vdots
+  \end{aligned}$$
+  Per una base ortonormale, alla fine normalizzi: $\mathbf u_i=\mathbf w_i/\|\mathbf w_i\|$.</div>
+
+  <div class="card widget"><span class="tag">Prova tu: la lampada</span>
+  <p>La lampada illumina dall'alto, perpendicolare alla retta di <span class="cw">$\mathbf w_1$</span>. Premi <b>▶</b>: prima cade l'ombra di <span class="cv">$\mathbf v_2$</span>, poi resta il pezzo che sporge, e quel pezzo riportato nell'origine è <span class="cg">$\mathbf w_2$</span>. Trascina le punte di $\mathbf v_1$ e $\mathbf v_2$.</p>
+  <div class="ctrl" id="gpre"><button data-g="3,1,2,2" class="on">L12: $(3,1),(2,2)$</button><button data-g="2,0,1,2">$(2,0),(1,2)$</button><button data-g="1,2,2,4">paralleli</button><button id="gplay"></button></div>
+  <div class="lab"><canvas id="cvG"></canvas><div>
+    <div class="sl"><label for="gt">passo</label><input type="range" id="gt" min="0" max="1" step="any" value="1"><output id="gtv"></output></div>
+    <div class="out" id="gout"></div></div></div></div>
+
+  <div class="card"><h3>Trucchi che salvano l'esame</h3>
+  <ul>
+   <li>Nelle formule usa i <b>$\mathbf w$</b> già trovati, al denominatore e come direzione. Mai i $\mathbf v$ originali.</li>
+   <li>Puoi <b>moltiplicare</b> un $\mathbf w_i$ per una costante per togliere le frazioni: $(\tfrac12,-\tfrac12,1)\to(1,-1,2)$. Resta perpendicolare agli altri.</li>
+   <li>Se esce $\mathbf w_k=\mathbf 0$, allora $\mathbf v_k$ dipendeva dai precedenti: <b>scartalo</b>. Gram-Schmidt fa anche da test di indipendenza.</li>
+   <li>Controllo finale: tutti i $\langle\mathbf w_i,\mathbf w_j\rangle$ con $i\ne j$ valgono $0$.</li>
+  </ul>
+  Gli esempi del PDF (in $\mathbb R^4$ e con vettori dipendenti) sono in <a href="#es" data-go2="es">Esempi passo-passo</a>.</div>
+</section>
+
+<!-- ===================== MATRICI ORTOGONALI ===================== -->
+<section id="ortm" data-t="dial">
+  <h2>Matrici ortogonali</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Metti in colonna una base ortonormale. La matrice che ottieni si inverte <b>trasponendola</b>. E le coordinate in quella base si trovano con un prodotto scalare per asse, senza sistemi.</div>
+
+  <div class="card def"><span class="tag">Definizione</span><br>
+  $Q$ quadrata reale è <b>ortogonale</b> se $Q^TQ=I$. Allora $Q^{-1}=Q^T$, e anche $QQ^T=I$.</div>
+
+  <div class="card thm"><span class="tag">Proposizione</span><br>
+  Sono equivalenti: <b>(1)</b> $Q$ ortogonale; <b>(2)</b> le colonne sono una base ortonormale; <b>(3)</b> le righe sono una base ortonormale.
+  <details><summary>Perché colonne ortonormali danno $Q^TQ=I$</summary>
+  L'elemento $(i,j)$ di $Q^TQ$ è riga $i$ di $Q^T$ per colonna $j$ di $Q$, cioè colonna $i$ per colonna $j$:
+  $$(Q^TQ)_{ij}=\langle\mathbf u_i,\mathbf u_j\rangle=\begin{cases}1&i=j\\0&i\ne j\end{cases}\quad\Longrightarrow\quad Q^TQ=I.$$</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: il quadrante</span>
+  <p>Ruota la base ortonormale <span class="cw">$\mathbf u_1$</span>, <span class="cv">$\mathbf u_2$</span> e trascina il punto $\mathbf v$. Le coordinate sono le due ombre sugli assi: $c_i=\langle\mathbf v,\mathbf u_i\rangle$. In matrice: $\mathbf c=Q^T\mathbf v$.</p>
+  <div class="ctrl" id="kpre"><button data-k="53.13" class="on">$Q=\tfrac15\begin{bmatrix}3&-4\\4&3\end{bmatrix}$</button><button data-k="45">$45^\circ$</button><button data-k="0">canonica</button><button id="krefl">⇅ Riflessione</button><button id="kplay"></button></div>
+  <div class="lab"><canvas id="cvK"></canvas><div>
+    <div class="sl"><label for="kphi">angolo</label><input type="range" id="kphi" min="-180" max="180" step="0.01" value="53.13"><output id="kphiv"></output></div>
+    <div class="out" id="kout"></div></div></div></div>
+
+  <div class="card"><h3>Esempio</h3>
+  $$Q=\begin{bmatrix}3/5&-4/5\\4/5&3/5\end{bmatrix}:\quad\text{norme }\sqrt{\tfrac9{25}+\tfrac{16}{25}}=1,\quad\text{prodotto }-\tfrac{12}{25}+\tfrac{12}{25}=0\ \Rightarrow\ Q^{-1}=Q^T=\begin{bmatrix}3/5&4/5\\-4/5&3/5\end{bmatrix}$$</div>
+
+  <div class="card warn"><span class="tag">Il nome inganna</span><br>
+  "Matrice ortogonale" vuol dire colonne orto<b>normali</b>. $\begin{bmatrix}2&0\\0&1\end{bmatrix}$ ha colonne perpendicolari ma $Q^TQ=\mathrm{diag}(4,1)\ne I$: <b>non</b> è ortogonale.</div>
+</section>
+
+<!-- ===================== TEOREMA SPETTRALE ===================== -->
+<section id="spet" data-t="spec">
+  <h2>Teorema spettrale</h2>
+  <div class="card easy"><span class="tag">Il collegamento con la lezione 10</span><br>
+  Nella lezione 10 diagonalizzavi con $S^{-1}AS=D$. Ora vogliamo autovettori <b>perpendicolari e lunghi 1</b>: allora $S$ diventa ortogonale e $S^{-1}=Q^T$:
+  $$Q^TAQ=D\qquad\Longleftrightarrow\qquad A=QDQ^T.$$
+  Quando si può? <b>Esattamente quando $A$ è simmetrica.</b></div>
+
+  <div class="card thm"><span class="tag">Teorema spettrale</span>
+  $$A\ \text{reale è ortogonalmente diagonalizzabile}\iff A^T=A.$$
+  <details><summary>Dimostrazione di ⇒ (in programma)</summary>
+  Se $A=QDQ^T$, allora $A^T=(Q^T)^TD^TQ^T=QDQ^T=A$, perché $D^T=D$. $\blacksquare$ Il verso ⇐ è senza dimostrazione.</details></div>
+
+  <div class="card thm"><span class="tag">Due regali delle matrici simmetriche</span>
+  <ol><li>Gli autovalori sono tutti <b>reali</b> (senza dimostrazione).</li>
+  <li>Autovettori di autovalori <b>diversi</b> sono <b>perpendicolari</b>.</li></ol>
+  <details><summary>Dimostrazione di 2 (da sapere)</summary>
+  Per ogni $A$: $\langle A\mathbf x,\mathbf y\rangle=\mathbf x^TA^T\mathbf y=\langle\mathbf x,A^T\mathbf y\rangle$. Se $A\mathbf v=\lambda_1\mathbf v$, $A\mathbf w=\lambda_2\mathbf w$, $\lambda_1\ne\lambda_2$:
+  $$\lambda_1\langle\mathbf v,\mathbf w\rangle=\langle A\mathbf v,\mathbf w\rangle\overset{A^T=A}=\langle\mathbf v,A\mathbf w\rangle=\lambda_2\langle\mathbf v,\mathbf w\rangle\ \Rightarrow\ (\lambda_1-\lambda_2)\langle\mathbf v,\mathbf w\rangle=0.\ \blacksquare$$</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: il prisma</span>
+  <p>$A$ trasforma il cerchio in un'ellisse. Le rette colorate sono gli <b>autospazi</b>: lì i vettori vengono solo allungati di $\lambda$. Se $A$ è simmetrica sono perpendicolari e sono gli assi dell'ellisse. Prova a rompere la simmetria.</p>
+  <div class="lab"><canvas id="cvT"></canvas><div>
+    <div class="sl"><label for="ta">$a_{11}$</label><input type="range" id="ta" min="-2" max="3" step="0.1" value="2"><output id="tav"></output></div>
+    <div class="sl"><label for="tb">$a_{12}$</label><input type="range" id="tb" min="-2" max="2" step="0.1" value="1"><output id="tbv"></output></div>
+    <div class="sl"><label for="tc">$a_{22}$</label><input type="range" id="tc" min="-2" max="3" step="0.1" value="1"><output id="tcv"></output></div>
+    <label class="chk" style="display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer"><input type="checkbox" id="tbreak"> rompi la simmetria ($a_{21}\ne a_{12}$)</label>
+    <div class="sl" id="tdrow"><label for="td">$a_{21}$</label><input type="range" id="td" min="-2" max="2" step="0.1" value="0"><output id="tdv"></output></div>
+    <div class="sl"><label for="tt">applica</label><input type="range" id="tt" min="0" max="1" step="any" value="1"><output id="ttv"></output></div>
+    <div class="ctrl" style="margin:10px 0"><button id="tplay"></button></div>
+    <div class="out" id="tout"></div></div></div></div>
+
+  <div class="card"><h3>Ricetta: diagonalizzare ortogonalmente</h3>
+  <ol class="steps">
+   <li><b>Controlla</b> $A^T=A$. Se non vale: non si può.</li>
+   <li><b>Autovalori</b>: radici di $\det(A-\lambda I)$.</li>
+   <li><b>Base di ogni autospazio</b> $\ker(A-\lambda I)$.</li>
+   <li><b>Gram-Schmidt dentro ogni autospazio</b> di dimensione $\ge2$ (mai mescolando autospazi diversi).</li>
+   <li><b>Normalizza</b>.</li>
+   <li>$Q=[\mathbf u_1|\cdots|\mathbf u_n]$, $D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$ <b>nello stesso ordine</b>.</li>
+  </ol>
+  <div class="hint">Trucco in $\mathbb R^3$: se un autospazio è il piano $ax+by+cz=0$, l'altro è la normale $\mathrm{span}\{(a,b,c)\}$. Questo è il complemento ortogonale della lezione 14.</div></div>
+</section>
+
+<!-- ===================== 1 FORME QUADRATICHE ===================== -->
+<section id="fq" data-t="topo">
+  <h2>Forme quadratiche</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Una <b>forma quadratica</b> è un polinomio dove <b>ogni</b> termine ha grado esattamente 2: $x^2$, $xy$, $z^2$… Niente $x$ da sola, niente costanti.<br>
+  Esempio: $Q(x,y)=x^2+4xy+2y^2$. Sì. $\ x^2+3x$: no ($3x$ ha grado 1). $\ x^2+1$: no.</div>
+
+  <div class="card def"><span class="tag">Definizione e matrice associata</span><br>
+  Ogni matrice <b>simmetrica</b> $A$ dà una forma quadratica:
+  $$Q(\mathbf x)=\mathbf x^TA\mathbf x=\langle A\mathbf x,\mathbf x\rangle=\sum_{j,k}a_{jk}x_jx_k.$$
+  Viceversa, ogni forma quadratica ha <b>un'unica</b> matrice simmetrica. Ricetta:
+  <ul><li>sulla <b>diagonale</b>, $a_{jj}$ = coefficiente di $x_j^2$;</li>
+  <li><b>fuori diagonale</b>, $a_{jk}=a_{kj}$ = <b>metà</b> del coefficiente di $x_jx_k$.</li></ul>
+  $$Q=ax^2+cxy+by^2\ \longleftrightarrow\ A=\begin{bmatrix}a&c/2\\c/2&b\end{bmatrix}$$
+  <details><summary>Perché la metà?</summary>
+  In $\sum a_{jk}x_jx_k$ il termine misto compare <b>due volte</b>: come $a_{12}x_1x_2$ e come $a_{21}x_2x_1$. Quindi $a_{12}+a_{21}=c$, e se la matrice è simmetrica ciascuno vale $c/2$.<br>
+  Anche $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ dà $Q=xy$, ma non è simmetrica. La scelta simmetrica rende la matrice unica e permette di usare il teorema spettrale.</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: la mappa del segno</span>
+  <p>Scegli i coefficienti di $Q=a\,x^2+c\,xy+b\,y^2$. Lo sfondo è <span style="color:var(--acc)"><b>blu</b></span> dove $Q>0$ e <span style="color:var(--bad)"><b>rosso</b></span> dove $Q<0$. Le curve sono $Q=1$ (blu) e $Q=-1$ (rossa). <b>Trascina il pallino</b> per leggere $Q$ in un punto.</p>
+  <div class="ctrl" id="qpre"><button data-q="1,0,1">$x^2+y^2$</button><button data-q="1,2,1">$(x+y)^2$</button><button data-q="1,2,2">$x^2+2xy+2y^2$</button><button data-q="0,1,0">$xy$</button><button data-q="1,4,2">$x^2+4xy+2y^2$</button><button data-q="-1,1,-1">$-x^2+xy-y^2$</button></div>
+  <div class="lab"><canvas id="cvQ"></canvas><div>
+    <div class="sl"><label for="qa">$a$</label><input type="range" id="qa" min="-3" max="3" step="0.5" value="1"><output id="qav"></output></div>
+    <div class="sl"><label for="qc">$c$</label><input type="range" id="qc" min="-6" max="6" step="0.5" value="2"><output id="qcv"></output></div>
+    <div class="sl"><label for="qb">$b$</label><input type="range" id="qb" min="-3" max="3" step="0.5" value="2"><output id="qbv"></output></div>
+    <div class="out" id="qout"></div></div></div></div>
+
+  <div class="card warn"><span class="tag">Errore tipico</span><br>
+  Per $Q=x^2+4xy+2y^2$ la matrice è $\begin{bmatrix}1&2\\2&2\end{bmatrix}$, <b>non</b> $\begin{bmatrix}1&4\\4&2\end{bmatrix}$. Controllo veloce: rifai il conto $\mathbf x^TA\mathbf x$ e verifica che torni $4xy$.</div>
+</section>
+
+<!-- ===================== 2 SEGNO ===================== -->
+<section id="segno" data-t="topo">
+  <h2>Il segno: definizioni e autovalori</h2>
+  <div class="card def"><span class="tag">Classificazione</span>
+  <table>
+   <tr><th>Nome</th><th>Condizione</th><th>Forma tipo</th></tr>
+   <tr><td><span class="pill p-ok">definita positiva</span></td><td>$Q(\mathbf x)>0$ per ogni $\mathbf x\ne\mathbf 0$</td><td>scodella $x^2+y^2$</td></tr>
+   <tr><td><span class="pill p-ok">definita negativa</span></td><td>$Q(\mathbf x)<0$ per ogni $\mathbf x\ne\mathbf 0$</td><td>scodella rovesciata</td></tr>
+   <tr><td><span class="pill p-w">semidefinita pos./neg.</span></td><td>$Q\ge0$ (o $\le0$) ovunque</td><td>grondaia $(x+y)^2$</td></tr>
+   <tr><td><span class="pill p-bad">indefinita</span></td><td>prende valori $>0$ <b>e</b> valori $<0$</td><td>sella $x^2-y^2$</td></tr>
+  </table>
+  <div class="hint">"Semidefinita <b>ma non</b> definita" vuol dire: c'è un $\mathbf x\ne\mathbf 0$ con $Q(\mathbf x)=0$. E $Q$ definita negativa $\iff$ $-Q$ definita positiva.</div></div>
+
+  <div class="card"><h3>A mano: completa il quadrato</h3>
+  $Q_4=x^2+2xy+2y^2=(x+y)^2+y^2\ge0$, e vale $0$ solo se $x+y=0$ e $y=0$, cioè in $(0,0)$: <span class="pill p-ok">definita positiva</span><br>
+  $Q_7=x^2+4xy+2y^2=(x+2y)^2-2y^2$: in $(1,0)$ vale $1$, in $(-2,1)$ vale $-2$: <span class="pill p-bad">indefinita</span><br>
+  $Q_3=(x+y)^2$: vale $0$ su tutta la retta $x+y=0$, ad esempio in $(1,-1)$: <span class="pill p-w">semidefinita positiva</span>
+  <div class="hint">Nel PDF (slide 32) c'è scritto $(1,1)$, ma $Q_3(1,1)=4$. Il punto giusto è $(1,-1)$.</div></div>
+
+  <div class="card thm"><span class="tag">Teorema 4: segno tramite autovalori</span><br>
+  $A$ simmetrica con autovalori (reali) $\lambda_1,\dots,\lambda_n$:
+  <ul><li>definita positiva (negativa) $\iff$ tutti $\lambda_j>0$ ($<0$);</li>
+  <li>semidefinita positiva (negativa) $\iff$ tutti $\lambda_j\ge0$ ($\le0$);</li>
+  <li>indefinita $\iff$ almeno un $\lambda>0$ e almeno uno $<0$.</li></ul>
+  <details><summary>Dimostrazione (da sapere)</summary>
+  Teorema spettrale: $A=SDS^T$ con $S$ ortogonale. Spostando $S$ dall'altra parte del prodotto scalare:
+  $$Q(\mathbf x)=\langle SDS^T\mathbf x,\mathbf x\rangle=\langle DS^T\mathbf x,S^T\mathbf x\rangle=Q_0(\mathbf y),\qquad\mathbf y=S^T\mathbf x,$$
+  $$Q_0(\mathbf y)=\lambda_1y_1^2+\lambda_2y_2^2+\dots+\lambda_ny_n^2.$$
+  Il segno di $Q_0$ si legge dai $\lambda_j$. E $\mathbf x\mapsto S^T\mathbf x$ è biiettiva e manda $\mathbf 0$ in $\mathbf 0$, quindi $Q$ e $Q_0$ prendono gli stessi valori. $\blacksquare$</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: ruota negli assi principali</span>
+  <p>Premi <b>▶</b>: il piano ruota finché gli <b>autovettori</b> (tratteggi) diventano i nuovi assi $y_1,y_2$. In quegli assi i termini misti spariscono e resta $Q_0=\lambda_1y_1^2+\lambda_2y_2^2$. Il segno si legge dai due numeri.</p>
+  <div class="ctrl" id="rpre"><button data-q="1,2,2" class="on">$x^2+2xy+2y^2$</button><button data-q="1,4,2">$x^2+4xy+2y^2$</button><button data-q="1,2,1">$(x+y)^2$</button><button data-q="0,1,0">$xy$</button><button data-q="-2,2,-1">def. negativa</button></div>
+  <div class="lab"><canvas id="cvR"></canvas><div>
+    <div class="sl"><label for="rt">rotazione</label><input type="range" id="rt" min="0" max="1" step="any" value="0"><output id="rtv"></output></div>
+    <div class="ctrl" style="margin:10px 0"><button id="rplay"></button></div>
+    <div class="out" id="rout"></div></div></div></div>
+
+  <div class="card thm"><span class="tag">Il caso n = 2: bastano det e $a_{11}$</span><br>
+  $A=\begin{bmatrix}a&c\\c&b\end{bmatrix}$, $\det A=\lambda_1\lambda_2$, $\mathrm{tr}A=\lambda_1+\lambda_2$.
+  <table>
+   <tr><th>Condizione</th><th>Conclusione</th><th>Perché</th></tr>
+   <tr><td>$\det A<0$</td><td><span class="pill p-bad">indefinita</span></td><td>prodotto negativo: segni opposti</td></tr>
+   <tr><td>$\det A=0$</td><td><span class="pill p-w">semidefinita</span></td><td>un autovalore è $0$; segno dalla traccia</td></tr>
+   <tr><td>$\det A>0,\ a>0$</td><td><span class="pill p-ok">definita positiva</span></td><td>stesso segno, somma $>0$</td></tr>
+   <tr><td>$\det A>0,\ a<0$</td><td><span class="pill p-ok">definita negativa</span></td><td>stesso segno, somma $<0$</td></tr>
+  </table>
+  <div class="hint">Perché basta $a$: se $ab-c^2>0$ allora $ab>c^2\ge0$, quindi $a,b$ hanno lo stesso segno e la traccia ha il segno di $a$.</div></div>
+
+  <div class="card"><h3>A cosa serve: l'hessiana (Analisi 2)</h3>
+  In un punto critico di $f(x,y)$ la matrice <b>hessiana</b> $H$ fa la parte di $f''$: $H$ definita positiva ⇒ <b>minimo</b>; definita negativa ⇒ <b>massimo</b>; indefinita ⇒ <b>sella</b>; semidefinita ⇒ non si sa. È esattamente la mappa del segno che hai visto sopra.</div>
+</section>
+
+<!-- ===================== 3 SYLVESTER ===================== -->
+<section id="syl" data-t="bau">
+  <h2>Criterio di Sylvester</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Con $n=3$ calcolare gli autovalori vuol dire risolvere un polinomio di terzo grado. Sylvester evita i conti: basta calcolare i determinanti dei blocchi <b>in alto a sinistra</b>.</div>
+
+  <div class="card def"><span class="tag">Minori di testa (di nord-ovest)</span><br>
+  $\Delta_k$ = determinante delle prime $k$ righe e prime $k$ colonne:
+  $$\Delta_1=a_{11},\qquad\Delta_2=\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix},\qquad\Delta_3=\det A.$$</div>
+
+  <div class="card thm"><span class="tag">Teorema 3: Sylvester (senza dimostrazione)</span>
+  <ol type="a"><li>$A$ definita positiva $\iff$ $\Delta_k>0$ per ogni $k$: segni $+,+,+,\dots$</li>
+  <li>$A$ definita negativa $\iff$ $(-1)^k\Delta_k>0$: segni <b>alternati</b> $-,+,-,\dots$</li>
+  <li>Se tutti i $\Delta_k\ne0$ ma non sei in (a) né in (b): <b>indefinita</b>.</li></ol>
+  <details><summary>Perché i segni si alternano in (b)</summary>
+  $A$ definita negativa $\iff$ $-A$ definita positiva. Il minore $k$-esimo di $-A$ è $(-1)^k\Delta_k$: cambiare segno a $k$ righe moltiplica il determinante per $(-1)^k$. Applica (a) a $-A$.</details>
+  <details><summary>Intuizione su (a)</summary>
+  Se $A$ è definita positiva lo è anche ogni blocco in alto a sinistra: usa vettori con le ultime componenti nulle. Un blocco definito positivo ha autovalori positivi, quindi determinante positivo. La parte difficile è il viceversa.</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: i minori di testa</span>
+  <p>Modifica il triangolo superiore: la parte sotto la diagonale si aggiorna da sola (la matrice resta simmetrica). Premi <b>▶</b> per vedere i blocchi uno dopo l'altro. A destra il verdetto di Sylvester e quello degli autovalori, per confronto.</p>
+  <div class="ctrl" id="spre"><button data-m="1,0.5,0,1,1,1">Es. 1</button><button data-m="-1,0.5,0,-1,1,-2">Es. 2</button><button data-m="1,1,0,1,0,-1">controesempio</button><button data-m="1,0,1,1,0,-1">mini-quiz</button><button data-m="2,1,1,2,-1,2">L14 ($\det=0$)</button></div>
+  <div class="lab"><div><div class="mat3" id="smat"></div><div class="ctrl"><button id="splay"></button></div><div class="minors" id="smin"></div></div>
+  <div class="out" id="sout"></div></div></div>
+
+  <div class="card warn"><span class="tag">Quando Sylvester non decide</span><br>
+  Se qualche $\Delta_k=0$ sai solo che la forma <b>non è definita</b>. Controesempio: $A=\begin{bmatrix}1&1&0\\1&1&0\\0&0&-1\end{bmatrix}$, $Q=(x+y)^2-z^2$, ha $\Delta=1,0,0$ ed è <b>indefinita</b> ($Q(1,0,0)=1$, $Q(0,0,1)=-1$). Provala nel widget. Per decidere usa gli autovalori.
+  <details><summary>Approfondimento (facoltativo): semidefinite e minori principali</summary>
+  "Semidefinita positiva $\iff$ tutti i $\Delta_k\ge0$" è <b>falso</b>: $\begin{bmatrix}0&0\\0&-1\end{bmatrix}$ ha $\Delta_1=\Delta_2=0$ ma è semidefinita <b>negativa</b>.<br>
+  Il criterio giusto usa i <b>minori principali</b>: cancelli righe qualsiasi e le stesse colonne. $A$ semidefinita positiva $\iff$ tutti i minori principali $\ge0$. Sono $2^n-1$: $7$ per $n=3$.</details></div>
+
+  <div class="card"><h3>Ricetta d'esame</h3>
+  <ol class="steps"><li>Scrivi $A$ simmetrica (fuori diagonale la <b>metà</b>).</li>
+  <li>$n=2$: $\det$ e $a_{11}$.</li>
+  <li>$n\ge3$: minori di testa. $+,+,+$ / $-,+,-$ / tutti $\ne0$ altrimenti / qualche zero → autovalori.</li>
+  <li>Scorciatoie: un $a_{jj}\le0$ esclude "definita positiva" (perché $Q(\mathbf e_j)=a_{jj}$). Due vettori con $Q>0$ e $Q<0$ ⇒ indefinita.</li></ol></div>
+</section>
+
+<!-- ===================== 4 ISOMETRIE ===================== -->
+<section id="iso" data-t="mir">
+  <h2>Isomorfismi e isometrie</h2>
+  <div class="card def"><span class="tag">Definizioni</span><br>
+  <b>Isomorfismo</b>: $L:V\to U$ lineare e biiettiva (nel corso significa solo questo).<br>
+  <b>Isometria</b> di $V$ su $U$ (spazi euclidei): un isomorfismo che conserva il prodotto scalare,
+  $$\langle L\mathbf v_1,L\mathbf v_2\rangle=\langle\mathbf v_1,\mathbf v_2\rangle\quad\forall\,\mathbf v_1,\mathbf v_2.$$</div>
+
+  <div class="card thm"><span class="tag">Proposizione 1</span><br>
+  $\dim V=\dim U$, $\mathcal B,\mathcal C$ basi <b>ortonormali</b>, $L$ lineare con matrice $Q$. Sono equivalenti:
+  <ol><li>$\|L\mathbf v\|=\|\mathbf v\|$ per ogni $\mathbf v$ (conserva le lunghezze);</li>
+  <li>$L$ conserva il prodotto scalare;</li>
+  <li>$Q^TQ=I$ ($Q$ ortogonale).</li></ol>
+  Conservando le lunghezze conserva anche le <b>distanze</b>: $\|L\mathbf v_2-L\mathbf v_1\|=\|L(\mathbf v_2-\mathbf v_1)\|=\|\mathbf v_2-\mathbf v_1\|$. Da qui il nome.
+  <details><summary>Dimostrazione</summary>
+  <b>2⇒1:</b> metti $\mathbf v_1=\mathbf v_2=\mathbf v$.<br>
+  <b>1⇒2:</b> il prodotto scalare si ricava dalle norme (polarizzazione): $\langle\mathbf v,\mathbf w\rangle=\tfrac12\big(\|\mathbf v+\mathbf w\|^2-\|\mathbf v\|^2-\|\mathbf w\|^2\big)$. Se $L$ conserva le norme conserva il membro destro.<br>
+  <b>2⇔3:</b> in basi ortonormali $\langle L\mathbf v_1,L\mathbf v_2\rangle=(Q\mathbf x)^T(Q\mathbf y)=\mathbf x^T(Q^TQ)\mathbf y$, che vale $\mathbf x^T\mathbf y$ per ogni $\mathbf x,\mathbf y$ esattamente quando $Q^TQ=I$.</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: deforma o no?</span>
+  <p>La lettera <b>F</b> e il cerchio unitario vengono trasformati da $A$. Un'<b>isometria</b> li sposta senza deformarli: il cerchio resta un cerchio. Guarda anche la freccetta da $L(\mathbf e_1)$ a $L(\mathbf e_2)$: <span style="color:var(--ok)"><b>antioraria</b></span> o <span style="color:var(--bad)"><b>oraria</b></span>?</p>
+  <div class="ctrl" id="ipre"><button data-i="rot" class="on">Rotazione</button><button data-i="ry">Riflessione asse $y$</button><button data-i="rd">Riflessione $y=x$</button><button data-i="sh">Taglio ($\det=1$)</button><button data-i="sc">Allungamento</button></div>
+  <div class="lab"><canvas id="cvI"></canvas><div>
+    <div class="sl" id="ithw"><label for="ith">$\theta$</label><input type="range" id="ith" min="-180" max="180" step="1" value="60"><output id="ithv"></output></div>
+    <div class="sl"><label for="it">da $I$ a $A$</label><input type="range" id="it" min="0" max="1" step="any" value="1"><output id="itv"></output></div>
+    <div class="ctrl" style="margin:10px 0"><button id="iplay"></button></div>
+    <div class="out" id="iout"></div></div></div></div>
+
+  <div class="card"><h3>Gli esempi della lezione</h3>
+  <b>Rotazione:</b> $A_\theta=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$, $A_\theta^TA_\theta=I$, $\det=\cos^2\theta+\sin^2\theta=1$.<br>
+  <b>Riflessione rispetto all'asse $y$:</b> $(x,y)\mapsto(-x,y)$, $Q=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$, colonne ortonormali, $\det=-1$.
+  <div class="hint">Un'isometria è automaticamente iniettiva: se $L\mathbf v=\mathbf 0$ allora $\|\mathbf v\|=\|L\mathbf v\|=0$.</div></div>
+</section>
+
+<!-- ===================== 5 ORIENTAZIONE ===================== -->
+<section id="ori" data-t="mir">
+  <h2 data-m="Orientazione">Orientazione</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Una rotazione e una riflessione sono entrambe isometrie, ma non sono la stessa cosa. La riflessione ti trasforma la mano destra in una sinistra, come uno specchio. La rotazione no. Il numero che li distingue è il <b>segno del determinante</b>.</div>
+
+  <div class="card def"><span class="tag">Determinante di un endomorfismo</span><br>
+  Matrici dello stesso $L:V\to V$ in basi diverse sono simili: $\tilde A=S^{-1}AS$. Per Binet $\det\tilde A=\det A$. Quindi $\det L$ <b>non dipende dalla base</b>.<br>
+  Un automorfismo $L$ <b>conserva l'orientazione</b> se $\det L>0$, la <b>inverte</b> se $\det L<0$.</div>
+
+  <div class="card def"><span class="tag">Orientazione di due basi</span><br>
+  $\mathcal B$ e $\tilde{\mathcal B}$ hanno la <b>stessa orientazione</b> se la matrice di passaggio $S$ ha $\det S>0$, orientazioni <b>contrarie</b> se $\det S<0$.<br>
+  Esempio: scambiando $\vec\imath$ e $\vec\jmath$, $S=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$, $\det S=-1$: da destrorso a <b>sinistrorso</b>.</div>
+
+  <div class="card widget"><span class="tag">Prova tu: destrorsa o sinistrorsa?</span>
+  <p>Scegli come riordinare o cambiare segno ai vettori della base canonica. Trascina per ruotare la vista. Il determinante della matrice di passaggio decide.</p>
+  <div class="ctrl" id="opre"><button data-o="0,1,2" class="on">$(\vec\imath,\vec\jmath,\vec k)$</button><button data-o="1,0,2">$(\vec\jmath,\vec\imath,\vec k)$</button><button data-o="1,2,0">$(\vec\jmath,\vec k,\vec\imath)$</button><button data-o="2,1,0">$(\vec k,\vec\jmath,\vec\imath)$</button><button data-o="0,1,-2">$(\vec\imath,\vec\jmath,-\vec k)$</button><button data-o="-0,-1,2">$(-\vec\imath,-\vec\jmath,\vec k)$</button></div>
+  <div class="lab"><canvas id="cvO" class="c3"></canvas><div class="out" id="oout"></div></div></div>
+
+  <div class="card thm"><span class="tag">Regola pratica</span>
+  <ul><li>Scambiare due vettori: inverte (un fattore $-1$).</li>
+  <li>Cambiare segno a un vettore: inverte.</li>
+  <li>Permutazione ciclica $(\vec\imath,\vec\jmath,\vec k)\to(\vec\jmath,\vec k,\vec\imath)$: conserva (sono due scambi).</li></ul></div>
+
+  <div class="card thm"><span class="tag">Osservazione: isometrie</span><br>
+  Se $L$ è un'isometria, $\boxed{\det L=\pm1}$. Infatti in base ortonormale $Q^TQ=I$ e per Binet $1=\det(Q^TQ)=(\det Q)^2$.<br>
+  Inoltre ogni autovalore reale è $\pm1$: da $Q\mathbf v=\lambda\mathbf v$ segue $\|\mathbf v\|=|\lambda|\,\|\mathbf v\|$.</div>
+  <div class="card bug"><span class="tag">Il viceversa è falso</span><br>
+  $\det A=\pm1$ <b>non</b> basta: $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ ha $\det=1$ ma trasforma i quadrati in parallelogrammi (prova "Taglio" nel widget delle isometrie).</div>
+</section>
+
+<!-- ===================== 6 COMPLEMENTO ORTOGONALE ===================== -->
+<section id="perp" data-t="blue">
+  <h2>Complemento ortogonale</h2>
+  <div class="card def"><span class="tag">Definizione</span>
+  $$W^\perp=\{\mathbf v\in V:\ \langle\mathbf v,\mathbf w\rangle=0\ \ \forall\,\mathbf w\in W\}$$
+  Tutti i vettori perpendicolari a <b>tutto</b> $W$. Esempi: $\{\mathbf 0\}^\perp=V$; $V^\perp=\{\mathbf 0\}$; piano $xy$ ⟷ asse $z$; asse $x$ ⟷ piano $yz$.</div>
+
+  <div class="card thm"><span class="tag">Proposizione 2</span><br>
+  $V$ euclideo di dimensione finita, $W$ sottospazio:
+  <ol><li>$W^\perp$ è un sottospazio;</li><li>$(W^\perp)^\perp=W$;</li>
+  <li>$V=W\oplus W^\perp$, quindi $\dim W^\perp=\dim V-\dim W$;</li>
+  <li>base ortonormale di $W$ ∪ base ortonormale di $W^\perp$ = base ortonormale di $V$.</li></ol>
+  <details><summary>Dimostrazione di 1 e 3 (da sapere)</summary>
+  <b>1.</b> $\mathbf u,\mathbf v\in W^\perp$: $\langle\alpha\mathbf u+\beta\mathbf v,\mathbf w\rangle=\alpha\cdot0+\beta\cdot0=0$.<br>
+  <b>3. Esistenza:</b> $\mathbf w$ = proiezione ortogonale di $\mathbf v$ su $W$, $\mathbf w^\perp=\mathbf v-\mathbf w$: il resto è perpendicolare a $W$.<br>
+  <b>Unicità:</b> se $\mathbf w+\mathbf w^\perp=\tilde{\mathbf w}+\tilde{\mathbf w}^\perp$, allora $\mathbf z=\tilde{\mathbf w}-\mathbf w=\mathbf w^\perp-\tilde{\mathbf w}^\perp$ sta in $W\cap W^\perp$. Quindi è perpendicolare a se stesso: $\|\mathbf z\|^2=0$, $\mathbf z=\mathbf 0$. $\blacksquare$</details>
+  <details><summary>Dimostrazione di 2 e 4</summary>
+  <b>2.</b> $W\subseteq(W^\perp)^\perp$ ovviamente; per la 3 hanno la stessa dimensione, quindi coincidono.<br>
+  <b>4.</b> Sono $\dim V$ vettori non nulli a due a due ortogonali, quindi indipendenti.</details></div>
+
+  <div class="card widget"><span class="tag">Prova tu: $W$ e $W^\perp$ in $\mathbb R^3$</span>
+  <p>Il sottospazio $W$ è in <span style="color:var(--acc)"><b>blu</b></span>, $W^\perp$ in <span class="cg">verde</span>. Il vettore $\mathbf v$ si spezza <b>in un solo modo</b> come $\mathbf w+\mathbf w^\perp$. Cambia la direzione con gli slider, scambia piano e retta, trascina per ruotare.</p>
+  <div class="ctrl" id="ppre"><button data-n="0,0,1" class="on">piano $xy$</button><button data-n="1,1,1">$x+y+z=0$</button><button data-n="-1,2,1">Esempio A</button><button id="pswap">⇄ $W$ retta / piano</button><button id="pplay"></button></div>
+  <div class="lab"><canvas id="cvP" class="c3"></canvas><div>
+    <div class="sl"><label for="paz">azimut</label><input type="range" id="paz" min="-180" max="180" step="1" value="0"><output id="pazv"></output></div>
+    <div class="sl"><label for="pel">elevaz.</label><input type="range" id="pel" min="-90" max="90" step="1" value="90"><output id="pelv"></output></div>
+    <div class="out" id="pout"></div></div></div></div>
+
+  <div class="card"><h3>Come si calcola $W^\perp$</h3>
+  <div class="two"><div><b>$W$ dato da equazioni</b> ($W=\ker A$)<br>Ogni equazione dice "$\mathbf x\perp$ riga $i$". Quindi
+  $$W^\perp=\mathrm{Row}(A).$$I <b>coefficienti</b> delle equazioni generano $W^\perp$. Piano $ax+by+cz=0$ ⇒ $W^\perp=\mathrm{span}\{(a,b,c)\}$.</div>
+  <div><b>$W$ dato da generatori</b> (Prop. 3)<br>$W=\mathrm{span}\{\mathbf w_1,\dots,\mathbf w_m\}$:
+  $$W^\perp=\ker\begin{bmatrix}\mathbf w_1^T\\\vdots\\\mathbf w_m^T\end{bmatrix}.$$Metti i generatori <b>in riga</b> e risolvi il sistema omogeneo.</div></div>
+  <div class="hint">Sono uno lo specchio dell'altro: equazioni di $W$ → generatori di $W^\perp$; generatori di $W$ → equazioni di $W^\perp$.</div></div>
+
+  <div class="card"><h3>Il trucco degli autospazi (esempio della lezione)</h3>
+  Per una matrice simmetrica gli autospazi sono perpendicolari e insieme riempiono $\mathbb R^n$. Se ne conosci uno, l'altro è il suo complemento ortogonale: <b>niente sistema</b>. Con $A=\begin{bmatrix}2&1&1\\1&2&-1\\1&-1&2\end{bmatrix}$: $W_0=\ker A=\mathrm{span}\{(-1,1,1)\}$, quindi $W_3=W_0^\perp=\mathrm{Row}(U)$. Tutti i passaggi in <a href="#es" data-go2="es">Esempi passo-passo</a>.</div>
+</section>
+
+<!-- ===================== 7 PRODOTTO VETTORIALE ===================== -->
+<section id="cross" data-t="note">
+  <h2>Prodotto vettoriale</h2>
+  <div class="card def"><span class="tag">Definizione geometrica</span><br>
+  $\vec w=\vec u\times\vec v$ è l'unico vettore con:
+  <ol><li>$\|\vec w\|=\|\vec u\|\,\|\vec v\|\sin\theta$ = <b>area del parallelogramma</b> di lati $\vec u,\vec v$;</li>
+  <li>$\vec w\perp\vec u$ e $\vec w\perp\vec v$;</li>
+  <li>$\{\vec u,\vec v,\vec w\}$ base <b>destrorsa</b> (regola della mano destra), se $\vec w\ne\vec 0$.</li></ol></div>
+
+  <div class="card widget"><span class="tag">Prova tu: mano destra</span>
+  <p>Il parallelogramma viola ha area $\|\vec u\times\vec v\|$. Fai girare $\vec v$ attorno a $\vec u$: quando sono paralleli ($0^\circ$, $180^\circ$) il prodotto si annulla, poi <b>si capovolge</b>. Il pulsante "scambia" mostra che $\vec v\times\vec u=-\vec u\times\vec v$.</p>
+  <div class="ctrl"><button id="xplay"></button><button id="xswap">⇄ Scambia $\vec u,\vec v$</button></div>
+  <div class="lab"><canvas id="cvX" class="c3"></canvas><div>
+    <div class="sl"><label for="xth">$\theta$</label><input type="range" id="xth" min="0" max="360" step="1" value="70"><output id="xthv"></output></div>
+    <div class="sl"><label for="xlu">$\|\vec u\|$</label><input type="range" id="xlu" min="0.5" max="2.5" step="0.1" value="2"><output id="xluv"></output></div>
+    <div class="sl"><label for="xlv">$\|\vec v\|$</label><input type="range" id="xlv" min="0.5" max="2.5" step="0.1" value="1.6"><output id="xlvv"></output></div>
+    <div class="sl"><label for="xal">incl.</label><input type="range" id="xal" min="0" max="90" step="1" value="25"><output id="xalv"></output></div>
+    <div class="out" id="xout"></div></div></div></div>
+
+  <div class="card thm"><span class="tag">Formula in coordinate (riferimento destrorso)</span>
+  $$\vec u\times\vec v=\begin{vmatrix}\vec\imath&\vec\jmath&\vec k\\x_1&y_1&z_1\\x_2&y_2&z_2\end{vmatrix}=\begin{vmatrix}y_1&z_1\\y_2&z_2\end{vmatrix}\vec\imath-\begin{vmatrix}x_1&z_1\\x_2&z_2\end{vmatrix}\vec\jmath+\begin{vmatrix}x_1&y_1\\x_2&y_2\end{vmatrix}\vec k$$
+  Forma ciclica, senza segni da ricordare:
+  $$\vec u\times\vec v=(y_1z_2-z_1y_2,\ \ z_1x_2-x_1z_2,\ \ x_1y_2-y_1x_2)$$</div>
+
+  <div class="card widget"><span class="tag">Prova tu: calcolatrice</span>
+  <p>Scrivi due vettori: vedi i tre minori $2\times2$, il risultato e le verifiche.</p>
+  <div class="two"><div>$\vec u$ <span id="cu3"></span></div><div>$\vec v$ <span id="cv3"></span></div></div>
+  <div class="out" id="cout" style="margin-top:10px"></div></div>
+
+  <div class="card"><h3>Proprietà</h3>
+  <ul><li><b>Anticommutativo</b>: $\vec v\times\vec u=-\vec u\times\vec v$.</li>
+  <li>$\vec u\times\vec v=\vec 0\iff\vec u,\vec v$ paralleli. In particolare $\vec u\times\vec u=\vec 0$.</li>
+  <li>Lineare in ciascun argomento.</li>
+  <li>$\vec\imath\times\vec\jmath=\vec k$, $\vec\jmath\times\vec k=\vec\imath$, $\vec k\times\vec\imath=\vec\jmath$.</li>
+  <li><b>Non</b> associativo: $(\vec\imath\times\vec\imath)\times\vec\jmath=\vec 0$, ma $\vec\imath\times(\vec\imath\times\vec\jmath)=-\vec\jmath$.</li></ul></div>
+  <div class="card"><h3>Quando usarlo</h3>
+  <ul><li>Normale a un piano con direzioni $\vec u,\vec v$: $\vec n=\vec u\times\vec v$.</li>
+  <li>Direzione della retta intersezione di due piani: prodotto delle due normali.</li>
+  <li>Aree: parallelogramma $\|\vec u\times\vec v\|$, triangolo $\tfrac12\|\vec u\times\vec v\|$.</li>
+  <li>$W^\perp$ di un piano $W=\mathrm{span}\{\vec u,\vec v\}$ in $\mathbb R^3$: $\mathrm{span}\{\vec u\times\vec v\}$.</li></ul></div>
+</section>
+
+<!-- ===================== ESEMPI ===================== -->
+<section id="es" data-t="base">
+  <h2>Esempi passo-passo</h2>
+  <div class="ctrl" id="exsel">
+    <button data-e="P" class="on">Proiezione</button>
+    <button data-e="G1">G-S in $\mathbb R^4$</button>
+    <button data-e="G2">G-S dipendenti</button>
+    <button data-e="T1">Spettrale 1</button>
+    <button data-e="T2">Spettrale 2</button>
+    <button data-e="T3">Spettrale 3</button>
+    <button data-e="S1">Sylvester 1</button>
+    <button data-e="S2">Sylvester 2</button>
+    <button data-e="S3">Sylvester $4\times4$</button>
+    <button data-e="AU">Autospazi con $W^\perp$</button>
+    <button data-e="RE">Retta ⊥ piano + area</button>
+  </div>
+  <div class="card">
+    <div class="bar"><i id="exbar"></i></div>
+    <div class="screen" id="exscr"></div>
+    <div class="cap" id="excap"></div>
+    <div class="ctrl" style="justify-content:space-between;margin:0"><button id="prev">← Indietro</button><span class="dots" id="exdots"></span><button id="next" class="primary">Avanti →</button></div>
+  </div>
+</section>
+
+<!-- ===================== ERRORI ===================== -->
+<section id="err" data-t="base">
+  <h2>Errori tipici</h2>
+  <div class="card bug"><b>Il coefficiente intero fuori diagonale.</b> Per $Q=x^2+4xy+2y^2$ va $2$, non $4$: fuori diagonale c'è la <b>metà</b>.</div>
+  <div class="card bug"><b>Semidefinita non è definita.</b> $Q\ge0$ non basta: controlla che faccia $0$ <b>solo</b> in $\mathbf 0$.</div>
+  <div class="card bug"><b>Sylvester con un $\Delta_k=0$.</b> Non concludere "semidefinita": può essere indefinita (controesempio $(x+y)^2-z^2$). Passa agli autovalori.</div>
+  <div class="card bug"><b>Definita negativa = tutti i $\Delta_k<0$.</b> No: i segni si <b>alternano</b>, $-,+,-,\dots$</div>
+  <div class="card bug"><b>$\det=\pm1$ ⇒ isometria.</b> Falso: il taglio $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ ha $\det=1$ e deforma.</div>
+  <div class="card bug"><b>Matrice ortogonale in base qualsiasi.</b> "Isometria ⇔ $Q^TQ=I$" vale solo con basi <b>ortonormali</b>.</div>
+  <div class="card bug"><b>Il meno sulla $\vec\jmath$.</b> Nello sviluppo del prodotto vettoriale il secondo minore va col segno $-$. Usa la forma ciclica se ti confondi.</div>
+  <div class="card bug"><b>$\vec u\times\vec v=\vec v\times\vec u$.</b> No: cambia segno.</div>
+  <div class="card warn"><b>Triangolo vs parallelogramma.</b> $\|\vec u\times\vec v\|$ è l'area del parallelogramma; per il triangolo dividi per $2$.</div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz" data-t="base">
+  <h2>Quiz</h2>
+  <div class="card score"><span>Punteggio</span><b><span id="score">0</span> / <span id="tot"></span></b></div>
+  <div class="card" id="quizbox"></div>
+  <div class="card" id="qend" style="display:none"></div>
+  <div class="ctrl"><button id="qreset">↺ Ricomincia il quiz</button></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ---------- navigazione ----------
+const R=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+const NAV=[...document.querySelectorAll('nav button')],name=id=>NAV.find(b=>b.dataset.s===id).lastChild.textContent;
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  NAV.forEach(b=>{const on=b.dataset.s===id;b.classList.toggle('on',on);if(on&&innerWidth<=900)b.scrollIntoView({inline:'center',block:'nearest'});});
+  document.documentElement.dataset.t=$(id).dataset.t||'base';history.replaceState(null,'','#'+id);document.dispatchEvent(new CustomEvent('sec',{detail:id}));window.scrollTo({top:0});};
+NAV.forEach(b=>b.onclick=()=>show(b.dataset.s));
+document.querySelectorAll('[data-go]').forEach(t=>{t.onclick=()=>show(t.dataset.go);t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t.dataset.go);}};});
+NAV.forEach((b,i)=>{const pv=NAV[i-1],nx=NAV[i+1],d=document.createElement('div');d.className='pager';
+  d.innerHTML=(pv?`<button data-to="${pv.dataset.s}"><small>← Precedente</small>${name(pv.dataset.s)}</button>`:'')+(nx?`<button class="nx" data-to="${nx.dataset.s}"><small>Successivo →</small>${name(nx.dataset.s)}</button>`:'');
+  d.querySelectorAll('button').forEach(x=>x.onclick=()=>show(x.dataset.to));document.getElementById(b.dataset.s).appendChild(d);});
+document.querySelectorAll('[data-go2]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go2);});
+const $=id=>document.getElementById(id);
+const fmt=x=>{if(Math.abs(x)<1e-9)return'0';const r=Math.round(x);return Math.abs(x-r)<1e-9?String(r):(+x.toFixed(2)).toString();};
+// frazione LaTeX per denominatori piccoli (½, ¾ …), altrimenti 2 decimali
+const fr=x=>{if(Math.abs(x)<1e-9)return'0';for(let d=1;d<=12;d++){const r=Math.round(x*d);if(Math.abs(x*d-r)<1e-6)return d===1?String(r):(r<0?'-':'')+`\\tfrac{${Math.abs(r)}}{${d}}`;}return(+x.toFixed(2)).toString();};
+const C=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+
+// ---------- ESEMPI (stepper) ----------
+const M=s=>`\\begin{bmatrix}${s}\\end{bmatrix}`;
+const EX={
+ P:[
+  [`$$\\text{Proiettare }\\mathbf v=${M('3\\\\2')}\\text{ sulla retta }y=x$$`,'Lezione 11, pp. 29–31. La retta passa per l\'origine.'],
+  [`$$y=x\\ \\Rightarrow\\ W=\\mathrm{span}\\{\\mathbf w\\},\\quad\\mathbf w=${M('1\\\\1')}$$`,'Primo passo: un vettore che genera la retta.'],
+  [`$$t_0=\\frac{\\langle\\mathbf v,\\mathbf w\\rangle}{\\|\\mathbf w\\|^2}=\\frac{3+2}{1+1}=\\frac52$$`,'Coefficiente di Fourier: "quante volte w" ci sta nell\'ombra.'],
+  [`$$\\mathbf v_0=\\tfrac52\\mathbf w=${M('5/2\\\\5/2')}$$`,'Ecco l\'ombra: è il punto della retta più vicino a v.'],
+  [`$$\\mathbf v-\\mathbf v_0=${M('1/2\\\\-1/2')},\\qquad\\langle\\mathbf v-\\mathbf v_0,\\mathbf w\\rangle=\\tfrac12-\\tfrac12=0\\ ✓$$`,'Controllo: il resto è perpendicolare alla retta. Prova questo esempio nel Lab.']
+ ],
+ G1:[
+  [`$$\\mathbf v_1=(1,0,0,1),\\quad\\mathbf v_2=(1,2,0,0),\\quad\\mathbf v_3=(1,2,2,1)$$`,'Lezione 12, pp. 7–9. Tre vettori indipendenti in ℝ⁴: cerco una base ortogonale del loro span.'],
+  [`$$\\mathbf w_1=\\mathbf v_1=(1,0,0,1),\\qquad\\|\\mathbf w_1\\|^2=2$$`,'Passo 1: il primo vettore resta com\'è.'],
+  [`$$\\langle\\mathbf v_2,\\mathbf w_1\\rangle=1\\ \\Rightarrow\\ \\mathbf w_2=(1,2,0,0)-\\tfrac12(1,0,0,1)=\\left(\\tfrac12,\\,2,\\,0,\\,-\\tfrac12\\right)$$ $$\\|\\mathbf w_2\\|^2=\\tfrac14+4+\\tfrac14=\\tfrac92$$`,'Passo 2: tolgo da v₂ la sua ombra su w₁.'],
+  [`$$\\langle\\mathbf v_3,\\mathbf w_1\\rangle=2,\\qquad\\langle\\mathbf v_3,\\mathbf w_2\\rangle=\\tfrac12+4+0-\\tfrac12=4$$`,'Passo 3a: servono due prodotti scalari, con w₁ e con w₂ (non con v₂!).'],
+  [`$$\\text{ombra}=\\tfrac22\\mathbf w_1+\\tfrac{4}{9/2}\\mathbf w_2=(1,0,0,1)+\\tfrac89\\left(\\tfrac12,2,0,-\\tfrac12\\right)=\\left(\\tfrac{13}9,\\tfrac{16}9,0,\\tfrac59\\right)$$`,'Passo 3b: ombra di v₃ sul piano span{w₁, w₂}.'],
+  [`$$\\mathbf w_3=\\mathbf v_3-\\text{ombra}=\\left(-\\tfrac49,\\,\\tfrac29,\\,2,\\,\\tfrac49\\right)$$`,'Passo 3c: tolgo l\'ombra.'],
+  [`$$\\langle\\mathbf w_1,\\mathbf w_2\\rangle=\\tfrac12-\\tfrac12=0,\\quad\\langle\\mathbf w_1,\\mathbf w_3\\rangle=-\\tfrac49+\\tfrac49=0,\\quad\\langle\\mathbf w_2,\\mathbf w_3\\rangle=-\\tfrac29+\\tfrac49-\\tfrac29=0\\ ✓$$`,'Controllo finale: tutte le coppie sono perpendicolari.']
+ ],
+ G2:[
+  [`$$\\mathbf v_1=(1,2,3),\\ \\mathbf v_2=(3,2,1),\\ \\mathbf v_3=(1,1,1),\\ \\mathbf v_4=(0,1,0)$$`,'Lezione 12, pp. 10–12. Quattro vettori in ℝ³: sono per forza dipendenti. Che fa Gram-Schmidt?'],
+  [`$$\\mathbf w_1=(1,2,3),\\quad\\|\\mathbf w_1\\|^2=14$$`,'Passo 1.'],
+  [`$$\\mathbf w_2=(3,2,1)-\\tfrac{10}{14}(1,2,3)=\\tfrac47(4,1,-2)\\ \\leadsto\\ \\mathbf w_2=(4,1,-2),\\ \\|\\mathbf w_2\\|^2=21$$`,'Passo 2. Tolgo il fattore 4/7 per evitare frazioni: resta perpendicolare.'],
+  [`$$\\text{ombra di }\\mathbf v_3=\\tfrac6{14}(1,2,3)+\\tfrac3{21}(4,1,-2)=(1,1,1)\\ \\Rightarrow\\ \\boxed{\\mathbf w_3=\\mathbf 0}$$`,'v₃ coincide con la sua ombra: stava già nel piano di w₁, w₂. Era dipendente, quindi lo SCARTO.'],
+  [`$$\\text{ombra di }\\mathbf v_4=\\tfrac2{14}(1,2,3)+\\tfrac1{21}(4,1,-2)=\\left(\\tfrac13,\\tfrac13,\\tfrac13\\right)\\Rightarrow\\mathbf w_4=\\tfrac13(-1,2,-1)$$`,'Passo 4: proietto solo su w₁ e w₂ (w₃ è stato scartato).'],
+  [`$$\\{(1,2,3),\\ (4,1,-2),\\ (-1,2,-1)\\}\\ \\text{base ortogonale di }\\mathbb R^3$$`,'Controllo: 4−2−2 = 0, −1+4−3 = 0, −4+2+2 = 0 ✓']
+ ],
+ T1:[
+  [`$$L(x,y,z)=(x+y,\\ x+y,\\ 3z),\\qquad A=${M('1&1&0\\\\1&1&0\\\\0&0&3')}$$`,'Lezione 12, pp. 32–38. A è simmetrica, quindi per il teorema spettrale è ortogonalmente diagonalizzabile.'],
+  [`$$p_A(\\lambda)=(3-\\lambda)\\begin{vmatrix}1-\\lambda&1\\\\1&1-\\lambda\\end{vmatrix}=(3-\\lambda)\\big((1-\\lambda)^2-1\\big)=(3-\\lambda)\\lambda(\\lambda-2)$$`,'Laplace sulla 3ª riga. Autovalori 0, 2, 3, tutti semplici.'],
+  [`$$\\lambda=0:\\ x+y=0,\\ z=0\\ \\Rightarrow\\ W_0=\\mathrm{span}\\{(-1,1,0)\\}$$ $$\\lambda=2:\\ -x+y=0,\\ z=0\\ \\Rightarrow\\ W_2=\\mathrm{span}\\{(1,1,0)\\}$$ $$\\lambda=3:\\ x=y=0\\ \\Rightarrow\\ W_3=\\mathrm{span}\\{(0,0,1)\\}$$`,'Autospazi. Sono tutti di dimensione 1, quindi niente Gram-Schmidt.'],
+  [`$$\\mathbf u_1=\\tfrac1{\\sqrt2}(-1,1,0),\\quad\\mathbf u_2=\\tfrac1{\\sqrt2}(1,1,0),\\quad\\mathbf u_3=(0,0,1)$$`,'Già perpendicolari tra loro (autovalori diversi). Basta normalizzare.'],
+  [`$$Q=${M('-\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\0&0&1')},\\qquad D=\\mathrm{diag}(0,2,3)$$`,'Colonne di Q e diagonale di D nello stesso ordine.']
+ ],
+ T2:[
+  [`$$A_x=${M('3&0&x\\\\0&1&0\\\\2&0&3')}.\\ \\text{Per quali }x\\text{ è ortogonalmente diagonalizzabile?}$$`,'Lezione 12, pp. 38–48.'],
+  [`$$\\text{Teorema spettrale: serve }A_x^T=A_x\\ \\Rightarrow\\ x=2$$`,'Nessun conto sugli autovalori: basta guardare la simmetria.'],
+  [`$$\\det(A_2-\\lambda I)=(1-\\lambda)\\big((3-\\lambda)^2-4\\big)=(1-\\lambda)^2(5-\\lambda)$$`,'λ = 1 doppio, λ = 5 semplice.'],
+  [`$$A_2-I=${M('2&0&2\\\\0&0&0\\\\2&0&2')}\\Rightarrow x+z=0\\Rightarrow W_1=\\mathrm{span}\\{(0,1,0),(-1,0,1)\\}$$`,'λ = 1: il piano x + z = 0. Questa base è già ortogonale (prodotto 0): fortuna.'],
+  [`$$W_5\\perp W_1=\\{x+z=0\\}\\ \\Rightarrow\\ W_5=\\mathrm{span}\\{(1,0,1)\\}$$ $$A_2(1,0,1)^T=(5,0,5)^T\\ ✓$$`,'Trucco: l\'altro autospazio è la normale al piano. Nessun sistema da risolvere.'],
+  [`$$Q=${M('0&-\\frac{\\sqrt2}2&\\frac{\\sqrt2}2\\\\1&0&0\\\\0&\\frac{\\sqrt2}2&\\frac{\\sqrt2}2')},\\qquad D=\\mathrm{diag}(1,1,5)$$`,'La risposta non è unica: puoi riordinare le colonne (insieme a D) o cambiarne il segno.']
+ ],
+ T3:[
+  [`$$A=${M('2&-1&-1\\\\-1&2&1\\\\-1&1&2')}$$`,'Lezione 12, pp. 48–54. Simmetrica, quindi esiste una base ortonormale di autovettori.'],
+  [`$$\\det(A-\\lambda I)\\overset{R_3-R_2}=(1-\\lambda)\\begin{vmatrix}2-\\lambda&-2\\\\-1&3-\\lambda\\end{vmatrix}=(1-\\lambda)^2(4-\\lambda)$$`,'λ = 1 doppio, λ = 4 semplice.'],
+  [`$$A-I=${M('1&-1&-1\\\\-1&1&1\\\\-1&1&1')}\\Rightarrow x-y-z=0$$ $$\\mathbf v_1=(1,1,0),\\ \\mathbf v_2=(1,0,1),\\quad\\langle\\mathbf v_1,\\mathbf v_2\\rangle=1\\ne0$$`,'λ = 1: un piano. La base trovata NON è ortogonale: stavolta serve Gram-Schmidt.'],
+  [`$$\\mathbf w_1=(1,1,0),\\qquad\\mathbf w_2=(1,0,1)-\\tfrac12(1,1,0)=\\left(\\tfrac12,-\\tfrac12,1\\right)\\leadsto(1,-1,2)$$`,'Gram-Schmidt solo dentro W₁. Controllo: w₂ sta ancora nel piano (1+1−2 = 0) ed è ⊥ a w₁ (1−1+0 = 0).'],
+  [`$$W_4=\\text{normale di }x-y-z=0=\\mathrm{span}\\{(1,-1,-1)\\},\\qquad A(1,-1,-1)^T=(4,-4,-4)^T\\ ✓$$`,'λ = 4 con il trucco della normale.'],
+  [`$$\\mathbf u_1=\\tfrac1{\\sqrt2}(1,1,0),\\quad\\mathbf u_2=\\tfrac1{\\sqrt6}(1,-1,2),\\quad\\mathbf u_3=\\tfrac1{\\sqrt3}(1,-1,-1)$$ $$Q=[\\mathbf u_1|\\mathbf u_2|\\mathbf u_3],\\quad D=\\mathrm{diag}(1,1,4)$$`,'Normalizzo e ho finito.']
+ ],
+ S1:[
+  [`$$Q_1=x^2+y^2+z^2+xy+2yz$$`,'Lezione 12tres, p. 5. Che segno ha?'],
+  [`$$A=${M('1&\\tfrac12&0\\\\\\tfrac12&1&1\\\\0&1&1')}$$`,'Fuori diagonale la metà dei coefficienti: xy → ½, yz → 1.'],
+  [`$$\\Delta_1=1>0,\\qquad\\Delta_2=1-\\tfrac14=\\tfrac34>0$$`,'Primi due minori di testa.'],
+  [`$$\\Delta_3=-1\\cdot\\begin{vmatrix}1&0\\\\\\tfrac12&1\\end{vmatrix}+1\\cdot\\begin{vmatrix}1&\\tfrac12\\\\\\tfrac12&1\\end{vmatrix}=-1+\\tfrac34=-\\tfrac14<0$$`,'Laplace lungo la 3ª riga.'],
+  [`$$+,\\ +,\\ -\\ \\Rightarrow\\ \\textbf{indefinita}$$`,'Tutti non nulli, ma né + + + né − + −: caso (c).'],
+  [`$$Q_1(1,0,0)=1>0,\\qquad Q_1(1,-2,2)=1+4+4-2-8=-1<0\\ ✓$$`,'Verifica: due vettori con segni opposti.']
+ ],
+ S2:[
+  [`$$Q_2=-x^2-y^2-2z^2+xy+2yz$$`,'Lezione 12tres, p. 7.'],
+  [`$$A=${M('-1&\\tfrac12&0\\\\\\tfrac12&-1&1\\\\0&1&-2')}$$`,'Matrice simmetrica associata.'],
+  [`$$\\Delta_1=-1<0,\\qquad\\Delta_2=1-\\tfrac14=\\tfrac34>0$$`,'Il primo è negativo: candidata definita negativa.'],
+  [`$$\\Delta_3=-1\\cdot\\begin{vmatrix}-1&0\\\\\\tfrac12&1\\end{vmatrix}+(-2)\\cdot\\tfrac34=1-\\tfrac32=-\\tfrac12<0$$`,'Laplace lungo la 3ª riga.'],
+  [`$$-,\\ +,\\ -\\ \\Rightarrow\\ \\textbf{definita negativa}$$`,'Segni alternati partendo da −: caso (b).']
+ ],
+ S3:[
+  [`$$Q_3=x^2+2y^2+3z^2+4w^2-2xy+4zw$$`,'Lezione 12tres, p. 9: quattro variabili.'],
+  [`$$A=${M('1&-1&0&0\\\\-1&2&0&0\\\\0&0&3&2\\\\0&0&2&4')}$$`,'Matrice a blocchi: (x,y) e (z,w) non si mescolano.'],
+  [`$$\\Delta_1=1,\\quad\\Delta_2=2-1=1,\\quad\\Delta_3=3\\cdot\\Delta_2=3$$`,'Nel manoscritto c\'è "2+1": è una svista, il valore giusto è 1 (comunque positivo).'],
+  [`$$\\Delta_4=\\begin{vmatrix}1&-1\\\\-1&2\\end{vmatrix}\\cdot\\begin{vmatrix}3&2\\\\2&4\\end{vmatrix}=1\\cdot8=8$$`,'Determinante a blocchi = prodotto dei determinanti dei blocchi.'],
+  [`$$+,+,+,+\\ \\Rightarrow\\ \\textbf{definita positiva}$$`,'Infatti Q₃ = (x−y)² + y² + 3z² + 4zw + 4w², e i due pezzi sono definiti positivi.']
+ ],
+ AU:[
+  [`$$A=${M('2&1&1\\\\1&2&-1\\\\1&-1&2')}$$`,'Lezione 14, pp. 30–37. Trovare ker A e una base ortonormale di autovettori.'],
+  [`$$U=${M('1&-1&2\\\\0&1&-1\\\\0&0&0')}\\ \\Rightarrow\\ y=z,\\ x=-z$$`,'Riduzione: R₁↔R₃, elimino la prima colonna, le due righe restano uguali.'],
+  [`$$\\ker A=W_0=\\mathrm{span}\\{(-1,1,1)\\}$$`,'Il nucleo non è banale: λ = 0 è autovalore.'],
+  [`$$p_A(\\lambda)=-\\lambda(\\lambda-3)^2\\ \\Rightarrow\\ \\lambda=3,\\ m_a=2$$`,'A simmetrica ⇒ diagonalizzabile ⇒ dim W₃ = 2.'],
+  [`$$W_3=W_0^\\perp=(\\ker U)^\\perp=\\mathrm{Row}(U)=\\mathrm{span}\\{(1,-1,2),(0,1,-1)\\}$$`,'Trucco: niente sistema. Gli autospazi di una simmetrica sono uno il complemento dell\'altro.'],
+  [`$$\\mathbf w_3=(0,1,-1),\\qquad\\mathbf w_2=(1,-1,2)-\\tfrac{-3}{2}(0,1,-1)=\\left(1,\\tfrac12,\\tfrac12\\right)\\leadsto(2,1,1)$$`,'Gram-Schmidt dentro W₃ (le due righe non erano perpendicolari).'],
+  [`$$\\mathbf u_1=\\tfrac1{\\sqrt3}(-1,1,1),\\quad\\mathbf u_2=\\tfrac1{\\sqrt6}(2,1,1),\\quad\\mathbf u_3=\\tfrac1{\\sqrt2}(0,1,-1),\\quad D=\\mathrm{diag}(0,3,3)$$`,'Verifica: A(2,1,1)ᵀ = (6,3,3)ᵀ = 3(2,1,1)ᵀ ✓']
+ ],
+ RE:[
+  [`$$\\ell\\ni P_0(1,2,3),\\qquad\\ell\\perp W=\\mathrm{span}\\{(1,0,1),(2,1,0)\\}$$`,'Lezione 14, pp. 39–46. Equazioni cartesiane e parametriche della retta.'],
+  [`$$\\ell_0=W^\\perp=\\ker${M('1&0&1\\\\2&1&0')}:\\quad x+z=0,\\ \\ 2x+y=0$$`,'Esempio A: generatori di W in riga ⇒ equazioni di W⊥.'],
+  [`$$\\ell:\\ \\begin{cases}x+z-4=0\\\\2x+y-4=0\\end{cases}$$`,'Stessi coefficienti, termini noti scelti per far passare la retta da P₀: 1+3 = 4, 2+2 = 4.'],
+  [`$$(1,0,1)\\times(2,1,0)=(0\\cdot0-1\\cdot1,\\ 1\\cdot2-1\\cdot0,\\ 1\\cdot1-0\\cdot2)=(-1,2,1)$$`,'Esempio B: la direzione con il prodotto vettoriale (forma ciclica).'],
+  [`$$\\ell:\\ \\vec r=(1,2,3)+t(-1,2,1)$$`,'Verifica: (−1,2,1)·(1,0,1) = 0 ✓, (−1,2,1)·(2,1,0) = 0 ✓.'],
+  [`$$\\text{parallelogramma}=\\|(-1,2,1)\\|=\\sqrt6,\\qquad\\text{triangolo}=\\tfrac{\\sqrt6}2$$`,'Esempio C: aree.']
+ ]};
+let cur='P',st=0;
+function draw(){const s=EX[cur];$('exscr').innerHTML=s[st][0];$('excap').textContent=s[st][1];$('exdots').textContent=(st+1)+' / '+s.length;
+  $('exbar').style.width=((st+1)/s.length*100)+'%';$('prev').disabled=st===0;$('next').disabled=st===s.length-1;R($('exscr'));}
+$('prev').onclick=()=>{st--;draw();};$('next').onclick=()=>{st++;draw();};
+document.querySelectorAll('#exsel button').forEach(b=>b.onclick=()=>{cur=b.dataset.e;st=0;document.querySelectorAll('#exsel button').forEach(x=>x.classList.toggle('on',x===b));draw();});
+
+// ---------- QUIZ ----------
+const Q=[
+ ['L(x,y) = 2x₁y₁ + x₂y₂ è un prodotto scalare su ℝ²?',['Sì','No, non è simmetrica','No, non è definita positiva'],0,'Bilineare, simmetrica, e L(x,x) = 2x₁² + x₂² vale 0 solo in (0,0).'],
+ ['L(x,y) = x₁y₁ − x₂y₂ è un prodotto scalare?',['Sì','No: L((0,1),(0,1)) = −1','No: non è bilineare'],1,'Un vettore non nullo con L(x,x) < 0 basta a escluderlo.'],
+ ['L(x,x) = (x₁ + x₂)² per ogni x. È definita positiva?',['Sì, è un quadrato','No, vale 0 in (1,−1)'],1,'È solo semidefinita: serve L(x,x) = 0 SOLO per x = 0.'],
+ ['L\'ombra di v = (2,3) sulla retta di w = (1,0) è…',['(2,0)','(0,3)','(2,3)'],0,'t₀ = 2/1 = 2, ombra (2,0). Il resto (0,3) è perpendicolare a (1,0).'],
+ ['{(1,1,0), (1,−1,0), (0,0,2)} è…',['una base ortonormale','una base ortogonale ma non ortonormale','non è una base'],1,'Prodotti tutti nulli, 3 vettori non nulli in ℝ³ ⇒ base ortogonale. Le norme sono √2, √2, 2 ≠ 1.'],
+ ['Coordinate di (4,2,6) nella base della domanda precedente?',['(3, 1, 3)','(6, 2, 12)','(4, 2, 3)'],0,'c₁ = 6/2, c₂ = 2/2, c₃ = 12/4. Verifica: 3(1,1,0) + (1,−1,0) + 3(0,0,2) = (4,2,6).'],
+ ['Gram-Schmidt su (1,2), (2,4) dà w₂ = …',['(0,0): il secondo va scartato','(−2,1)','(2,4)'],0,'w₂ = (2,4) − (10/5)(1,2) = (0,0). Erano paralleli.'],
+ ['[[1,2],[0,3]] è ortogonalmente diagonalizzabile?',['Sì, ha autovalori distinti','No, non è simmetrica'],1,'È diagonalizzabile, ma gli autovettori (1,0), (1,1) non sono perpendicolari.'],
+ ['A simmetrica 3×3, W₂ è il piano x + 2y − z = 0, l\'altro autovalore è 7. W₇ = ?',['span{(1,2,−1)}','span{(2,−1,0)}','serve A'],0,'Autospazi di una simmetrica sono perpendicolari: W₇ è la normale al piano.'],
+ ['Matrice di Q = x² + 6xy + y²?',['[[1,3],[3,1]]','[[1,6],[6,1]]','[[1,6],[0,1]]'],0,'Fuori diagonale va la metà di 6. ([[1,6],[0,1]] dà la stessa Q ma non è simmetrica.)'],
+ ['Q = 2x² + 2xy + y² è…',['definita positiva','indefinita','semidefinita'],0,'A = [[2,1],[1,1]]: det = 1 > 0 e a₁₁ = 2 > 0. Infatti Q = x² + (x+y)².'],
+ ['Minori di testa −2, 3, −4. La forma è…',['definita negativa','indefinita','definita positiva'],0,'Segni alternati −, +, −: caso (b) di Sylvester.'],
+ ['Minori di testa 1, 0, 0. Cosa puoi dire?',['È semidefinita positiva','Solo che non è definita: servono gli autovalori','È indefinita'],1,'Con un Δₖ = 0 Sylvester non decide: (x+y)² − z² ha proprio 1, 0, 0 ed è indefinita.'],
+ ['Autovalori 3, 0, 0. La forma è…',['definita positiva','semidefinita positiva (non definita)','indefinita'],1,'Tutti ≥ 0 con almeno uno nullo.'],
+ ['[[0,−1],[1,0]] è…',['rotazione di 90°: isometria, conserva l\'orientazione','riflessione: inverte l\'orientazione','non è un\'isometria'],0,'Colonne ortonormali, det = 0 − (−1) = 1.'],
+ ['[[2,0],[0,½]] ha det = 1. È un\'isometria?',['Sì, det = 1','No: (1,0) diventa lungo 2'],1,'det = ±1 è necessario, non sufficiente. Serve QᵀQ = I.'],
+ ['In ℝ³, W = span{(1,0,0)}. W⊥ = ?',['il piano yz','l\'asse x','{0}'],0,'I vettori con prima componente 0: dim W⊥ = 3 − 1 = 2.'],
+ ['W: 2x − y + 3z = 0. W⊥ = ?',['span{(2,−1,3)}','il piano 2x − y + 3z = 1','span{(1,2,0)}'],0,'W = ker A ⇒ W⊥ = Row(A): i coefficienti.'],
+ ['In ℝ⁵, dim W = 2. dim W⊥ = ?',['3','2','5'],0,'V = W ⊕ W⊥ ⇒ 5 − 2 = 3.'],
+ ['(0,1,0) × (1,0,0) = ?',['(0,0,1)','(0,0,−1)','(0,0,0)'],1,'ȷ × ı = −(ı × ȷ) = −k.'],
+ ['La base (ȷ, k, ı) ha la stessa orientazione di (ı, ȷ, k)?',['Sì, è ciclica (det = +1)','No, è uno scambio (det = −1)'],0,'Una permutazione ciclica sono due scambi: (−1)² = +1. Prova nel widget dell\'orientazione.']
+];
+let score=0;$('tot').textContent=Q.length;
+$('quizbox').innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="why">${q[3]}</div></div>`).join('');
+document.querySelectorAll('.q').forEach(div=>{const q=Q[div.dataset.i];div.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(div.dataset.done)return;div.dataset.done=1;const ok=+b.dataset.j===q[2];b.classList.add(ok?'right':'wrong');
+  if(!ok)div.querySelectorAll('.opts button')[q[2]].classList.add('right');if(ok)$('score').textContent=++score;div.querySelector('.why').style.display='block';});});
+</script>
+<script>
+// =============== INTERATTIVITÀ E ANIMAZIONI ===============
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),sc=(k,a)=>a.map(x=>k*x);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),nrm=a=>Math.sqrt(dot(a,a));
+const crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const sv=id=>+$(id).value,deg=x=>x*Math.PI/180;
+const row=(k,h)=>`<div class="row"><span class="k">${k}</span>${h}</div>`;
+const put=(id,html)=>{const e=$(id);if(e.dataset.h===html)return;e.dataset.h=html;e.innerHTML=html;R(e);}; // ri-renderizza KaTeX solo se cambia
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));};
+const V3=a=>`(${a.map(fr).join(',\\,')})`,V2=a=>`(${a.map(fmt).join(',\\,')})`;
+const pill=(t,c)=>`<span class="pill ${c}">${t}</span>`;
+const EPS=1e-6;
+// classificazione dal segno degli autovalori
+function cls(ls){const p=ls.every(l=>l>EPS),n=ls.every(l=>l<-EPS),sp=ls.every(l=>l>-EPS),sn=ls.every(l=>l<EPS);
+  if(sp&&sn)return['nulla','p-w'];if(p)return['definita positiva','p-ok'];if(n)return['definita negativa','p-ok'];
+  if(sp)return['semidefinita positiva','p-w'];if(sn)return['semidefinita negativa','p-w'];return['indefinita','p-bad'];}
+
+// ---- piano 2D riutilizzabile (logico 440px, disegnato a 2x) ----
+function plane(id,range,center=[0,0]){
+  const cv=$(id),g=cv.getContext('2d'),W=440,H=440,S=W/(2*range);cv.width=cv.height=880;g.scale(2,2);
+  const px=p=>[W/2+(p[0]-center[0])*S,H/2-(p[1]-center[1])*S];
+  const P={cv,g,S,W,H,range,px,
+    wd(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height;return[(x-W/2)/S+center[0],(H/2-y)/S+center[1]];},
+    clear(grid=true){g.clearRect(0,0,W,H);if(!grid)return;g.lineWidth=1;g.strokeStyle=C('--grid');g.beginPath();
+      for(let k=-Math.ceil(range+Math.max(...center.map(Math.abs)));k<=range+Math.max(...center.map(Math.abs));k++){const[x]=px([k,0]),[,y]=px([0,k]);g.moveTo(x,0);g.lineTo(x,H);g.moveTo(0,y);g.lineTo(W,y);}
+      g.stroke();P.axes();},
+    axes(){const[ox,oy]=px([0,0]);g.strokeStyle=C('--axis');g.lineWidth=1.5;g.beginPath();g.moveTo(0,oy);g.lineTo(W,oy);g.moveTo(ox,0);g.lineTo(ox,H);g.stroke();},
+    st(col,o){g.globalAlpha=o.alpha??1;g.strokeStyle=g.fillStyle=col;g.lineWidth=o.w??3;g.lineCap=g.lineJoin='round';g.setLineDash(o.dash||[]);},
+    end(){g.globalAlpha=1;g.setLineDash([]);},
+    seg(a,b,col,o={}){P.st(col,o);g.beginPath();g.moveTo(...px(a));g.lineTo(...px(b));g.stroke();P.end();},
+    arrow(p,col,o={}){const f=o.from||[0,0],[x0,y0]=px(f),[x,y]=px(add(f,p));P.st(col,o);g.beginPath();g.moveTo(x0,y0);g.lineTo(x,y);g.stroke();g.setLineDash([]);
+      if(Math.hypot(x-x0,y-y0)>4){const an=Math.atan2(y-y0,x-x0);g.beginPath();g.moveTo(x,y);g.lineTo(x-12*Math.cos(an-.4),y-12*Math.sin(an-.4));g.lineTo(x-12*Math.cos(an+.4),y-12*Math.sin(an+.4));g.fill();}
+      if(o.label){g.font='600 15px system-ui';g.fillText(o.label,x+8,y-8);}P.end();},
+    line(d,col,o={}){const n=Math.hypot(...d)||1,u=[d[0]/n*99,d[1]/n*99];P.seg(sc(-1,u),u,col,{w:2,dash:[4,6],alpha:.6,...o});},
+    dot(p,col,r=6){g.fillStyle=col;g.beginPath();g.arc(...px(p),r,0,7);g.fill();},
+    text(s,p,col,dx=8,dy=-8){g.font='600 14px system-ui';g.fillStyle=col;const[x,y]=px(p);g.fillText(s,x+dx,y+dy);},
+    rightAngle(at,d1,d2,col){const s=12/S,n=d=>sc(s/(Math.hypot(...d)||1),d),a=n(d1),b=n(d2);P.path([add(at,a),add(add(at,a),b),add(at,b)],col,{w:1.3});},
+    path(pts,col,o={}){P.st(col,o);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...px(p)):g.moveTo(...px(p)));if(o.close)g.closePath();
+      if(o.fill){g.globalAlpha=o.fa??.15;g.fill();g.globalAlpha=o.alpha??1;}g.stroke();P.end();}
+  };return P;}
+
+// ---- spazio 3D: proiezione ortografica, trascina per ruotare ----
+function space(id,S0,onRot){
+  const cv=$(id),g=cv.getContext('2d'),W=440,H=440;cv.width=cv.height=880;g.scale(2,2);
+  const V={g,yaw:-0.6,pitch:0.38,
+    pr(p){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
+      const x1=p[0]*cy-p[1]*sy,y1=p[0]*sy+p[1]*cy;return[W/2+S0*x1,H/2+20-S0*(p[2]*cp+y1*sp)];},
+    clear(L=2.6){g.clearRect(0,0,W,H);g.lineWidth=1;g.strokeStyle=C('--grid');g.beginPath();
+      for(let k=-2;k<=2;k++){g.moveTo(...V.pr([k,-2,0]));g.lineTo(...V.pr([k,2,0]));g.moveTo(...V.pr([-2,k,0]));g.lineTo(...V.pr([2,k,0]));}g.stroke();
+      ['x','y','z'].forEach((n,i)=>{const e=[0,0,0];e[i]=L;V.seg(sc(-1,e),e,C('--axis'),{w:1.5});V.text(n,e,C('--mut'));});},
+    st(col,o){g.globalAlpha=o.alpha??1;g.strokeStyle=g.fillStyle=col;g.lineWidth=o.w??3;g.lineCap=g.lineJoin='round';g.setLineDash(o.dash||[]);},
+    end(){g.globalAlpha=1;g.setLineDash([]);},
+    seg(a,b,col,o={}){V.st(col,o);g.beginPath();g.moveTo(...V.pr(a));g.lineTo(...V.pr(b));g.stroke();V.end();},
+    arrow(p,col,o={}){const f=o.from||[0,0,0],[x0,y0]=V.pr(f),[x,y]=V.pr(add(f,p));V.st(col,o);g.beginPath();g.moveTo(x0,y0);g.lineTo(x,y);g.stroke();g.setLineDash([]);
+      if(Math.hypot(x-x0,y-y0)>4){const an=Math.atan2(y-y0,x-x0);g.beginPath();g.moveTo(x,y);g.lineTo(x-12*Math.cos(an-.4),y-12*Math.sin(an-.4));g.lineTo(x-12*Math.cos(an+.4),y-12*Math.sin(an+.4));g.fill();}
+      if(o.label){g.font='600 15px system-ui';g.fillText(o.label,x+8,y-8);}V.end();},
+    poly(pts,col,o={}){V.st(col,o);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...V.pr(p)):g.moveTo(...V.pr(p)));g.closePath();g.globalAlpha=o.fa??.18;g.fill();g.globalAlpha=o.alpha??1;g.lineWidth=o.w??1.5;g.stroke();V.end();},
+    text(s,p,col){g.font='600 14px system-ui';g.fillStyle=col;const[x,y]=V.pr(p);g.fillText(s,x+6,y-6);}};
+  let last=null;
+  cv.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!last)return;V.yaw-=(e.clientX-last[0])*.01;V.pitch=Math.max(-.3,Math.min(1.45,V.pitch+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY];onRot();});
+  cv.addEventListener('pointerup',()=>last=null);
+  return V;}
+
+// pulsante play/pausa con requestAnimationFrame
+function player(btn,step,label=['▶ Anima','⏸ Pausa'],onStart){let on=false,last=0;
+  const stop=()=>{on=false;btn.textContent=label[0];btn.classList.remove('on');};
+  const tick=ts=>{if(!on)return;const dt=last?Math.min(ts-last,50)/1000:0;last=ts;if(step(dt)===false)return stop();requestAnimationFrame(tick);};
+  btn.textContent=label[0];btn.onclick=()=>{if(on)return stop();on=true;last=0;btn.textContent=label[1];btn.classList.add('on');onStart&&onStart();requestAnimationFrame(tick);};
+  return{stop};}
+const morph=(btn,id,draw,speed=.5)=>player(btn,dt=>{const t=Math.min(1,sv(id)+dt*speed);$(id).value=t;draw();if(t>=1)return false;},undefined,()=>{if(sv(id)>=1)$(id).value=0;});
+const bind=(ids,f)=>ids.forEach(i=>$(i).addEventListener('input',f));
+const presets=(box,attr,f)=>document.querySelectorAll(`#${box} button[data-${attr}]`).forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`#${box} button[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b));f(b.dataset[attr]);});
+
+// ---- autovalori/autovettori 2x2 simmetrica [[a,h],[h,b]] ----
+function eig2(a,h,b){const m=(a+b)/2,r=Math.hypot((a-b)/2,h),th=0.5*Math.atan2(2*h,a-b);return{l1:m+r,l2:m-r,th};} // th = angolo dell'autovettore di l1
+
+// ---- disegno di una forma quadratica: segno, curve Q=±1, autovettori. rot ruota le coordinate ----
+function drawQ(P,a,h,b,rot=0){const g=P.g,N=88,cell=P.W/N,cr=Math.cos(rot),sr=Math.sin(rot);
+  const Qr=(x,y)=>{const X=cr*x-sr*y,Y=sr*x+cr*y;return a*X*X+2*h*X*Y+b*Y*Y;};
+  g.clearRect(0,0,P.W,P.H);const pos=hex(C('--acc')),neg=hex(C('--bad'));
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=((i+.5)*cell-P.W/2)/P.S,y=(P.H/2-(j+.5)*cell)/P.S,v=Qr(x,y);
+    if(Math.abs(v)<1e-9)continue;const c=v>0?pos:neg;g.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${(.45*Math.tanh(Math.abs(v)/4)).toFixed(3)})`;g.fillRect(i*cell,j*cell,cell,cell);}
+  P.axes();
+  [[1,C('--acc')],[-1,C('--bad')]].forEach(([lev,col])=>{g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();let pen=false;
+    for(let i=0;i<=720;i++){const t=i*Math.PI/360,v=Qr(Math.cos(t),Math.sin(t))*lev;
+      if(v>1e-4&&1/Math.sqrt(v)<P.range*1.6){const r=1/Math.sqrt(v),[x,y]=P.px([r*Math.cos(t),r*Math.sin(t)]);pen?g.lineTo(x,y):g.moveTo(x,y);pen=true;}else pen=false;}
+    g.stroke();});
+  const E=eig2(a,h,b),d1=[Math.cos(E.th-rot),Math.sin(E.th-rot)],d2=[-d1[1],d1[0]];
+  if(Math.abs(a)+Math.abs(h)+Math.abs(b)>EPS){P.line(d1,C('--txt'),{alpha:.45});P.line(d2,C('--txt'),{alpha:.45});
+    P.text('λ₁',sc(P.range*.82,d1),C('--txt'));P.text('λ₂',sc(P.range*.82,d2),C('--txt'));}
+  return E;}
+
+// ---- 1 · mappa del segno ----
+const PQ=plane('cvQ',3);let probe=[1,-1];
+function wQ(){const a=sv('qa'),c=sv('qc'),b=sv('qb'),h=c/2;['qa','qc','qb'].forEach(k=>$(k+'v').textContent=fmt(sv(k)));
+  const E=drawQ(PQ,a,h,b),v=a*probe[0]**2+c*probe[0]*probe[1]+b*probe[1]**2;PQ.dot(probe,C('--txt'));PQ.text('Q = '+fmt(v),probe,C('--txt'));
+  const det=a*b-h*h,tr=a+b,[t,k]=cls([E.l1,E.l2]);
+  const why=det<-EPS?'$\\det<0$: autovalori di segno opposto':det>EPS?`$\\det>0$ e $a_{11}${a>0?'>':'<'}0$`:'$\\det=0$: un autovalore è nullo';
+  put('qout',row('Matrice simmetrica',`$Q=${fr(a)}x^2${c<0?'-':'+'}${fr(Math.abs(c))}xy${b<0?'-':'+'}${fr(Math.abs(b))}y^2\\ \\to\\ A=${M(`${fr(a)}&${fr(h)}\\\\${fr(h)}&${fr(b)}`)}$`)+
+    row('det e traccia',`$\\det A=${fr(det)},\\quad\\mathrm{tr}A=${fr(tr)}$`)+
+    row('Autovalori',`$\\lambda_1=${fmt(E.l1)},\\ \\lambda_2=${fmt(E.l2)}$`)+
+    row('Verdetto',pill(t,k)+' '+why)+
+    row('Nel punto',`$Q${V2(probe)}=${fmt(v)}$`));}
+bind(['qa','qc','qb'],wQ);
+presets('qpre','q',s=>{const m=s.split(',');$('qa').value=m[0];$('qc').value=m[1];$('qb').value=m[2];wQ();});
+(()=>{let dr=false;PQ.cv.addEventListener('pointerdown',e=>{const p=PQ.wd(e);if(Math.hypot(p[0]-probe[0],p[1]-probe[1])<.6){dr=true;PQ.cv.setPointerCapture(e.pointerId);}});
+  PQ.cv.addEventListener('pointermove',e=>{if(!dr)return;probe=PQ.wd(e).map(x=>Math.max(-2.9,Math.min(2.9,Math.round(x*4)/4)));wQ();});
+  PQ.cv.addEventListener('pointerup',()=>dr=false);})();
+
+// ---- 2 · assi principali ----
+const PR=plane('cvR',3);let RQ=[1,1,2];
+function wR(){const[a,h,b]=RQ,t=ease(sv('rt'));$('rtv').textContent=Math.round(sv('rt')*100)+'%';const E=eig2(a,h,b);
+  drawQ(PR,a,h,b,E.th*t);
+  if(t>.02&&t<.98){const ax=[Math.cos(-E.th*t),Math.sin(-E.th*t)];PR.line(ax,C('--mut'),{alpha:.6,w:1.5,dash:[2,4]});PR.text('x',sc(2.6,ax),C('--mut'));}
+  if(t>.98){PR.text('y₁',[2.6,0],C('--txt'));PR.text('y₂',[0,2.6],C('--txt'));}
+  const[tt,k]=cls([E.l1,E.l2]);const sg=x=>x<0?'-':'+';
+  put('rout',row('Forma di partenza',`$Q=${fr(a)}x^2${sg(2*h)}${fr(Math.abs(2*h))}xy${sg(b)}${fr(Math.abs(b))}y^2$`)+
+    row('Autovalori',`$\\lambda_1=${fmt(E.l1)},\\quad\\lambda_2=${fmt(E.l2)}$`)+
+    row(t>.98?'Negli assi principali ✓':'Negli assi principali (a fine rotazione)',`$Q_0=${fmt(E.l1)}\\,y_1^2${sg(E.l2)}${fmt(Math.abs(E.l2))}\\,y_2^2$`)+
+    row('Verdetto',pill(tt,k)+(Math.abs(E.l2)<EPS||Math.abs(E.l1)<EPS?' una direzione ha $Q=0$: la "grondaia"':'')));}
+const rpl=morph($('rplay'),'rt',wR,.45);$('rt').addEventListener('input',wR);
+presets('rpre','q',s=>{const m=s.split(',').map(Number);RQ=[m[0],m[1]/2,m[2]];$('rt').value=0;wR();});
+
+// ---- 3 · Sylvester ----
+let SM=[[1,.5,0],[.5,1,1],[0,1,1]],sk=0;
+$('smat').innerHTML=[0,1,2].map(i=>[0,1,2].map(j=>`<input data-i="${i}" data-j="${j}" type="number" step="0.5" ${j<i?'readonly tabindex="-1"':''} aria-label="a${i+1}${j+1}">`).join('')).join('');
+const SIN=[...$('smat').querySelectorAll('input')];
+SIN.forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.i,j=+inp.dataset.j,v=parseFloat(inp.value);if(!isFinite(v))return;SM[i][j]=SM[j][i]=v;wS(true);}));
+const det2=m=>m[0][0]*m[1][1]-m[0][1]*m[1][0];
+const det3=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+// autovalori di una 3x3 simmetrica (metodo trigonometrico)
+function eig3(A){const p1=A[0][1]**2+A[0][2]**2+A[1][2]**2;if(p1<1e-14)return[A[0][0],A[1][1],A[2][2]].sort((x,y)=>y-x);
+  const q=(A[0][0]+A[1][1]+A[2][2])/3,p=Math.sqrt(((A[0][0]-q)**2+(A[1][1]-q)**2+(A[2][2]-q)**2+2*p1)/6);
+  const B=A.map((r,i)=>r.map((x,j)=>(x-(i===j?q:0))/p)),r=Math.max(-1,Math.min(1,det3(B)/2)),ph=Math.acos(r)/3;
+  const e1=q+2*p*Math.cos(ph),e3=q+2*p*Math.cos(ph+2*Math.PI/3);return[e1,3*q-e1-e3,e3].map(x=>Math.abs(x)<1e-9?0:x);}
+function wS(fromInput){SIN.forEach(inp=>{const i=+inp.dataset.i,j=+inp.dataset.j;if(!fromInput||j<i)inp.value=SM[i][j];inp.classList.toggle('k',sk>0&&i<sk&&j<sk);});
+  const D=[SM[0][0],det2(SM),det3(SM)],sg=D.map(d=>Math.abs(d)<EPS?0:Math.sign(d)),s=x=>x>0?'+':x<0?'−':'0';
+  let v,k;if(sg.every(x=>x>0)){v='definita positiva';k='p-ok';}else if(sg[0]<0&&sg[1]>0&&sg[2]<0){v='definita negativa';k='p-ok';}
+  else if(sg.every(x=>x!==0)){v='indefinita';k='p-bad';}else{v='non decide (solo: non definita)';k='p-w';}
+  const L=eig3(SM),[ct,ck]=cls(L);
+  put('smin',D.map((d,i)=>`<span class="${sk===i+1?'k':''}">$\\Delta_${i+1}=${fr(d)}$</span>`).join(''));
+  put('sout',row('Segni',`<b style="font-size:1.3rem;letter-spacing:.2em">${sg.map(s).join(' ')}</b>`)+row('Sylvester',pill(v,k))+
+    row('Autovalori',`$${L.map(fmt).join(',\\ ')}$`)+row('Verdetto degli autovalori',pill(ct,ck)+(k==='p-w'?' <br>Qui servivano proprio gli autovalori.':' ✓ coincide')));}
+const spl=player($('splay'),(()=>{let acc=0;return dt=>{acc+=dt;if(acc>.9||sk===0){acc=0;sk++;if(sk>3){sk=0;wS();return false;}wS();}};})(),['▶ Mostra i blocchi','⏸ Pausa'],()=>{sk=0;});
+presets('spre','m',s=>{const m=s.split(',').map(Number);SM=[[m[0],m[1],m[2]],[m[1],m[3],m[4]],[m[2],m[4],m[5]]];sk=0;wS();});
+
+// ---- 4 · isometrie ----
+const PI_=plane('cvI',2.6);let IM='rot';
+const F=[[0,0],[0,1.2],[.75,1.2],[.75,.98],[.25,.98],[.25,.7],[.6,.7],[.6,.48],[.25,.48],[.25,0]].map(p=>[p[0]+.25,p[1]+.15]);
+const IMAT={ry:[[-1,0],[0,1]],rd:[[0,1],[1,0]],sh:[[1,1],[0,1]],sc:[[1.6,0],[0,.6]]};
+const ap=(A,p)=>[A[0][0]*p[0]+A[0][1]*p[1],A[1][0]*p[0]+A[1][1]*p[1]];
+const MxL=A=>M(`${fmt(A[0][0])}&${fmt(A[0][1])}\\\\${fmt(A[1][0])}&${fmt(A[1][1])}`);
+function wI(){const t=ease(sv('it')),th=deg(sv('ith'));$('itv').textContent=Math.round(sv('it')*100)+'%';$('ithv').textContent=Math.round(sv('ith'))+'°';
+  $('ithw').style.opacity=IM==='rot'?1:.35;$('ith').disabled=IM!=='rot';
+  const Af=IM==='rot'?[[Math.cos(th),-Math.sin(th)],[Math.sin(th),Math.cos(th)]]:IMAT[IM];
+  const A=IM==='rot'?[[Math.cos(th*t),-Math.sin(th*t)],[Math.sin(th*t),Math.cos(th*t)]]:Af.map((r,i)=>r.map((x,j)=>lerp(i===j?1:0,x,t)));
+  const circ=Array.from({length:97},(_,i)=>[Math.cos(i*Math.PI/48),Math.sin(i*Math.PI/48)]);
+  PI_.clear();PI_.path(circ,C('--mut'),{w:1,dash:[4,5],alpha:.5});PI_.path(F,C('--mut'),{w:1,alpha:.4,close:true});
+  PI_.path(circ.map(p=>ap(A,p)),C('--acc'),{w:2});PI_.path(F.map(p=>ap(A,p)),C('--vio'),{w:2.5,close:true,fill:true,fa:.25});
+  const e1=ap(A,[1,0]),e2=ap(A,[0,1]),d=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+  if(Math.abs(d)>.03){const a1=Math.atan2(e1[1],e1[0]);let da=Math.atan2(e2[1],e2[0])-a1;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+    const arc=Array.from({length:25},(_,i)=>{const an=a1+da*i/24;return[.45*Math.cos(an),.45*Math.sin(an)];}),col=d>0?C('--ok'):C('--bad');
+    PI_.path(arc,col,{w:2.5});const pe=arc[24],pb=arc[22];PI_.arrow(sub(pe,pb),col,{from:pb,w:2.5});}
+  PI_.arrow(e1,C('--cw'),{label:'L(e₁)'});PI_.arrow(e2,C('--cv'),{label:'L(e₂)'});
+  const AtA=[[dot([Af[0][0],Af[1][0]],[Af[0][0],Af[1][0]]),dot([Af[0][0],Af[1][0]],[Af[0][1],Af[1][1]])],[0,0]];AtA[1][0]=AtA[0][1];AtA[1][1]=Af[0][1]**2+Af[1][1]**2;
+  const isI=Math.abs(AtA[0][0]-1)<1e-6&&Math.abs(AtA[1][1]-1)<1e-6&&Math.abs(AtA[0][1])<1e-6,dF=Af[0][0]*Af[1][1]-Af[0][1]*Af[1][0];
+  put('iout',row('Matrice finale',`$A=${MxL(Af)},\\quad A^TA=${MxL(AtA)}$`)+
+    row('Isometria?',isI?pill('sì','p-ok')+' $A^TA=I$: il cerchio resta un cerchio':pill('no','p-bad')+' $A^TA\\ne I$: il cerchio diventa un\'ellisse'+(Math.abs(Math.abs(dF)-1)<1e-6?'. Eppure $\\det=1$!':''))+
+    row('Orientazione',`$\\det A=${fmt(dF)}$ `+(dF>0?pill('conservata','p-ok')+' la F si legge ancora':pill('invertita','p-bad')+' la F è allo specchio'))+
+    row('Durante il movimento',`$\\det A(t)=${fmt(d)}$`+(IM!=='rot'&&dF<0?(Math.abs(d)<.05?' <b>la figura è schiacciata su una retta!</b>':' (per andare da $+1$ a $-1$ deve passare da $0$)'):'')));}
+bind(['it','ith'],wI);const ipl=morph($('iplay'),'it',wI,.45);
+presets('ipre','i',s=>{IM=s;$('it').value=0;wI();ipl.stop();$('iplay').click();});
+
+// ---- 5 · orientazione delle basi ----
+let OB=[0,1,2],OS=[1,1,1];
+const PO=space('cvO',82,()=>wO());
+function wO(){const E=[[1,0,0],[0,1,0],[0,0,1]],nm=['i','j','k'],B=OB.map((k,i)=>sc(OS[i],E[k])),S=[[0,0,0],[0,0,0],[0,0,0]];
+  B.forEach((v,j)=>v.forEach((x,i)=>S[i][j]=x));const d=det3(S);
+  PO.clear(1.9);const cols=[C('--cw'),C('--cv'),C('--cg')];
+  // arco della mano destra: da b1 a b2 attorno a b3
+  const col=d>0?C('--ok'):C('--bad');PO.poly([[0,0,0],sc(.9,B[0]),sc(.9,add(B[0],B[1])),sc(.9,B[1])],col,{fa:.14,alpha:.5});
+  B.forEach((v,i)=>PO.arrow(sc(1.5,v),cols[i],{label:`${i+1}: ${OS[i]<0?'−':''}${nm[OB[i]]}`}));
+  put('oout',row('Matrice di passaggio (colonne = nuovi vettori)',`$S=${M(S.map(r=>r.map(fmt).join('&')).join('\\\\'))}$`)+
+    row('Determinante',`$\\det S=${fmt(d)}$ `+(d>0?pill('stessa orientazione','p-ok')+' destrorsa':pill('orientazione contraria','p-bad')+' sinistrorsa'))+
+    row('Mano destra',d>0?'Pollice sul 1°, indice sul 2°: il medio indica il 3°.':'Con la mano destra il medio punta <b>opposto</b> al 3° vettore: serve la sinistra.'));}
+presets('opre','o',s=>{const m=s.split(',');OB=m.map(x=>Math.abs(parseInt(x)));OS=m.map(x=>x.trim().startsWith('-')?-1:1);wO();});
+
+// ---- 6 · complemento ortogonale ----
+let PN=[0,0,1],PMODE='piano';const PV=[1.4,-0.9,1.5];
+const PP=space('cvP',62,()=>wP());
+function setN(n){PN=n;const u=sc(1/nrm(n),n);$('paz').value=Math.round(Math.atan2(u[1],u[0])*180/Math.PI);$('pel').value=Math.round(Math.asin(u[2])*180/Math.PI);}
+function wP(fromSlider){if(fromSlider){const az=deg(sv('paz')),el=deg(sv('pel'));PN=[Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)];}
+  $('pazv').textContent=Math.round(sv('paz'))+'°';$('pelv').textContent=Math.round(sv('pel'))+'°';
+  const n=sc(1/nrm(PN),PN),t=Math.abs(n[2])<.9?[0,0,1]:[1,0,0],a=sc(1/nrm(crs(n,t)),crs(n,t)),b=crs(n,a);
+  const pr=sc(dot(PV,n),n),inPl=sub(PV,pr),w=PMODE==='piano'?inPl:pr,wp=PMODE==='piano'?pr:inPl;
+  PP.clear();const sq=[add(sc(2,a),sc(2,b)),add(sc(-2,a),sc(2,b)),add(sc(-2,a),sc(-2,b)),add(sc(2,a),sc(-2,b))];
+  const planeCol=PMODE==='piano'?C('--acc'):C('--cg'),lineCol=PMODE==='piano'?C('--cg'):C('--acc');
+  PP.poly(sq,planeCol,{fa:.16,alpha:.7});PP.seg(sc(-2.6,n),sc(2.6,n),lineCol,{w:3.5,alpha:.75});
+  PP.seg(w,PV,C('--mut'),{w:1.5,dash:[4,4]});PP.seg(wp,PV,C('--mut'),{w:1.5,dash:[4,4]});
+  PP.arrow(w,C('--acc'),{label:'w'});PP.arrow(wp,C('--cg'),{label:'w⊥'});PP.arrow(PV,C('--txt'),{label:'v'});
+  const ni=PN.every(x=>Math.abs(x-Math.round(x))<1e-9),cf=ni?PN:n.map(x=>+x.toFixed(2)),eq=cf.map((c,i)=>Math.abs(c)<1e-9?'':(c<0?'-':'+')+(Math.abs(Math.abs(c)-1)<1e-9?'':fmt(Math.abs(c)))+'xyz'[i]).join('').replace(/^\+/,'')+'=0';
+  const Wd=PMODE==='piano'?`piano $${eq}$ (dim 2)`:`retta $\\mathrm{span}\\{${V2(cf)}\\}$ (dim 1)`,Pd=PMODE==='piano'?`retta $\\mathrm{span}\\{${V2(cf)}\\}$ (dim 1)`:`piano $${eq}$ (dim 2)`;
+  put('pout',row('$W$',Wd)+row('$W^\\perp$',Pd)+row('Dimensioni',`$\\dim W+\\dim W^\\perp=${PMODE==='piano'?'2+1':'1+2'}=3$ ✓`)+
+    row('Scomposizione di $\\mathbf v$',`$\\mathbf v=\\mathbf w+\\mathbf w^\\perp$, $\\ \\langle\\mathbf w,\\mathbf w^\\perp\\rangle=${fmt(dot(w,wp))}$`)+
+    (PMODE==='piano'?row('Regola','i <b>coefficienti</b> dell\'equazione generano $W^\\perp$'):row('Regola','il generatore <b>in riga</b> dà l\'equazione di $W^\\perp$')));}
+bind(['paz','pel'],()=>wP(true));
+presets('ppre','n',s=>{setN(s.split(',').map(Number));wP();});
+$('pswap').onclick=()=>{PMODE=PMODE==='piano'?'retta':'piano';anim($('pout'),'pop');wP();};
+const ppl=player($('pplay'),dt=>{PP.yaw+=dt*.6;wP();},['▶ Ruota','⏸ Ferma']);
+
+// ---- 7 · prodotto vettoriale ----
+let XS=1,xf=1;
+const PX=space('cvX',58,()=>wX());
+function wX(){const lu=sv('xlu'),lv=sv('xlv'),th=deg(sv('xth')),al=deg(sv('xal'));
+  ['xlu','xlv'].forEach(k=>$(k+'v').textContent=fmt(sv(k)));$('xthv').textContent=Math.round(sv('xth'))+'°';$('xalv').textContent=Math.round(sv('xal'))+'°';
+  const e2=[0,Math.cos(al),Math.sin(al)];
+  const u=sc(lu,[1,0,0]),v=add(sc(lv*Math.cos(th),[1,0,0]),sc(lv*Math.sin(th),e2)),w=crs(u,v),ws=sc(xf,w);
+  PX.clear(2.8);PX.poly([[0,0,0],u,add(u,v),v],C('--vio'),{fa:.28,alpha:.8});
+  PX.arrow(u,C('--cw'),{label:XS>0?'u':'u (2°)'});PX.arrow(v,C('--cv'),{label:XS>0?'v':'v (1°)'});
+  if(nrm(w)>1e-3)PX.arrow(ws,C('--cg'),{label:xf>0?'u×v':'v×u',w:3.5});
+  const ar=nrm(w),r2=x=>+x.toFixed(2);
+  put('xout',row('Vettori',`$\\vec u=${V2(u.map(r2))},\\ \\vec v=${V2(v.map(r2))}$`)+
+    row(xf>0?'$\\vec u\\times\\vec v$':'$\\vec v\\times\\vec u$',`$${V2(ws.map(r2))}$`)+
+    row('Area',`$\\|\\vec u\\|\\|\\vec v\\|\\sin\\theta=${fmt(lu)}\\cdot${fmt(lv)}\\cdot${fmt(Math.abs(Math.sin(th)))}=${fmt(ar)}$`)+
+    row('Verifiche',`$\\langle\\vec w,\\vec u\\rangle=${fmt(dot(w,u))},\\ \\langle\\vec w,\\vec v\\rangle=${fmt(dot(w,v))}$`+(ar<1e-3?' <b>Paralleli: prodotto nullo.</b>':'')));}
+bind(['xlu','xlv','xth','xal'],wX);
+player($('xplay'),dt=>{$('xth').value=(sv('xth')+dt*40)%360;wX();});
+$('xswap').onclick=()=>{XS=-XS;const from=xf,to=XS,t0=performance.now();
+  const step=ts=>{const k=Math.min(1,(ts-t0)/450);xf=lerp(from,to,ease(k));wX();if(k<1)requestAnimationFrame(step);};RM?(xf=to,wX()):requestAnimationFrame(step);};
+
+// ---- calcolatrice prodotto vettoriale ----
+const mk=(id,vals)=>{$(id).innerHTML=vals.map((v,i)=>`<input type="number" step="1" value="${v}" style="width:56px;font:inherit;text-align:center;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--s1);color:var(--txt)" aria-label="${id} ${i+1}">`).join(' ');
+  $(id).querySelectorAll('input').forEach(x=>x.addEventListener('input',wC));};
+mk('cu3',[1,0,1]);mk('cv3',[2,1,0]);
+function wC(){const g=id=>[...$(id).querySelectorAll('input')].map(x=>parseFloat(x.value)||0),[x1,y1,z1]=g('cu3'),[x2,y2,z2]=g('cv3');
+  const w=crs([x1,y1,z1],[x2,y2,z2]);
+  put('cout',row('Sviluppo',`$\\begin{vmatrix}${fmt(y1)}&${fmt(z1)}\\\\${fmt(y2)}&${fmt(z2)}\\end{vmatrix}\\vec\\imath-\\begin{vmatrix}${fmt(x1)}&${fmt(z1)}\\\\${fmt(x2)}&${fmt(z2)}\\end{vmatrix}\\vec\\jmath+\\begin{vmatrix}${fmt(x1)}&${fmt(y1)}\\\\${fmt(x2)}&${fmt(y2)}\\end{vmatrix}\\vec k$`)+
+    row('Risultato',`$\\vec u\\times\\vec v=${V2(w)}$`)+
+    row('Verifiche',`$\\langle\\vec w,\\vec u\\rangle=${fmt(dot(w,[x1,y1,z1]))},\\ \\langle\\vec w,\\vec v\\rangle=${fmt(dot(w,[x2,y2,z2]))}$`)+
+    row('Area parallelogramma',nrm(w)<1e-9?'$0$: vettori paralleli':`$\\sqrt{${fmt(dot(w,w))}}\\approx${fmt(nrm(w))}$, triangolo $\\approx${fmt(nrm(w)/2)}$`));}
+
+// ---- trascinamento della punta più vicina (2D) ----
+function dragPts(P,get,set,snap=.5,lim=4.5){let k=null;
+  P.cv.addEventListener('pointerdown',e=>{const p=P.wd(e),o=get();let best=.8;k=null;for(const n in o){const d=Math.hypot(o[n][0]-p[0],o[n][1]-p[1]);if(d<best){best=d;k=n;}}if(k)P.cv.setPointerCapture(e.pointerId);});
+  P.cv.addEventListener('pointermove',e=>{if(!k)return;set(k,P.wd(e).map(c=>Math.max(-lim,Math.min(lim,Math.round(c/snap)*snap))));});
+  P.cv.addEventListener('pointerup',()=>k=null);}
+
+// ---- compatibilità con il codice della lezione 11 ----
+const V=V2,sub2=sub,circle=(r=1)=>Array.from({length:97},(_,i)=>[r*Math.cos(i*Math.PI/48),r*Math.sin(i*Math.PI/48)]);
+const draggable=(P,pts,onMove,lim=5,snap=.5)=>dragPts(P,pts,onMove,snap,lim);
+// ---- A · il "cerchio" di una forma bilineare ----
+const PF=plane('cvF',3);
+function wForm(){const a=sv('fa'),b=sv('fb'),c=sv('fc');['fa','fb','fc'].forEach(k=>$(k+'v').textContent=fmt(sv(k)));
+  const q=t=>a*Math.cos(t)**2+2*b*Math.cos(t)*Math.sin(t)+c*Math.sin(t)**2;PF.clear();
+  for(let i=0;i<180;i+=1.5){const t=deg(i);if(q(t)<=1e-9){const d=[Math.cos(t),Math.sin(t)];PF.seg(sc(-9,d),sc(9,d),C('--bad'),{w:2.5,alpha:.2});}}
+  PF.path(circle(),C('--mut'),{w:1.5,dash:[4,5],alpha:.7});
+  const g=PF.g;g.strokeStyle=C('--acc');g.lineWidth=3;g.beginPath();let pen=false;
+  for(let i=0;i<=720;i++){const t=i*Math.PI/360,v=q(t);if(v>1e-4&&1/Math.sqrt(v)<6){const r=1/Math.sqrt(v),[x,y]=PF.px([r*Math.cos(t),r*Math.sin(t)]);pen?g.lineTo(x,y):g.moveTo(x,y);pen=true;}else pen=false;}
+  g.stroke();
+  const tests=[[[1,0],a],[[0,1],c],[[1,1],a+2*b+c],[[1,-1],a-2*b+c]],pd=a>0&&a*c-b*b>0,allPass=tests.every(t=>t[1]>0);
+  const lmin=(a+c)/2-Math.sqrt(((a-c)/2)**2+b*b);let w=Math.abs(b)>1e-9?[b,lmin-a]:(a<=c?[1,0]:[0,1]);w=sc(1/Math.max(Math.abs(w[0]),Math.abs(w[1])),w);
+  if(!pd){PF.arrow(w,C('--bad'),{label:'x'});PF.arrow(sc(-1,w),C('--bad'),{alpha:.35});}
+  const sg=x=>x<0?'-':'+';
+  put('fout',row('La regola',`$L(\\mathbf x,\\mathbf y)=${fmt(a)}\\,x_1y_1${sg(b)}${fmt(Math.abs(b))}(x_1y_2+x_2y_1)${sg(c)}${fmt(Math.abs(c))}\\,x_2y_2$`)+
+    row('I 4 vettori di prova',tests.map(([x,v])=>`$L(${V(x)},${V(x)})=${fmt(v)}$ <span class="pill ${v>0?'p-ok':'p-bad'}">${v>0?'&gt; 0':'≤ 0'}</span>`).join('<br>'))+
+    (pd?row('Verdetto','<span class="pill p-ok">È un prodotto scalare</span> I vettori "lunghi 1" formano un\'ellisse chiusa.')
+       :row('Verdetto',`<span class="pill p-bad">Non è un prodotto scalare</span> Controesempio: $\\mathbf x=${V(w)}$ dà $L(\\mathbf x,\\mathbf x)=${fmt(lmin*(w[0]**2+w[1]**2))}\\le0$.`+
+         (allPass?'<br><b>Trappola:</b> i 4 vettori di prova passano tutti, eppure la regola non è definita positiva. Servono a trovare controesempi, non a dimostrare che va bene.':''))));}
+bind(['fa','fb','fc'],wForm);
+document.querySelectorAll('#fpre button').forEach(b=>b.onclick=()=>{const m=b.dataset.f.split(',');['fa','fb','fc'].forEach((k,i)=>$(k).value=m[i]);wForm();});
+
+// ---- B · Carnot e Pitagora ----
+const PC=plane('cvC',4.2,[1.5,1.2]);
+const bar=(id,v,mx,col)=>{const e=$(id);e.style.width=Math.min(100,v/mx*100)+'%';e.style.background=col;};
+function wCarnot(){const nu=sv('cu'),nv=sv('cn'),th=deg(sv('ct'));$('cuv').textContent=fmt(nu);$('cnv').textContent=fmt(nv);$('ctv').textContent=Math.round(sv('ct'))+'°';
+  const u=[nu,0],v=[nv*Math.cos(th),nv*Math.sin(th)],s=add(u,v),uv=dot(u,v),zero=Math.abs(uv)<0.02;PC.clear();
+  PC.path([[0,0],u,s,v],C('--mut'),{w:1,dash:[3,5],alpha:.6,close:true});
+  const col=zero?C('--warn'):uv>0?C('--ok'):C('--bad'),g=PC.g,[ox,oy]=PC.px([0,0]);
+  g.fillStyle=g.strokeStyle=col;g.globalAlpha=.22;g.beginPath();g.moveTo(ox,oy);g.arc(ox,oy,36,-th,0);g.closePath();g.fill();g.globalAlpha=1;g.lineWidth=2;g.beginPath();g.arc(ox,oy,36,-th,0);g.stroke();
+  if(zero)PC.rightAngle([0,0],u,v,C('--txt'));
+  PC.arrow(s,C('--txt'),{label:'u+v',w:2.5});PC.arrow(u,C('--cw'),{label:'u'});PC.arrow(v,C('--cv'),{label:'v'});
+  const A=nu*nu+nv*nv,M=2*uv,T=dot(s,s),mx=(nu+nv)**2;
+  bar('cb1',A,mx,C('--acc'));bar('cb2',Math.abs(M),mx,M>=0?C('--ok'):C('--cv'));bar('cb3',T,mx,C('--txt'));
+  $('cbv1').textContent=fmt(A);$('cbv2').textContent=(zero?'':M>0?'+':'−')+fmt(zero?0:Math.abs(M));$('cbv3').textContent=fmt(T);
+  $('cmsg').innerHTML=zero?'<span class="pill p-w">90°: il termine misto è 0, resta Pitagora</span>':uv>0?'<span class="pill p-ok">angolo acuto: il termine misto allunga la somma</span>':'<span class="pill p-neg">angolo ottuso: il termine misto accorcia la somma</span>';}
+bind(['cu','cn','ct'],wCarnot);
+let cdir=1;const cpl=player($('cplay'),dt=>{let t=sv('ct')+cdir*50*dt;if(t>=180){t=180;cdir=-1;}if(t<=0){t=0;cdir=1;}$('ct').value=t;wCarnot();},['▶ Anima l\'angolo','⏸ Pausa']);
+$('c90').onclick=()=>{cpl.stop();$('ct').value=90;wCarnot();};
+
+// ---- Lab: l'ombra di un vettore ----
+const PL=plane('cvL',5),LP={v:[3,2],w:[1,1]};
+function lab(){const{v,w}=LP,nw=nrm(w);PL.clear();
+  if(nw<1e-9){PL.arrow(v,C('--cv'),{label:'v'});put('labout',row('Attenzione','$\\mathbf w=\\mathbf 0$ non genera una retta: l\'ombra non è definita.'));return;}
+  const t=dot(v,w)/dot(w,w),v0=sc(t,w),r=sub(v,v0),pv=dot(v,w),nv=nrm(v);
+  PL.line(w,C('--cw'));
+  const g=PL.g,d=sc(1/nw,[-w[1],w[0]]),sgn=dot(r,d)>=0?1:-1,a=add(v0,sc(4.5*sgn,d)),[x0,y0]=PL.px(a),[x1,y1]=PL.px(v0),gr=g.createLinearGradient(x0,y0,x1,y1),c=hex(C('--warn'));
+  gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(1,`rgba(${c},.3)`);g.strokeStyle=gr;g.lineWidth=24;g.lineCap='butt';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+  PL.arrow(r,C('--cg'),{dash:[6,6],alpha:.6});PL.seg(v0,v,C('--cg'),{w:3});
+  if(nrm(r)>.3)PL.rightAngle(v0,sc(-sgn*t||1,w),r,C('--txt'));
+  PL.arrow(v0,C('--mut'),{w:6,alpha:.5});PL.arrow(w,C('--cw'),{label:'w'});PL.arrow(v,C('--cv'),{label:'v'});PL.dot(v0,C('--txt'));PL.text('v₀',v0,C('--txt'));
+  let ang='',sign='';if(nv>1e-9){const cc=Math.max(-1,Math.min(1,pv/(nv*nw)));ang=`, angolo $\\approx${fmt(Math.round(Math.acos(cc)*1800/Math.PI)/10)}^\\circ$`;
+    sign=Math.abs(pv)<1e-9?pill('perpendicolari','p-w'):pv>0?pill('angolo acuto','p-ok'):pill('angolo ottuso','p-neg');}
+  const par=Math.abs(v[0]*w[1]-v[1]*w[0])<1e-9;
+  put('labout',row('Vettori',`<span class="cv">$\\mathbf v=${V2(v)}$</span> &nbsp; <span class="cw">$\\mathbf w=${V2(w)}$</span>`)+
+   row('Prodotto scalare',`$\\langle\\mathbf v,\\mathbf w\\rangle=${fmt(pv)}$ ${sign}<br>$\\|\\mathbf v\\|=${fmt(nv)}$, $\\|\\mathbf w\\|=${fmt(nw)}$${ang}`)+
+   row('Ombra',`$t_0=\\dfrac{${fmt(pv)}}{${fmt(dot(w,w))}}=${fmt(t)}$, $\\ \\mathbf v_0=${V2(v0)}$`)+
+   row('Resto (il $\\mathbf w_2$ di Gram-Schmidt)',`<span class="cg">$\\mathbf v-\\mathbf v_0=${V2(r)}$</span>, $\\ \\langle\\mathbf v-\\mathbf v_0,\\mathbf w\\rangle=${fmt(dot(r,w))}$ ✓`)+
+   row('Cauchy–Schwarz',`$|${fmt(pv)}|\\le${fmt(nv)}\\cdot${fmt(nw)}=${fmt(nv*nw)}$`+(par?' '+pill('uguaglianza: paralleli','p-ok'):'')));}
+dragPts(PL,()=>LP,(k,p)=>{LP[k]=p;lab();},.5,5);
+document.querySelectorAll('#labpre button[data-p]').forEach(b=>b.onclick=()=>{const m=b.dataset.p.split(',').map(Number);LP.v=[m[0],m[1]];LP.w=[m[2],m[3]];lab();});
+const lpl=player($('labplay'),dt=>{const r=nrm(LP.v)||3,a=Math.atan2(LP.v[1],LP.v[0])+dt*.8;LP.v=[r*Math.cos(a),r*Math.sin(a)];lab();},['▶ Fai girare v','⏸ Ferma']);
+$('cvL').addEventListener('pointerdown',()=>lpl.stop());
+
+// ---- D · coordinate come ombre ----
+const PB=plane('cvB',5),KB={v:[3,2],ang:90};
+function wCoord(){const ph=deg(sv('bp')),l1=sv('bl');$('bpv').textContent=Math.round(sv('bp'))+'°';$('blv').textContent=fmt(l1);
+  const a2=ph+deg(KB.ang),b1=[l1*Math.cos(ph),l1*Math.sin(ph)],b2=[Math.cos(a2),Math.sin(a2)],v=KB.v;
+  const f1=dot(v,b1)/dot(b1,b1),f2=dot(v,b2)/dot(b2,b2),rec=add(sc(f1,b1),sc(f2,b2)),ok=Math.hypot(...sub2(rec,v))<1e-6;
+  PB.clear();PB.line(b1,C('--cw'));PB.line(b2,C('--acc'));
+  PB.seg(v,sc(f1,b1),C('--mut'),{w:1.3,dash:[3,4]});PB.seg(v,sc(f2,b2),C('--mut'),{w:1.3,dash:[3,4]});
+  PB.path([[0,0],sc(f1,b1),rec,sc(f2,b2)],ok?C('--ok'):C('--bad'),{w:1.5,close:true,fill:true,fa:.1});
+  PB.arrow(sc(f1,b1),C('--cw'),{alpha:.4,w:6});PB.arrow(sc(f2,b2),C('--acc'),{alpha:.4,w:6});
+  PB.arrow(b1,C('--cw'),{label:'b₁'});PB.arrow(b2,C('--acc'),{label:'b₂'});PB.arrow(v,C('--cv'),{label:'v'});
+  if(!ok){PB.dot(rec,C('--bad'),6);PB.text('formula',rec,C('--bad'),8,18);}
+  const det=b1[0]*b2[1]-b1[1]*b2[0],t1=(v[0]*b2[1]-v[1]*b2[0])/det,t2=(b1[0]*v[1]-b1[1]*v[0])/det;
+  put('bout',row('Formula delle ombre',`$c_1=\\dfrac{\\langle\\mathbf v,\\mathbf b_1\\rangle}{\\|\\mathbf b_1\\|^2}=\\dfrac{${fmt(dot(v,b1))}}{${fmt(dot(b1,b1))}}=${fmt(f1)}$<br>$c_2=\\dfrac{\\langle\\mathbf v,\\mathbf b_2\\rangle}{\\|\\mathbf b_2\\|^2}=\\dfrac{${fmt(dot(v,b2))}}{${fmt(dot(b2,b2))}}=${fmt(f2)}$`)+
+    row('Ricostruzione',`$c_1\\mathbf b_1+c_2\\mathbf b_2=${V(rec)}$ `+(ok?'<span class="pill p-ok">= v ✓</span>':'<span class="pill p-bad">≠ v ✗</span>'))+
+    (ok?'':row('Coordinate vere (con il sistema)',`$(${fmt(t1)},\\ ${fmt(t2)})$. Con una base storta le ombre si sovrappongono: la formula non vale.`)));}
+bind(['bp','bl'],wCoord);draggable(PB,()=>({v:KB.v}),(k,p)=>{KB.v=p;wCoord();});
+document.querySelectorAll('#bmode button').forEach(b=>b.onclick=()=>{KB.ang=+b.dataset.b;document.querySelectorAll('#bmode button').forEach(x=>x.classList.toggle('on',x===b));wCoord();});
+
+
+// ---- 12a · Gram-Schmidt con la lampada ----
+const PG=plane('cvG',5);let G={v1:[3,1],v2:[2,2]};
+function wG(){const t=sv('gt');$('gtv').textContent=Math.round(t*100)+'%';const{v1,v2}=G,n1=dot(v1,v1);PG.clear();
+  const k=n1?dot(v2,v1)/n1:0,sh=sc(k,v1),res=sub(v2,sh),p1=ease(Math.min(1,t/.35)),p2=ease(Math.max(0,Math.min(1,(t-.35)/.3))),p3=ease(Math.max(0,(t-.65)/.35));
+  PG.line(v1,C('--cw'),{alpha:.35});
+  // fascio di luce perpendicolare alla retta di w1
+  if(n1&&p1>0){const g=PG.g,d=sc(1/Math.sqrt(n1),[-v1[1],v1[0]]),a=add(sh,sc(4.5,d)),[x0,y0]=PG.px(a),[x1,y1]=PG.px(sh),gr=g.createLinearGradient(x0,y0,x1,y1),c=hex(C('--warn'));
+    gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(1,`rgba(${c},${.35*p1})`);g.strokeStyle=gr;g.lineWidth=26;g.lineCap='butt';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+    PG.seg(v2,lerp2(v2,sh,p1),C('--warn'),{w:1.5,dash:[4,4]});}
+  if(p1>0)PG.arrow(sc(p1,sh),C('--mut'),{w:6,alpha:.55,label:p1>.95?'ombra':''});
+  if(p2>0)PG.arrow(sc(p2,res),C('--cg'),{from:sh,w:2.5,alpha:1-p3*.7});
+  if(p3>0)PG.arrow(res,C('--cg'),{from:sc(1-p3,sh),label:p3>.95?'w₂':''});
+  if(p3>.95&&nrm(res)>1e-6){const s=.35,a=sc(s/Math.sqrt(n1),v1),b=sc(s/nrm(res),res);PG.path([a,add(a,b),b],C('--txt'),{w:1.3});}
+  PG.arrow(v1,C('--cw'),{label:'v₁ = w₁'});PG.arrow(v2,C('--cv'),{label:'v₂'});
+  const w2=res;put('gout',row('Passo 1',`$\\mathbf w_1=\\mathbf v_1=${V2(v1)},\\ \\|\\mathbf w_1\\|^2=${fr(n1)}$`)+
+    row('Ombra di $\\mathbf v_2$',`$\\dfrac{\\langle\\mathbf v_2,\\mathbf w_1\\rangle}{\\|\\mathbf w_1\\|^2}\\mathbf w_1=\\dfrac{${fr(dot(v2,v1))}}{${fr(n1)}}\\mathbf w_1=(${fr(sh[0])},\\,${fr(sh[1])})$`)+
+    row('Passo 2',nrm(w2)<1e-9?'$\\mathbf w_2=\\mathbf 0$: <b>$\\mathbf v_2$ è parallelo a $\\mathbf v_1$</b>, va scartato.':`$\\mathbf w_2=\\mathbf v_2-\\text{ombra}=(${fr(w2[0])},\\,${fr(w2[1])})$`)+
+    row('Controllo',`$\\langle\\mathbf w_1,\\mathbf w_2\\rangle=${fmt(dot(v1,w2))}$ ✓`));}
+const lerp2=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+dragPts(PG,()=>G,(k,p)=>{if(nrm(p)<.4)return;G[k]=p;wG();});
+$('gt').addEventListener('input',wG);const gpl=morph($('gplay'),'gt',wG,.3);
+presets('gpre','g',s=>{const m=s.split(',').map(Number);G={v1:[m[0],m[1]],v2:[m[2],m[3]]};$('gt').value=0;wG();gpl.stop();$('gplay').click();});
+
+// ---- 12b · matrici ortogonali: coordinate con i prodotti scalari ----
+const PK=plane('cvK',4);let KV=[2,3],KR=1;
+function wK(){const ph=deg(sv('kphi'));$('kphiv').textContent=fmt(+sv('kphi').toFixed(1))+'°';
+  const u1=[Math.cos(ph),Math.sin(ph)],u2=sc(KR,[-Math.sin(ph),Math.cos(ph)]),c1=dot(KV,u1),c2=dot(KV,u2);PK.clear();
+  const g=PK.g,[ox,oy]=PK.px([0,0]);g.strokeStyle=C('--line');g.lineWidth=1;for(let r=1;r<=4;r++){g.beginPath();g.arc(ox,oy,r*PK.S,0,7);g.stroke();}
+  for(let i=0;i<72;i++){const a=i*Math.PI/36,r=4*PK.S,l=i%6?6:14;g.beginPath();g.moveTo(ox+Math.cos(a)*r,oy-Math.sin(a)*r);g.lineTo(ox+Math.cos(a)*(r-l),oy-Math.sin(a)*(r-l));g.stroke();}
+  PK.line(u1,C('--cw'),{alpha:.35});PK.line(u2,C('--cv'),{alpha:.35});
+  PK.seg(KV,sc(c1,u1),C('--cw'),{w:1.5,dash:[4,4]});PK.seg(KV,sc(c2,u2),C('--cv'),{w:1.5,dash:[4,4]});
+  PK.arrow(sc(c1,u1),C('--cw'),{w:6,alpha:.35});PK.arrow(sc(c2,u2),C('--cv'),{w:6,alpha:.35});
+  PK.arrow(u1,C('--cw'),{label:'u₁'});PK.arrow(u2,C('--cv'),{label:'u₂'});PK.dot(KV,C('--txt'));PK.text('v',KV,C('--txt'));
+  const Qm=[[u1[0],u2[0]],[u1[1],u2[1]]],d=Qm[0][0]*Qm[1][1]-Qm[0][1]*Qm[1][0],f2=x=>fmt(+x.toFixed(2));
+  put('kout',row('$Q=[\\mathbf u_1|\\mathbf u_2]$',`$${M(`${f2(Qm[0][0])}&${f2(Qm[0][1])}\\\\${f2(Qm[1][0])}&${f2(Qm[1][1])}`)},\\quad Q^{-1}=Q^T=${M(`${f2(Qm[0][0])}&${f2(Qm[1][0])}\\\\${f2(Qm[0][1])}&${f2(Qm[1][1])}`)}$`)+
+    row('Coordinate di $\\mathbf v='+V2(KV)+'$',`$c_1=\\langle\\mathbf v,\\mathbf u_1\\rangle=${f2(c1)},\\quad c_2=\\langle\\mathbf v,\\mathbf u_2\\rangle=${f2(c2)}$`)+
+    row('Ricostruzione',`$c_1\\mathbf u_1+c_2\\mathbf u_2=(${f2(c1*u1[0]+c2*u2[0])},\\,${f2(c1*u1[1]+c2*u2[1])})=\\mathbf v$ ✓`)+
+    row('Che cosa è',d>0?pill('rotazione','p-ok')+' $\\det Q=1$':pill('riflessione','p-w')+' $\\det Q=-1$'));}
+dragPts(PK,()=>({v:KV}),(k,p)=>{KV=p;wK();},.5,3.5);
+$('kphi').addEventListener('input',wK);
+presets('kpre','k',s=>{$('kphi').value=s;wK();});
+$('krefl').onclick=()=>{KR=-KR;$('krefl').classList.toggle('on',KR<0);wK();};
+player($('kplay'),dt=>{let v=sv('kphi')+dt*30;if(v>180)v-=360;$('kphi').value=v;wK();},['▶ Ruota','⏸ Ferma']);
+
+// ---- 12c · teorema spettrale: il prisma ----
+const PT=plane('cvT',3.5);
+function eigGen(a,b,c,d){const tr=a+d,dt=a*d-b*c,D=tr*tr-4*dt;if(D<-1e-9)return null;const s=Math.sqrt(Math.max(0,D)),ls=[(tr+s)/2,(tr-s)/2];
+  return ls.map(l=>{let v=Math.abs(b)>1e-9?[b,l-a]:Math.abs(c)>1e-9?[l-d,c]:(Math.abs(l-a)<1e-9?[1,0]:[0,1]);return{l,v:sc(1/nrm(v),v)};});}
+function wT(){const br=$('tbreak').checked,a=sv('ta'),b=sv('tb'),d=sv('tc'),c=br?sv('td'):b,t=ease(sv('tt'));
+  ['ta','tb','tc','td'].forEach(k=>$(k+'v').textContent=fmt(sv(k)));$('ttv').textContent=Math.round(sv('tt')*100)+'%';$('tdrow').style.opacity=br?1:.35;$('td').disabled=!br;
+  const A=[[a,b],[c,d]],Mt=[[lerp(1,a,t),lerp(0,b,t)],[lerp(0,c,t),lerp(1,d,t)]],ap2=(m,p)=>[m[0][0]*p[0]+m[0][1]*p[1],m[1][0]*p[0]+m[1][1]*p[1]];
+  const circ=Array.from({length:97},(_,i)=>[Math.cos(i*Math.PI/48),Math.sin(i*Math.PI/48)]);PT.clear();
+  PT.path(circ,C('--mut'),{w:1,dash:[4,5],alpha:.6});
+  const E=eigGen(a,b,c,d),cols=[C('--cw'),C('--cv')];
+  if(E)E.forEach((e,i)=>{PT.line(e.v,cols[i],{alpha:.75,w:2.5,dash:[]});PT.arrow(sc(lerp(1,e.l,t),e.v),cols[i],{label:'λ='+fmt(+e.l.toFixed(2))});});
+  PT.path(circ.map(p=>ap2(Mt,p)),C('--acc'),{w:2.5,fill:true,fa:.1});
+  let ang=null;if(E&&Math.abs(E[0].l-E[1].l)>1e-6)ang=Math.acos(Math.min(1,Math.abs(dot(E[0].v,E[1].v))))*180/Math.PI;
+  if(E&&ang!==null&&Math.abs(ang-90)<.5)PT.path([sc(.3,E[0].v),add(sc(.3,E[0].v),sc(.3,E[1].v)),sc(.3,E[1].v)],C('--txt'),{w:1.3});
+  const sym=!br||Math.abs(c-b)<1e-9;
+  put('tout',row('Matrice',`$A=${M(`${fmt(a)}&${fmt(b)}\\\\${fmt(c)}&${fmt(d)}`)}$ `+(sym?pill('simmetrica','p-ok'):pill('non simmetrica','p-bad')))+
+    row('Autovalori',E?`$\\lambda_1=${fmt(+E[0].l.toFixed(3))},\\ \\lambda_2=${fmt(+E[1].l.toFixed(3))}$`:'nessuno reale: $A$ ruota ogni direzione')+
+    row('Angolo tra gli autospazi',ang===null?(E?'un solo autovalore: ogni direzione o una sola':'—'):`${fmt(+ang.toFixed(1))}°`)+
+    row('Verdetto',sym?'Autovettori <b>perpendicolari</b>: si diagonalizza con una $Q$ ortogonale.':!E?'Niente autovalori reali: non diagonalizzabile su $\\mathbb R$.':'Autovettori <b>non</b> perpendicolari: forse diagonalizzabile, ma non ortogonalmente.'));}
+bind(['ta','tb','tc','td','tt','tbreak'],wT);morph($('tplay'),'tt',wT,.45);
+
+// ---- globale: comparsa allo scroll, progressi, transizioni ----
+const anim=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c);};
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('gal1114')||'[]'));}catch(e){}
+const mark=id=>{seen.add(id);try{localStorage.setItem('gal1114',JSON.stringify([...seen]));}catch(e){}
+  NAV.forEach(b=>b.classList.toggle('seen',seen.has(b.dataset.s)));const n=NAV.filter(b=>seen.has(b.dataset.s)).length;
+  $('progbar').style.width=n/NAV.length*100+'%';$('progtxt').textContent=`${n} di ${NAV.length} sezioni viste`;};
+document.addEventListener('sec',e=>{mark(e.detail);if(e.detail!=='perp')ppl.stop();if(e.detail!=='lab')lpl.stop();requestAnimationFrame(()=>ALL.forEach(f=>f()));});
+mark(document.querySelector('section.on').id);
+const baseDraw=draw;draw=function(){baseDraw();anim($('exscr'),'swap');anim($('excap'),'swap');};
+document.addEventListener('keydown',e=>{if(!$('es').classList.contains('on')||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'&&!$('next').disabled)$('next').click();if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click();});
+document.querySelectorAll('.q').forEach(div=>div.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+  if(div.dataset.anim)return;div.dataset.anim=1;anim(b,b.classList.contains('right')?'pop':'shake');anim($('score'),'bump');
+  const done=document.querySelectorAll('.q[data-done]').length,tot=document.querySelectorAll('.q').length;
+  if(done===tot){const s=+$('score').textContent,m=$('qend');m.innerHTML=s===tot?'<span class="pill p-ok">Perfetto!</span> Hai capito le ultime lezioni.':s>=tot*.7?'<span class="pill p-ok">Bene</span> Ripassa le domande sbagliate.':'<span class="pill p-w">Da ripassare</span> Riguarda i widget e gli esempi passo-passo.';m.style.display='block';anim(m,'pop');}})));
+$('qreset').onclick=()=>location.reload();
+
+const ALL=[wForm,wCarnot,lab,wCoord,wG,wK,wT,wQ,wR,()=>wS(),wI,wO,()=>wP(),wX,wC];
+window.addEventListener('load',()=>{R(document.body);draw();ALL.forEach(f=>f());const h=location.hash.slice(1);if(h&&$(h)&&NAV.some(x=>x.dataset.s===h))show(h);});
+document.fonts&&document.fonts.ready.then(()=>ALL.forEach(f=>f()));
+})();
+</script>
+
+</body>
+</html>
