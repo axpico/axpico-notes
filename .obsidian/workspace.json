@@ -20,8 +20,21 @@
               "icon": "lucide-file",
               "title": "Formulario lezioni 11-15 e distanze"
             }
+          },
+          {
+            "id": "97e95622110d689d",
+            "type": "leaf",
+            "state": {
+              "type": "html-viewer",
+              "state": {
+                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html"
+              },
+              "icon": "code",
+              "title": "Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -194,11 +207,11 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "ff44a181710d64ea",
+  "active": "97e95622110d689d",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
     "Politecnico/Geometria e Algebra Lineare/Indice.md",
     "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md.tmp.43292.e17567db076f",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html.tmp.43292.eacb67ebaa4a",
