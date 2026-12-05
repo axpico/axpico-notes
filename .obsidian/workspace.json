@@ -11,12 +11,14 @@
             "id": "ff44a181710d64ea",
             "type": "leaf",
             "state": {
-              "type": "html-viewer",
+              "type": "markdown",
               "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html"
+                "file": "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "code",
-              "title": "Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale"
+              "icon": "lucide-file",
+              "title": "Formulario lezioni 11-15 e distanze"
             }
           }
         ]
@@ -194,12 +196,15 @@
   },
   "active": "ff44a181710d64ea",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/Indice.md",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
+    "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md.tmp.43292.e17567db076f",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html.tmp.43292.eacb67ebaa4a",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
     "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md",
     "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md.tmp.43292.46a0f2c2414b",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md.tmp.368853.b51c86d9c74e",
     "Politecnico/Geometria e Algebra Lineare/Teoria/sedKpHbnj",
@@ -208,7 +213,6 @@
     "Politecnico/Geometria e Algebra Lineare/Teoria/Distanza tra sottospazi affini e proiezioni ortogonali.md",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Distanza tra sottospazi affini e proiezioni ortogonali.md.tmp.368853.d88c61891f4d",
     "Politecnico/Geometria e Algebra Lineare/PDF lezioni/DISTANZA (aggiornato).pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche.pdf",
     "Excalidraw/Drawing 2026-12-02 15.41.32.excalidraw.md",
     "Excalidraw/Drawing 2026-12-02 10.41.40.excalidraw.md",
     "Excalidraw/Drawing 2026-12-02 10.30.03.excalidraw.md"

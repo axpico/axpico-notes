@@ -93,6 +93,9 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 35. [[Quadriche e coniche — forme canoniche e classificazione|Quadriche e coniche — forme canoniche e classificazione]] (centro, forma canonica metrica e affine, classificazione delle coniche, ellissoide, vertice e asse di una parabola)
     - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–15 (centro, forme canoniche, classificazione coniche, esempi Q1–Q4)]]
 
+## Formulario (Lezioni 11–15 + distanze)
+- [[Formulario lezioni 11-15 e distanze|Formulario lezioni 11–15 e distanze]]
+
 ## Esercizi interattivi (Lezioni 11–15 + distanze)
 - [[Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html|Esercizi 11–15]] (43 esercizi con suggerimenti, soluzioni e verifica della risposta, più allenamento con esercizi casuali)
 
