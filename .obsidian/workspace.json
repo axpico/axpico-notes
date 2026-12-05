@@ -22,15 +22,15 @@
             }
           },
           {
-            "id": "97e95622110d689d",
+            "id": "a6265d2a6ae497fb",
             "type": "leaf",
             "state": {
-              "type": "html-viewer",
+              "type": "excalidraw",
               "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html"
+                "file": "Excalidraw/Drawing 2026-12-05 15.06.20.excalidraw.md"
               },
-              "icon": "code",
-              "title": "Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche"
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2026-12-05 15.06.20.excalidraw"
             }
           }
         ],
@@ -207,13 +207,14 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "97e95622110d689d",
+  "active": "a6265d2a6ae497fb",
   "lastOpenFiles": [
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
+    "Excalidraw/Drawing 2026-12-05 15.06.20.excalidraw.md",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
     "Politecnico/Geometria e Algebra Lineare/Indice.md",
     "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md.tmp.43292.e17567db076f",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html.tmp.43292.eacb67ebaa4a",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
     "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md",
