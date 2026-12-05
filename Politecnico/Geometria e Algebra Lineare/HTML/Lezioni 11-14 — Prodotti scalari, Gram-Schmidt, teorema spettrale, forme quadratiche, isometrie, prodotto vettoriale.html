@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lezioni 11–14 — Forme quadratiche, Sylvester, isometrie, W⊥, prodotto vettoriale</title>
+<title>Lezioni 11–15 — Forme quadratiche, Sylvester, isometrie, W⊥, prodotto vettoriale, distanze, quadriche</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -84,7 +84,7 @@ nav button.seen:not(.on) .n{opacity:1}
 [data-s=fq],[data-s=segno],[data-tt=topo]{--sw:#6FB3E8}
 [data-s=syl],[data-tt=bau]{--sw:#FF4D5E}
 [data-s=iso],[data-s=ori],[data-tt=mir]{--sw:#A99BFF}
-[data-s=perp],[data-tt=blue]{--sw:#8FD3FF}
+[data-s=perp],[data-s=aff],[data-s=dist],[data-s=proj],[data-tt=blue]{--sw:#8FD3FF}
 [data-s=cross],[data-tt=note]{--sw:#FF79B0}
 main{width:100%;max-width:840px;margin:0 auto;padding:46px 32px 80px}
 section{display:none}section.on{display:block}
@@ -219,7 +219,7 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 @keyframes spread{from{transform:scaleX(.04)}}
 [data-s=gs],[data-tt=lamp]{--sw:#FFC46B}
 [data-s=ortm],[data-tt=dial]{--sw:#4FD1C5}
-[data-s=spet],[data-tt=spec]{--sw:#C3A6FF}
+[data-s=spet],[data-s=qd],[data-s=qcan],[data-s=qcl],[data-tt=spec]{--sw:#C3A6FF}
 /* metro: il titolo poggia su un metro da sarto */
 [data-t=metro] h2{font-weight:800;font-size:3.4rem;letter-spacing:.01em;padding-bottom:30px}
 [data-t=metro] h2::after{content:"";position:absolute;left:0;bottom:0;width:min(560px,100%);height:22px;border-radius:2px;
@@ -266,7 +266,7 @@ canvas.c3{cursor:move}
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><div class="eyebrow">Geometria e algebra lineare, lezioni 11–14</div><h1>Segni e simmetrie</h1><p>Prodotto scalare, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, $W^\perp$, prodotto vettoriale</p><div class="prog"><i id="progbar"></i></div><small class="dots" id="progtxt"></small></div>
+  <div class="brand"><div class="eyebrow">Geometria e algebra lineare, lezioni 11–15</div><h1>Segni e simmetrie</h1><p>Prodotto scalare, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, $W^\perp$, prodotto vettoriale, distanze, quadriche</p><div class="prog"><i id="progbar"></i></div><small class="dots" id="progtxt"></small></div>
   <nav>
     <button data-s="mappa" class="on"><span class="n">★</span>Mappa</button>
     <div class="grp">Lezione 11</div>
@@ -287,6 +287,14 @@ canvas.c3{cursor:move}
     <button data-s="ori"><span class="n">12</span>Orientazione</button>
     <button data-s="perp"><span class="n">13</span>Complemento ortogonale</button>
     <button data-s="cross"><span class="n">14</span>Prodotto vettoriale</button>
+    <div class="grp">Distanze</div>
+    <button data-s="aff"><span class="n">15</span>Sottospazi affini</button>
+    <button data-s="dist"><span class="n">16</span>Distanza</button>
+    <button data-s="proj"><span class="n">17</span>Proiezione come matrice</button>
+    <div class="grp">Lezione 15</div>
+    <button data-s="qd"><span class="n">18</span>Quadriche e centro</button>
+    <button data-s="qcan"><span class="n">19</span>Forme canoniche</button>
+    <button data-s="qcl"><span class="n">20</span>Classificazione coniche</button>
     <div class="grp">Ripasso</div>
     <button data-s="es"><span class="n">▶</span>Esempi passo-passo</button>
     <button data-s="err"><span class="n">!</span>Errori tipici</button>
@@ -298,13 +306,13 @@ canvas.c3{cursor:move}
 
 <!-- ===================== MAPPA ===================== -->
 <section id="mappa" data-t="base" class="on">
-  <h2>Mappa delle lezioni 11–14</h2>
+  <h2>Mappa delle lezioni 11–15</h2>
   <div class="card easy"><span class="tag">La storia in 30 secondi</span><br>
   <b>11:</b> il <b>prodotto scalare</b> permette di misurare: lunghezze, angoli, perpendicolarità, l'ombra di un vettore su un altro. In una base di vettori perpendicolari le coordinate si trovano senza sistemi.<br><br><b>12:</b> con <b>Gram-Schmidt</b> trasformi una base qualsiasi in una base di vettori perpendicolari. Messi in colonna danno una <b>matrice ortogonale</b> ($Q^{-1}=Q^T$). Il <b>teorema spettrale</b> dice quando una matrice si diagonalizza così: esattamente quando è simmetrica, $A=QDQ^T$. Le lezioni successive lo usano in due modi.<br><br>
   <b>12bis–12tres:</b> una matrice simmetrica è anche un polinomio di grado 2, la <b>forma quadratica</b> $Q(\mathbf x)=\mathbf x^TA\mathbf x$. La domanda è: <b>che segno ha?</b> Si risponde con gli autovalori, oppure senza calcolarli, con i <b>minori di testa</b> (Sylvester). Servirà in Analisi 2 per massimi e minimi.<br><br>
-  <b>14:</b> le matrici <b>ortogonali</b> sono le trasformazioni che non deformano niente (<b>isometrie</b>). Il segno del determinante dice se "ribaltano" lo spazio (<b>orientazione</b>). Poi due attrezzi per la perpendicolarità: il <b>complemento ortogonale</b> $W^\perp$ e il <b>prodotto vettoriale</b>.</div>
+  <b>14:</b> le matrici <b>ortogonali</b> sono le trasformazioni che non deformano niente (<b>isometrie</b>). Il segno del determinante dice se "ribaltano" lo spazio (<b>orientazione</b>). Poi due attrezzi per la perpendicolarità: il <b>complemento ortogonale</b> $W^\perp$ e il <b>prodotto vettoriale</b>.<br><br><b>Distanze:</b> rette e piani che non passano per l'origine sono <b>sottospazi affini</b>. La distanza tra due di loro è la lunghezza dell'<b>ombra</b> del vettore che li congiunge su $(\tilde U+\tilde W)^\perp$. La proiezione stessa si scrive come <b>matrice</b> $P=\frac{\mathbf x_0\mathbf x_0^T}{\|\mathbf x_0\|^2}$.<br><br><b>15:</b> una <b>quadrica</b> è forma quadratica + parte lineare + costante. Trasli nel <b>centro</b>, ruoti con il teorema spettrale e leggi la figura (ellisse, iperbole, parabola) dai <b>segni</b> degli autovalori.</div>
 
-  <div class="chain"><span>$\langle\mathbf u,\mathbf v\rangle$</span><i>→</i><span>$\|\mathbf v\|$, angoli</span><i>→</i><span>ombra</span><i>→</i><span>Gram-Schmidt</span><i>→</i><span>$Q^{-1}=Q^T$</span><i>→</i><span>$A=A^T$</span><i>→</i><span>$Q=\mathbf x^TA\mathbf x$</span><i>→</i><span>segno da $\lambda_i$</span><i>→</i><span>Sylvester</span><i>→</i><span>$Q^TQ=I$</span><i>→</i><span>$\det=\pm1$</span><i>→</i><span>$W^\perp$</span><i>→</i><span>$\mathbf u\times\mathbf v$</span></div>
+  <div class="chain"><span>$\langle\mathbf u,\mathbf v\rangle$</span><i>→</i><span>$\|\mathbf v\|$, angoli</span><i>→</i><span>ombra</span><i>→</i><span>Gram-Schmidt</span><i>→</i><span>$Q^{-1}=Q^T$</span><i>→</i><span>$A=A^T$</span><i>→</i><span>$Q=\mathbf x^TA\mathbf x$</span><i>→</i><span>segno da $\lambda_i$</span><i>→</i><span>Sylvester</span><i>→</i><span>$Q^TQ=I$</span><i>→</i><span>$\det=\pm1$</span><i>→</i><span>$W^\perp$</span><i>→</i><span>$\mathbf u\times\mathbf v$</span><i>→</i><span>$\mathrm{dist}=\|\mathbf v_0\|$</span><i>→</i><span>$P=\frac{\mathbf x_0\mathbf x_0^T}{\|\mathbf x_0\|^2}$</span><i>→</i><span>$A\mathbf x_0=-\mathbf b$</span><i>→</i><span>$\sum\lambda_iz_i^2+\tilde c$</span></div>
 
   <div class="grp-t">Lezione 11: misurare</div>
   <ol class="path">
@@ -332,8 +340,20 @@ canvas.c3{cursor:move}
     <li data-go="perp" data-tt="blue" tabindex="0"><span class="n">13</span><div><b>Complemento ortogonale</b><small>$W^\perp$, $V=W\oplus W^\perp$, come calcolarlo</small></div></li>
     <li data-go="cross" data-tt="note" tabindex="0"><span class="n">14</span><div><b>Prodotto vettoriale</b><small>perpendicolare a entrambi, lungo quanto l'area</small></div></li>
   </ol>
+  <div class="grp-t">Distanze e proiezioni</div>
+  <ol class="path">
+    <li data-go="aff" data-tt="blue" tabindex="0"><span class="n">15</span><div><b>Sottospazi affini</b><small>sottospazi vettoriali traslati · giacitura</small></div></li>
+    <li data-go="dist" data-tt="blue" tabindex="0"><span class="n">16</span><div><b>Distanza</b><small>un solo algoritmo per tutti i casi · punti più vicini</small></div></li>
+    <li data-go="proj" data-tt="blue" tabindex="0"><span class="n">17</span><div><b>Proiezione come matrice</b><small>colonna × riga, $P_W+P_{W^\perp}=I$</small></div></li>
+  </ol>
+  <div class="grp-t">Lezione 15: quadriche</div>
+  <ol class="path">
+    <li data-go="qd" data-tt="spec" tabindex="0"><span class="n">18</span><div><b>Quadriche e centro</b><small>$\mathbf x^TA\mathbf x+2\mathbf x^T\mathbf b+c$, centro $A\mathbf x_0=-\mathbf b$</small></div></li>
+    <li data-go="qcan" data-tt="spec" tabindex="0"><span class="n">19</span><div><b>Forme canoniche</b><small>trasla, ruota, leggi · semiassi $\sqrt{|\tilde c/\lambda_i|}$</small></div></li>
+    <li data-go="qcl" data-tt="spec" tabindex="0"><span class="n">20</span><div><b>Classificazione coniche</b><small>ellisse, iperbole, parabola dai segni</small></div></li>
+  </ol>
 
-  <div class="card" style="margin-top:26px"><h3>Se hai poco tempo, impara queste 13 righe</h3>
+  <div class="card" style="margin-top:26px"><h3>Se hai poco tempo, impara queste 18 righe</h3>
   <table>
    <tr><td>Lunghezza e perpendicolarità</td><td>$\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$, $\ \mathbf u\perp\mathbf v\iff\langle\mathbf u,\mathbf v\rangle=0$</td></tr>
    <tr><td>Ombra di $\mathbf v$ su $\mathbf w$</td><td>$\dfrac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf w\|^2}\,\mathbf w$</td></tr>
@@ -348,6 +368,11 @@ canvas.c3{cursor:move}
    <tr><td>Isometria</td><td>$\|L\mathbf v\|=\|\mathbf v\|\iff Q^TQ=I$ (basi ortonormali) $\Rightarrow\det=\pm1$</td></tr>
    <tr><td>$W^\perp$</td><td>$W=\ker A\Rightarrow W^\perp=\mathrm{Row}(A)$; $\ \dim W^\perp=n-\dim W$</td></tr>
    <tr><td>$\mathbf u\times\mathbf v$</td><td>$(y_1z_2-z_1y_2,\ z_1x_2-x_1z_2,\ x_1y_2-y_1x_2)$, norma = area</td></tr>
+   <tr><td>Distanza</td><td>$\mathrm{dist}(U,W)=\|\mathrm{proj}_H\overrightarrow{A_0B_0}\|$, $\ H=(\tilde U+\tilde W)^\perp$; con $H=\mathrm{span}\{\mathbf n\}$: $\frac{|\langle\mathbf v,\mathbf n\rangle|}{\|\mathbf n\|}$</td></tr>
+   <tr><td>Matrice di proiezione</td><td>$P=\frac{1}{\|\mathbf x_0\|^2}\mathbf x_0\mathbf x_0^T$ (base ortonormale); $P_W+P_{W^\perp}=I$</td></tr>
+   <tr><td>Quadrica, centro</td><td>$\mathbf x^TA\mathbf x+2\mathbf x^T\mathbf b+c=0$; $\ A\mathbf x_0=-\mathbf b$, $\ \tilde c=p(\mathbf x_0)$</td></tr>
+   <tr><td>Forma canonica metrica</td><td>$\lambda_1z_1^2+\dots+\lambda_nz_n^2+\tilde c=0$, semiassi $\sqrt{|\tilde c/\lambda_i|}$</td></tr>
+   <tr><td>Coniche</td><td>$\det A&gt;0$ ellisse/punto/$\emptyset$; $\det A&lt;0$ iperbole/2 rette; $\det A=0$ parabola/rette parallele</td></tr>
   </table></div>
 </section>
 
@@ -882,6 +907,240 @@ canvas.c3{cursor:move}
   <li>$W^\perp$ di un piano $W=\mathrm{span}\{\vec u,\vec v\}$ in $\mathbb R^3$: $\mathrm{span}\{\vec u\times\vec v\}$.</li></ul></div>
 </section>
 
+
+<!-- ===================== D1 SOTTOSPAZI AFFINI ===================== -->
+<section id="aff" data-t="blue">
+  <h2>Sottospazi affini</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Una retta o un piano che <b>non</b> passa per l'origine non è un sottospazio vettoriale: è un sottospazio vettoriale <b>traslato</b>. Per la distanza tra due oggetti così c'è <b>un solo algoritmo</b>, valido per punto-retta, punto-piano, retta-piano e rette sghembe:
+  <ol><li>prendi un punto qualsiasi su ciascuno e il vettore $\mathbf v$ che li congiunge;</li>
+  <li>tieni solo la parte di $\mathbf v$ <b>perpendicolare a entrambe le direzioni</b>;</li>
+  <li>la sua lunghezza è la distanza.</li></ol></div>
+
+  <div class="card def"><span class="tag">Definizione (p. 6)</span><br>
+  $V$ spazio vettoriale, $\dim V&lt;\infty$. Un sottoinsieme non vuoto $W\subseteq V$ è un <b>sottospazio affine</b> se, per qualche (e quindi per ogni) $\mathbf x_0\in W$,
+  $$\tilde W:=W-\mathbf x_0=\{\mathbf x-\mathbf x_0:\ \mathbf x\in W\}$$
+  è un sottospazio vettoriale. $\tilde W$ è la <b>giacitura</b> (direzione) di $W$, e $W=\mathbf x_0+\tilde W$.</div>
+
+  <div class="card"><h3>In $\mathbb R^3$</h3>
+  <table>
+   <tr><th></th><th>Sottospazi vettoriali</th><th>Sottospazi affini</th></tr>
+   <tr><td>dim 0</td><td>$\{\mathbf 0\}$</td><td>ogni punto $\{\mathbf x_0\}$</td></tr>
+   <tr><td>dim 1</td><td>rette <b>per l'origine</b></td><td>tutte le rette</td></tr>
+   <tr><td>dim 2</td><td>piani <b>per l'origine</b></td><td>tutti i piani</td></tr>
+   <tr><td>dim 3</td><td>$\mathbb R^3$</td><td>$\mathbb R^3$</td></tr>
+  </table>
+  <div class="hint">Tra <b>punti</b> non ha senso sommare; tra <b>vettori</b> sì. La corrispondenza punti ↔ vettori dipende da dove metti l'origine. Uno spazio affine è uno spazio vettoriale in cui "dimentichi" l'origine.</div></div>
+
+  <div class="card thm"><span class="tag">Esempio (pp. 7–8): soluzioni di un sistema</span><br>
+  Se $A\mathbf x=\mathbf b$ è risolubile, le soluzioni sono $\mathbf x_p+\ker A$ (Rouché-Capelli): un sottospazio affine con giacitura $\ker A$. È un sottospazio <b>vettoriale</b> solo se $\mathbf b=\mathbf 0$.</div>
+</section>
+
+<!-- ===================== D2 DISTANZA ===================== -->
+<section id="dist" data-t="blue">
+  <h2>Distanza: l'algoritmo</h2>
+  <div class="card def"><span class="tag">Definizione</span><br>
+  $\mathrm{dist}(A,B)=\|\overrightarrow{AB}\|$ e, per sottospazi affini $U,W$,
+  $$\mathrm{dist}(U,W):=\min_{A\in U,\ B\in W}\mathrm{dist}(A,B).$$</div>
+
+  <div class="card thm"><span class="tag">Algoritmo della distanza</span>
+  <ol><li>Scegli $A_0\in U$, $B_0\in W$ a caso e poni $\mathbf v=\overrightarrow{A_0B_0}$.</li>
+  <li>Trova le giaciture $\tilde U,\tilde W$.</li>
+  <li>Calcola $H=(\tilde U+\tilde W)^\perp$.</li>
+  <li>$\mathbf v_0=$ proiezione ortogonale di $\mathbf v$ su $H$. Allora $\boxed{\mathrm{dist}(U,W)=\|\mathbf v_0\|}$.</li></ol>
+  <details><summary>Perché funziona</summary>
+  Spostando $A_0$ dentro $U$ e $B_0$ dentro $W$, $\overrightarrow{AB}$ cambia di un vettore di $\tilde U+\tilde W$. La componente di $\mathbf v$ in $\tilde U+\tilde W$ si può quindi annullare, quella in $H$ no. Per Pitagora la lunghezza minima è $\|\mathbf v_0\|$.</details></div>
+
+  <div class="card"><h3>Trucchi per trovare $\mathbf v_0$</h3>
+  <ul><li>Se $H=\mathrm{span}\{\mathbf n\}$ (caso tipico in $\mathbb R^3$): $$\mathrm{dist}=\frac{|\langle\mathbf v,\mathbf n\rangle|}{\|\mathbf n\|}.$$</li>
+  <li>Se è più facile proiettare su $\tilde U+\tilde W$: $\ \mathbf v_0=\mathbf v-\mathrm{proj}_{\tilde U+\tilde W}\mathbf v$.</li>
+  <li>Generatore di $H$: per un piano $ax+by+cz=d$ è $(a,b,c)$; per due rette sghembe è $\mathbf u_1\times\mathbf u_2$.</li></ul></div>
+
+  <div class="card"><h3>Caso per caso in $\mathbb R^3$</h3>
+  <table>
+   <tr><th>Coppia</th><th>$\tilde U+\tilde W$</th><th>$H$</th></tr>
+   <tr><td>punto – piano</td><td>il piano $\tilde U$</td><td>la normale $(a,b,c)$</td></tr>
+   <tr><td>retta $\parallel$ piano</td><td>il piano $\tilde U$</td><td>la normale</td></tr>
+   <tr><td>punto – retta</td><td>la retta $\tilde U$</td><td>un piano: meglio togliere $\mathrm{proj}_{\tilde U}\mathbf v$</td></tr>
+   <tr><td>rette sghembe</td><td>$\mathrm{span}\{\mathbf u_1,\mathbf u_2\}$</td><td>$\mathrm{span}\{\mathbf u_1\times\mathbf u_2\}$</td></tr>
+   <tr><td>rette parallele</td><td>la retta</td><td>come punto – retta</td></tr>
+  </table>
+  <div class="hint">Se $U\cap W\ne\emptyset$ la distanza è $0$: controlla prima con Rouché-Capelli.</div></div>
+
+  <div class="card thm"><span class="tag">I punti di minima distanza (pp. 25–28)</span><br>
+  $\mathbf v-\mathbf v_0\in\tilde U+\tilde W$, quindi $\mathbf v-\mathbf v_0=\mathbf v_U+\mathbf v_W$ con $\mathbf v_U\in\tilde U$, $\mathbf v_W\in\tilde W$. Pongo
+  $$A:=A_0+\mathbf v_U\in U,\qquad B:=B_0-\mathbf v_W\in W.$$
+  Allora $\overrightarrow{AB}=\mathbf v-\mathbf v_U-\mathbf v_W=\mathbf v_0$: <b>$A$ e $B$ sono i punti più vicini</b>.
+  <div class="hint">Nel PDF (p. 39) il segno in $A=\tau_{\pm\mathbf v_U}(A_0)$ non è sempre coerente. La regola giusta è questa: $+\mathbf v_U$ su $A_0$, $-\mathbf v_W$ su $B_0$.</div></div>
+
+  <div class="card"><h3>Esempi del PDF</h3>
+  <table>
+   <tr><th>Caso</th><th>Dati</th><th>Risultato</th></tr>
+   <tr><td>piano – retta $\parallel$</td><td>$x+y+z=3$; $\ 2x+z=2,\ x-y=1$</td><td>$\frac{2}{\sqrt3}$</td></tr>
+   <tr><td>punto – retta</td><td>$(1,2,3)$; $\ x+y=2,\ y=z$</td><td>$\sqrt2$</td></tr>
+   <tr><td>sghembe</td><td>$(1,2,3)+t(1,-1,0)$; $\ (3,2,1)+s(2,1,1)$</td><td>$\frac{8}{\sqrt{11}}$</td></tr>
+   <tr><td>sghembe + punti</td><td>$(2,1,0)+t(2,1,-3)$; $\ x+y=3,\ z=3$</td><td>$\sqrt3$, $A=(\frac23,\frac13,2)$, $B=(\frac53,\frac43,3)$</td></tr>
+   <tr><td>punto – piano</td><td>$(2,6,1)$; $\ x-2y+z=3$</td><td>$2\sqrt6$, piede $(4,2,3)$</td></tr>
+   <tr><td>punto – retta</td><td>$(1,3,-1)$; $\ (1,2,3)+t(1,0,1)$</td><td>$3$, piede $(-1,2,1)$</td></tr>
+  </table>
+  <div class="hint">Tutti i passaggi in <a href="#es" data-go2="es">Esempi passo-passo</a> (pulsanti D1–D4).</div></div>
+</section>
+
+<!-- ===================== D3 PROIEZIONE COME MATRICE ===================== -->
+<section id="proj" data-t="blue">
+  <h2>La proiezione come matrice</h2>
+  <div class="card thm"><span class="tag">Su una retta</span><br>
+  La proiezione su $\mathrm{span}\{\mathbf u\}$ è $\mathbf v\mapsto\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|^2}\mathbf u$: è lineare. In una base <b>ortonormale</b>, con $\mathbf x_0$ = coordinate di $\mathbf u$ (colonna):
+  $$\boxed{P=\frac{1}{\|\mathbf x_0\|^2}\,\mathbf x_0\,\mathbf x_0^{T}}\qquad p_{ij}=\frac{x^0_ix^0_j}{\|\mathbf x_0\|^2}.$$
+  $\mathbf x_0\mathbf x_0^T$ è colonna × riga, una matrice $n\times n$ di rango 1. Non confonderlo con $\mathbf x_0^T\mathbf x_0$, che è un numero.</div>
+
+  <div class="card"><h3>Esempio (p. 49)</h3>
+  $\mathbf x_0=(1,2,3)$, $\|\mathbf x_0\|^2=14$:
+  $$P=\frac1{14}\begin{bmatrix}1&2&3\\2&4&6\\3&6&9\end{bmatrix}.$$</div>
+
+  <div class="card thm"><span class="tag">Su un sottospazio $W$ di dimensione $k&gt;1$</span><br>
+  Con una base <b>ortogonale</b> $\{\mathbf u_1,\dots,\mathbf u_k\}$ di $W$ (coordinate $\mathbf x_i$ in base ortonormale):
+  $$P_W=\sum_{i=1}^k\frac{1}{\|\mathbf x_i\|^2}\mathbf x_i\mathbf x_i^T,\qquad P_W+P_{W^\perp}=I.$$
+  La seconda viene da $\mathbf v=\mathbf v_0+(\mathbf v-\mathbf v_0)$ con $\mathbf v_0\in W$, $\mathbf v-\mathbf v_0\in W^\perp$.</div>
+
+  <div class="card"><h3>Proprietà</h3>
+  <ul><li>$P^2=P$ (proiettare due volte non cambia nulla) e $P^T=P$.</li>
+  <li>Autovalori solo $0$ e $1$: $W$ è l'autospazio di $1$, $W^\perp$ quello di $0$.</li>
+  <li>$\mathrm{rk}\,P=\dim W$.</li></ul></div>
+
+  <div class="card"><h3>Scorciatoia</h3>
+  Se $\dim W&gt;\dim W^\perp$, calcola $P_{W^\perp}$ (meno termini, niente Gram-Schmidt) e poi $P_W=I-P_{W^\perp}$. Esempio: $W:\ x-2y+z=0$.
+  $$P_{W^\perp}=\frac16\begin{bmatrix}1&-2&1\\-2&4&-2\\1&-2&1\end{bmatrix}\ \Rightarrow\ P_W=I-P_{W^\perp}=\frac16\begin{bmatrix}5&2&-1\\2&2&2\\-1&2&5\end{bmatrix}.$$
+  La strada lunga (Gram-Schmidt su $W$) è in <a href="#es" data-go2="es">Esempi passo-passo</a> (D5).</div>
+
+  <div class="card warn"><span class="tag">La base deve essere ortonormale</span><br>
+  $P=\frac{1}{\|\mathbf x_0\|^2}\mathbf x_0\mathbf x_0^T$ usa il prodotto scalare standard delle coordinate, che coincide con $\langle\cdot,\cdot\rangle$ solo in una base ortonormale.<br>
+  Esempio (pp. 50–54): in $\mathbb R_1[t]$ con $\langle p,q\rangle=\int_{-1}^1pq\,dt$ si usa la base ortonormale $\left\{\frac1{\sqrt2},\sqrt{\tfrac32}\,t\right\}$, non $\{1,t\}$. Lì $2+t$ ha coordinate $\left(2\sqrt2,\sqrt{\tfrac23}\right)$ e
+  $$P=\frac3{26}\mathbf x_0\mathbf x_0^T=\frac{3}{13}\begin{bmatrix}4&\frac2{\sqrt3}\\\frac2{\sqrt3}&\frac13\end{bmatrix}.$$</div>
+</section>
+
+<!-- ===================== Q1 QUADRICHE E CENTRO ===================== -->
+<section id="qd" data-t="spec">
+  <h2>Quadriche e centro</h2>
+  <div class="card easy"><span class="tag">In parole povere</span><br>
+  Una quadrica è il luogo degli zeri di un polinomio di <b>secondo grado</b>. Nel piano sono le <b>coniche</b> (ellissi, iperboli, parabole), nello spazio superfici come sfera ed ellissoide. Un'equazione come $57x^2+43y^2+48xy+50z^2=900$ non dice a colpo d'occhio che figura è. La ricetta è sempre la stessa:
+  <ol><li><b>trasla</b> l'origine nel centro: sparisce la parte lineare;</li>
+  <li><b>ruota</b> gli assi lungo gli autovettori di $A$ (teorema spettrale): sparisce il termine misto;</li>
+  <li>leggi la figura dai <b>segni</b> degli autovalori e del termine noto.</li></ol></div>
+
+  <div class="card def"><span class="tag">Definizione (pp. 1–6)</span><br>
+  Una <b>quadrica</b> è $S=\{\mathbf x\in\mathbb R^n:\ p(\mathbf x)=0\}$ con
+  $$\boxed{p(\mathbf x)=\mathbf x^TA\mathbf x+2\,\mathbf x^T\mathbf b+c}\qquad A=A^T\ne0.$$
+  $\mathbf x^TA\mathbf x$ = parte quadratica (forma quadratica), $2\mathbf x^T\mathbf b$ = parte lineare, $c$ = termine noto. Per $n=2$ è una <b>conica</b>.</div>
+
+  <div class="card warn"><span class="tag">Attenzione ai fattori</span><br>
+  Due "metà" da ricordare: il termine misto $xy$ va diviso a metà in $A$ ($a_{12}=a_{21}=\frac12$), e la parte lineare ha il <b>2</b> davanti. Per $x^2+y^2+2x$: $\mathbf b=(1,0)$, non $(2,0)$.</div>
+
+  <div class="card"><h3>Esempi</h3>
+  <ul><li>$x^2+y^2+z^2+2(x-z)-2=0\iff(x+1)^2+y^2+(z-1)^2=4$: sfera di centro $(-1,0,1)$, raggio $2$.</li>
+  <li>$x^2+y^2+z^2=0$: un solo punto. $\ x^2+y^2+z^2+1=0$: <b>vuota</b>.</li></ul></div>
+
+  <div class="card def"><span class="tag">Classificazione affine e metrica (pp. 7–11)</span><br>
+  Si cambia riferimento con $\mathbf y=M(\mathbf x-\mathbf x_0)$, $M$ invertibile.
+  <div class="two"><div><b>Affine</b>: $M$ qualsiasi invertibile. Si possono "stirare" gli assi: tutte le ellissi diventano $x^2+y^2=1$.</div>
+  <div><b>Metrica</b>: $M$ <b>ortogonale</b> (isometria). Lunghezze e angoli si conservano: l'ellisse tiene i suoi semiassi.</div></div></div>
+
+  <div class="card def"><span class="tag">Centro (pp. 11–17)</span><br>
+  $\mathbf x_0$ è un <b>centro</b> di $S$ se
+  $$\boxed{A\mathbf x_0=-\mathbf b}$$
+  Con $\mathbf y=\mathbf x-\mathbf x_0$ la parte lineare sparisce:
+  $$p=\mathbf y^TA\mathbf y+\tilde c,\qquad\tilde c=c+\mathbf x_0^T\mathbf b=p(\mathbf x_0).$$
+  Allora $\mathbf y\in S\iff-\mathbf y\in S$: $S$ è simmetrica rispetto a $\mathbf x_0$.
+  <div class="hint">Calcolo veloce: $\tilde c$ è il valore del polinomio nel centro.</div></div>
+
+  <div class="card"><h3>Uno, nessuno, infiniti centri</h3>
+  <table>
+   <tr><th>Conica</th><th>$A\mathbf x_0=-\mathbf b$</th><th>Cos'è</th></tr>
+   <tr><td>$x^2+y^2+2x=0$</td><td>centro unico $(-1,0)$</td><td>circonferenza di raggio $1$</td></tr>
+   <tr><td>$x^2+y^2-2xy-2y-1=0$</td><td>$x-y=0,\ -x+y=1$: impossibile</td><td>parabola $(x-y)^2=2y+1$</td></tr>
+   <tr><td>$x^2+y^2-2xy+2x-2y-3=0$</td><td>retta di centri $y=x+1$</td><td>$(x-y+1)^2=4$: rette $y=x-1$, $y=x+3$</td></tr>
+  </table>
+  <div class="hint">Nel PDF la parabola è scritta $y=\frac12+\frac12(x-y)^2$: il segno giusto è $y=-\frac12+\frac12(x-y)^2$.</div></div>
+</section>
+
+<!-- ===================== Q2 FORME CANONICHE ===================== -->
+<section id="qcan" data-t="spec">
+  <h2>Forme canoniche</h2>
+  <div class="card thm"><span class="tag">Proposizione ($A$ invertibile, pp. 18–24)</span><br>
+  $S:\ \mathbf x^TA\mathbf x+2\mathbf x^T\mathbf b+c=0$ con $\det A\ne0$ (nessun autovalore nullo). Allora:
+  <ol><li>$S$ ha un <b>unico centro</b> $\mathbf x_0=-A^{-1}\mathbf b$;</li>
+  <li><b>forma canonica metrica</b>: $\ \lambda_1z_1^2+\dots+\lambda_nz_n^2+\tilde c=0$, con $\lambda_i$ autovalori di $A$;</li>
+  <li><b>forma canonica affine</b>: $\ w_1^2+\dots+w_k^2-(w_{k+1}^2+\dots+w_n^2)+\hat c=0$, con $\hat c\in\{-1,0\}$.</li></ol>
+  <details><summary>Dimostrazione (traccia)</summary>
+  <b>1.</b> $A\mathbf x=-\mathbf b$ ha soluzione unica.<br>
+  <b>2.</b> Traslo nel centro: $\mathbf y^TA\mathbf y+\tilde c=0$. Teorema spettrale: $A=QDQ^T$, $Q$ ortogonale. Con $\mathbf y=Q\mathbf z$:
+  $$\mathbf y^TA\mathbf y=\mathbf z^TQ^TQDQ^TQ\mathbf z=\mathbf z^TD\mathbf z=\textstyle\sum_i\lambda_iz_i^2.$$
+  <b>3.</b> Se $\tilde c\ne0$ divido per $-\tilde c$ e pongo $w_i=\sqrt{|\lambda_i/\tilde c|}\,z_i$; se $\tilde c=0$ pongo $w_i=\sqrt{|\lambda_i|}\,z_i$. Riordino mettendo prima i coefficienti positivi.</details></div>
+
+  <div class="card"><h3>Ricetta per l'esame (caso $A$ invertibile)</h3>
+  <ol><li>Scrivi $A$, $\mathbf b$, $c$ (attenzione ai fattori $\frac12$ e $2$).</li>
+  <li>Centro: risolvi $A\mathbf x_0=-\mathbf b$. Poi $\tilde c=p(\mathbf x_0)$.</li>
+  <li>Autovalori di $A$; se servono gli assi, autovettori normalizzati → $Q$.</li>
+  <li>Forma metrica $\sum\lambda_iz_i^2+\tilde c=0$ e lettura dei segni (sezione <a href="#qcl" data-go2="qcl">Classificazione</a>).</li></ol></div>
+
+  <div class="card thm"><span class="tag">Regola pratica: i semiassi</span><br>
+  Semiasse lungo l'autovettore $\mathbf u_i$:
+  $$\boxed{\sqrt{|\tilde c/\lambda_i|}}$$
+  Autovalore <b>più piccolo</b> ⇒ semiasse <b>più lungo</b>. Gli estremi in coordinate originali sono $\mathbf x_0\pm\sqrt{|\tilde c/\lambda_i|}\,\mathbf u_i$.</div>
+
+  <div class="card"><h3>Esempio: l'ellissoide (pp. 35–42)</h3>
+  $57x^2+43y^2+48xy+50z^2=900$. Già centrato.
+  $$A=\begin{bmatrix}57&24&0\\24&43&0\\0&0&50\end{bmatrix},\qquad\lambda\in\{25,50,75\}$$
+  $\mathbf u_1=\left(\frac35,-\frac45,0\right)$, $\mathbf u_2=(0,0,1)$, $\mathbf u_3=\left(\frac45,\frac35,0\right)$. Forma metrica:
+  $$\frac{z_1^2}{6^2}+\frac{z_2^2}{(3\sqrt2)^2}+\frac{z_3^2}{(2\sqrt3)^2}=1.$$
+  Estremi: $P_1=6\mathbf u_1=\left(\frac{18}5,-\frac{24}5,0\right)$, $P_2=(0,0,3\sqrt2)$, $P_3=2\sqrt3\,\mathbf u_3=\left(\frac{8\sqrt3}5,\frac{6\sqrt3}5,0\right)$. Tutti i passaggi in <a href="#es" data-go2="es">Esempi passo-passo</a> (Q3).</div>
+</section>
+
+<!-- ===================== Q3 CLASSIFICAZIONE CONICHE ===================== -->
+<section id="qcl" data-t="spec">
+  <h2>Classificazione delle coniche</h2>
+  <div class="card def"><span class="tag">Caso I: $A$ invertibile, forma $\lambda_1x^2+\lambda_2y^2+c=0$</span>
+  <table>
+   <tr><th>Caso</th><th>Condizione</th><th>$S$</th></tr>
+   <tr><td>Ia</td><td>$\lambda_1,\lambda_2,c$ stesso segno, $c\ne0$</td><td><span class="pill p-bad">$\emptyset$</span></td></tr>
+   <tr><td>Ib</td><td>$\lambda_1,\lambda_2$ stesso segno, $c=0$</td><td>un punto (il centro)</td></tr>
+   <tr><td>Ic</td><td>$\lambda_1,\lambda_2$ stesso segno, $c$ opposto</td><td><span class="pill p-ok">ellisse</span>, semiassi $\sqrt{|c/\lambda_i|}$</td></tr>
+   <tr><td>Id</td><td>$\lambda_1\lambda_2&lt;0$, $c=0$</td><td>due rette incidenti $y=\pm\sqrt{|\lambda_1/\lambda_2|}\,x$</td></tr>
+   <tr><td>Ie</td><td>$\lambda_1\lambda_2&lt;0$, $c\ne0$</td><td><span class="pill p-w">iperbole</span>, asintoti = rette di Id</td></tr>
+  </table>
+  <div class="hint">In Ie ($\lambda_1&gt;0&gt;\lambda_2$, $c&lt;0$): $x=\pm\alpha\sqrt{1+(y/\beta)^2}$. Poiché $\sqrt{1+u^2}\approx|u|$ per $|u|$ grande, i rami si avvicinano alle rette di Id.</div></div>
+
+  <div class="card def"><span class="tag">Caso II: $A$ singolare ($\lambda_1=\lambda\ne0$, $\lambda_2=0$)</span><br>
+  <b>IIa — a centro.</b> Nel centro e nella base di autovettori: $\lambda x^2+c=0$.
+  <ul><li>$c\lambda&gt;0$: $\emptyset$; $\ c=0$: la retta $x=0$ (doppia); $\ c\lambda&lt;0$: due rette parallele $x=\pm\sqrt{|c/\lambda|}$.</li></ul>
+  <b>IIb — non a centro.</b> Nella base di autovettori: $\lambda x^2+2ax+2by+c=0$ con $b\ne0$. Completo il quadrato ($\tilde x=x+\frac a\lambda$):
+  $$y=-\frac{\tilde c}{2b}-\frac{\lambda}{2b}\tilde x^2:\quad\textbf{parabola}.$$</div>
+
+  <div class="card thm"><span class="tag">Riassunto pratico</span>
+  <table>
+   <tr><td>$\det A&gt;0$</td><td>ellisse, punto o vuoto (dipende dal segno di $\tilde c$)</td></tr>
+   <tr><td>$\det A&lt;0$</td><td>iperbole, o due rette incidenti se $\tilde c=0$</td></tr>
+   <tr><td>$\det A=0$</td><td>parabola (se non ha centro), oppure rette parallele / una retta / vuoto</td></tr>
+  </table>
+  <div class="hint">È il segno della forma quadratica di $A$: definita ⇒ ellisse, indefinita ⇒ iperbole, semidefinita ⇒ parabola. Stesse regole della sezione <a href="#segno" data-go2="segno">Segno e autovalori</a>.</div></div>
+
+  <div class="card"><h3>Quali sono non vuote? (pp. 28–35)</h3>
+  <table>
+   <tr><th>Conica</th><th>Centro, $\tilde c$</th><th>$\lambda$</th><th>Risultato</th></tr>
+   <tr><td>$x^2+y^2+xy+2x+3y+4=0$</td><td>$\left(-\frac13,-\frac43\right)$, $\frac53$</td><td>$\frac12,\frac32$</td><td>tutto $&gt;0$: $\emptyset$</td></tr>
+   <tr><td>$x^2+y^2+3xy+2x+y+2=0$</td><td>$\left(\frac15,-\frac45\right)$, $\frac95$</td><td>$\frac52,-\frac12$</td><td>iperbole</td></tr>
+   <tr><td>$x^2+y^2+xy-x+2y-2=0$</td><td>$\left(\frac43,-\frac53\right)$, $-\frac{13}3$</td><td>$\frac12,\frac32$</td><td>ellisse, semiassi $\sqrt{26/3},\sqrt{26/9}$</td></tr>
+  </table></div>
+
+  <div class="card"><h3>Vertice e asse di una parabola (pp. 52–57)</h3>
+  $(x-y)^2+x+2y=0$. La parte quadratica si annulla su $y=x$ ⇒ $\frac1{\sqrt2}(1,1)$ genera l'autospazio di $0$, $\frac1{\sqrt2}(1,-1)$ quello di $\lambda=2$.
+  $$\boxed{V=\left(\tfrac7{48},-\tfrac5{48}\right),\qquad\text{asse: }y=x-\tfrac14}$$
+  <div class="hint">Il trucco "gli zeri della forma sono un autospazio" vale solo perché la forma è <b>semidefinita</b>. Passaggi in <a href="#es" data-go2="es">Esempi passo-passo</a> (Q4).</div></div>
+
+  <div class="card warn"><span class="tag">Nota sul PDF: $xy=1$ (pp. 25–27)</span><br>
+  Il manoscritto scrive $A$ con $-\frac12$ fuori diagonale, che corrisponde a $xy=-1$. Per $xy=1$ va $+\frac12$. Gli autovalori $\pm\frac12$ non cambiano, si scambiano solo gli autospazi: è comunque un'iperbole equilatera con assi sulle bisettrici.</div>
+</section>
+
 <!-- ===================== ESEMPI ===================== -->
 <section id="es" data-t="base">
   <h2>Esempi passo-passo</h2>
@@ -897,6 +1156,15 @@ canvas.c3{cursor:move}
     <button data-e="S3">Sylvester $4\times4$</button>
     <button data-e="AU">Autospazi con $W^\perp$</button>
     <button data-e="RE">Retta ⊥ piano + area</button>
+    <button data-e="D1">D1 piano–retta</button>
+    <button data-e="D2">D2 punto–retta</button>
+    <button data-e="D3">D3 sghembe</button>
+    <button data-e="D4">D4 punti più vicini</button>
+    <button data-e="D5">D5 matrice $P_W$</button>
+    <button data-e="Q1">Q1 $xy=1$</button>
+    <button data-e="Q2">Q2 ellisse</button>
+    <button data-e="Q3">Q3 ellissoide</button>
+    <button data-e="Q4">Q4 parabola</button>
   </div>
   <div class="card">
     <div class="bar"><i id="exbar"></i></div>
@@ -917,6 +1185,11 @@ canvas.c3{cursor:move}
   <div class="card bug"><b>Matrice ortogonale in base qualsiasi.</b> "Isometria ⇔ $Q^TQ=I$" vale solo con basi <b>ortonormali</b>.</div>
   <div class="card bug"><b>Il meno sulla $\vec\jmath$.</b> Nello sviluppo del prodotto vettoriale il secondo minore va col segno $-$. Usa la forma ciclica se ti confondi.</div>
   <div class="card bug"><b>$\vec u\times\vec v=\vec v\times\vec u$.</b> No: cambia segno.</div>
+  <div class="card bug"><b>Distanza punto-piano senza valore assoluto.</b> $\frac{\langle\mathbf v,\mathbf n\rangle}{\|\mathbf n\|}$ può essere negativo: la distanza è il suo <b>modulo</b>.</div>
+  <div class="card bug"><b>$P=\mathbf x_0\mathbf x_0^T/\|\mathbf x_0\|^2$ in una base qualsiasi.</b> Vale solo con coordinate in base <b>ortonormale</b>.</div>
+  <div class="card bug"><b>Il 2 della parte lineare.</b> In $p=\mathbf x^TA\mathbf x+2\mathbf x^T\mathbf b+c$, per $x^2+y^2+2x$ si ha $\mathbf b=(1,0)$, non $(2,0)$.</div>
+  <div class="card bug"><b>$\tilde c=c$.</b> Dopo la traslazione nel centro il termine noto cambia: $\tilde c=p(\mathbf x_0)$.</div>
+  <div class="card bug"><b>Semiasse $=|\lambda_i|$.</b> No: è $\sqrt{|\tilde c/\lambda_i|}$. Autovalore più piccolo ⇒ semiasse più lungo.</div>
   <div class="card warn"><b>Triangolo vs parallelogramma.</b> $\|\vec u\times\vec v\|$ è l'area del parallelogramma; per il triangolo dividi per $2$.</div>
 </section>
 
@@ -1032,6 +1305,74 @@ const EX={
   [`$$\\mathbf w_3=(0,1,-1),\\qquad\\mathbf w_2=(1,-1,2)-\\tfrac{-3}{2}(0,1,-1)=\\left(1,\\tfrac12,\\tfrac12\\right)\\leadsto(2,1,1)$$`,'Gram-Schmidt dentro W₃ (le due righe non erano perpendicolari).'],
   [`$$\\mathbf u_1=\\tfrac1{\\sqrt3}(-1,1,1),\\quad\\mathbf u_2=\\tfrac1{\\sqrt6}(2,1,1),\\quad\\mathbf u_3=\\tfrac1{\\sqrt2}(0,1,-1),\\quad D=\\mathrm{diag}(0,3,3)$$`,'Verifica: A(2,1,1)ᵀ = (6,3,3)ᵀ = 3(2,1,1)ᵀ ✓']
  ],
+ D1:[
+  [`$$U:\\ x+y+z=3,\\qquad W:\\ \\begin{cases}2x+z-2=0\\\\x-y-1=0\\end{cases}$$`,'Distanza, pp. 12–17. Distanza tra un piano e una retta.'],
+  [`$$\\mathrm{rk}A=2\\ne3=\\mathrm{rk}[A|\\mathbf b]\\ \\Rightarrow\\ U\\cap W=\\emptyset\\ \\Rightarrow\\ W\\parallel U$$`,'Rouché-Capelli sul sistema delle tre equazioni: nessun punto comune, quindi la retta è parallela al piano.'],
+  [`$$\\tilde W\\subset\\tilde U\\ \\Rightarrow\\ \\tilde U+\\tilde W=\\tilde U:\\ x+y+z=0,\\qquad H=\\tilde U^\\perp=\\mathrm{span}\\{(1,1,1)\\}$$`,'H è la normale al piano.'],
+  [`$$A_0=(1,1,1)\\in U,\\quad B_0=(1,0,0)\\in W,\\quad\\mathbf v=\\overrightarrow{A_0B_0}=(0,-1,-1)$$`,'Due punti scelti a caso, uno per parte.'],
+  [`$$\\mathbf v_0=\\frac{\\langle\\mathbf v,(1,1,1)\\rangle}{3}(1,1,1)=-\\tfrac23(1,1,1),\\qquad\\mathrm{dist}(U,W)=\\frac{2}{\\sqrt3}=\\frac{2\\sqrt3}{3}$$`,'Proiezione su H e sua lunghezza.']
+ ],
+ D2:[
+  [`$$P=(1,2,3),\\qquad U:\\ \\begin{cases}x+y-2=0\\\\y-z=0\\end{cases}$$`,'Distanza, pp. 17–20. Punto e retta: qui W = {P} e la sua giacitura è {0}.'],
+  [`$$z=t:\\quad U=(2,0,0)+t(-1,1,1),\\qquad\\tilde U=\\mathrm{span}\\{(-1,1,1)\\}$$`,'Parametriche della retta.'],
+  [`$$Q=(2,0,0),\\qquad\\mathbf v=\\overrightarrow{QP}=(-1,2,3)$$`,'Vettore che congiunge un punto della retta con P.'],
+  [`$$\\mathrm{proj}_{\\tilde U}\\mathbf v=\\tfrac{1+2+3}{3}(-1,1,1)=(-2,2,2)$$`,'H ha dimensione 2: è più facile proiettare sulla retta e togliere.'],
+  [`$$\\mathbf v_0=\\mathbf v-(-2,2,2)=(1,0,1),\\qquad\\mathrm{dist}(P,U)=\\sqrt2$$`,'Controllo: (1,0,1)·(−1,1,1) = 0 ✓']
+ ],
+ D3:[
+  [`$$U:\\ (1,2,3)+t(1,-1,0),\\qquad W:\\ (3,2,1)+s(2,1,1)$$`,'Distanza, pp. 20–24. Due rette.'],
+  [`$$\\mathbf v=\\overrightarrow{A_0B_0}=(2,0,-2),\\qquad\\det\\begin{bmatrix}1&2&2\\\\-1&1&0\\\\0&1&-2\\end{bmatrix}=-8\\ne0$$`,'Direzioni e v indipendenti: le rette non sono complanari, quindi sono sghembe.'],
+  [`$$\\mathbf u_1\\times\\mathbf u_2=(1,-1,0)\\times(2,1,1)=(-1,-1,3),\\qquad H=\\mathrm{span}\\{(-1,-1,3)\\}$$`,'Per due rette sghembe H è generato dal prodotto vettoriale delle direzioni.'],
+  [`$$\\mathrm{dist}=\\frac{|\\langle\\mathbf v,(-1,-1,3)\\rangle|}{\\|(-1,-1,3)\\|}=\\frac{|-2-6|}{\\sqrt{11}}=\\frac{8}{\\sqrt{11}}$$`,'Formula veloce con H = span{n}.']
+ ],
+ D4:[
+  [`$$\\ell_1:\\ (2,1,0)+t(2,1,-3),\\qquad\\ell_2:\\ \\begin{cases}x+y=3\\\\z=3\\end{cases}=(3,0,3)+s(-1,1,0)$$`,'Distanza, pp. 28–36. Distanza e punti più vicini di due rette sghembe.'],
+  [`$$H:\\ \\begin{cases}2x+y-3z=0\\\\-x+y=0\\end{cases}\\ \\Rightarrow\\ H=\\mathrm{span}\\{(1,1,1)\\}$$`,'H = vettori perpendicolari a entrambe le direzioni.'],
+  [`$$\\mathbf v=(1,-1,3),\\qquad\\mathbf v_0=\\tfrac33(1,1,1)=(1,1,1),\\qquad\\mathrm{dist}=\\sqrt3$$`,'La distanza.'],
+  [`$$\\mathbf v-\\mathbf v_0=(0,-2,2)=t(2,1,-3)+s(-1,1,0)\\ \\Rightarrow\\ t=-\\tfrac23,\\ s=-\\tfrac43$$`,'Spezzo il resto lungo le due direzioni.'],
+  [`$$\\mathbf v_U=\\left(-\\tfrac43,-\\tfrac23,2\\right),\\qquad\\mathbf v_W=\\left(\\tfrac43,-\\tfrac43,0\\right)$$`,'Le due componenti.'],
+  [`$$A=A_0+\\mathbf v_U=\\left(\\tfrac23,\\tfrac13,2\\right),\\qquad B=B_0-\\mathbf v_W=\\left(\\tfrac53,\\tfrac43,3\\right)$$`,'+v_U sul primo punto, −v_W sul secondo.'],
+  [`$$\\overrightarrow{AB}=(1,1,1)=\\mathbf v_0\\ ✓$$`,'Controllo: il segmento AB è proprio v₀.']
+ ],
+ D5:[
+  [`$$W:\\ x-2y+z=0\\subset\\mathbb R^3.\\ \\text{Matrice di }P_W?$$`,'Distanza, pp. 54–62. Proiezione su un piano come matrice.'],
+  [`$$W^\\perp=\\mathrm{span}\\{(1,-2,1)\\},\\qquad P_{W^\\perp}=\\tfrac16${M('1&-2&1\\\\-2&4&-2\\\\1&-2&1')}$$`,'Su una retta: colonna × riga diviso la norma al quadrato.'],
+  [`$$\\text{base di }W:\\ (2,1,0),\\ (-1,0,1)\\ \\xrightarrow{\\text{G-S}}\\ (-1,0,1),\\ (1,1,1)$$`,'Strada lunga: serve una base ORTOGONALE di W.'],
+  [`$$P_1=\\tfrac12${M('1&0&-1\\\\0&0&0\\\\-1&0&1')},\\qquad P_2=\\tfrac13${M('1&1&1\\\\1&1&1\\\\1&1&1')}$$`,'Una matrice di rango 1 per ogni vettore della base ortogonale.'],
+  [`$$P_W=P_1+P_2=\\tfrac16${M('5&2&-1\\\\2&2&2\\\\-1&2&5')}$$`,'Somma.'],
+  [`$$P_W+P_{W^\\perp}=I\\ ✓$$`,'Controllo. Scorciatoia: P_W = I − P_{W⊥} dà subito il risultato, senza Gram-Schmidt.']
+ ],
+ Q1:[
+  [`$$S:\\ xy=1$$`,'Lezione 15, pp. 25–27. Già centrata: niente parte lineare.'],
+  [`$$A=${M('0&\\tfrac12\\\\\\tfrac12&0')},\\qquad p_A(\\lambda)=\\lambda^2-\\tfrac14\\ \\Rightarrow\\ \\lambda=\\pm\\tfrac12$$`,'Il termine xy va diviso a metà. (Il PDF scrive −½: quello è xy = −1.)'],
+  [`$$E_{1/2}=\\mathrm{span}\\{\\tfrac1{\\sqrt2}(1,1)\\},\\qquad E_{-1/2}=\\mathrm{span}\\{\\tfrac1{\\sqrt2}(1,-1)\\}$$`,'Gli assi di simmetria sono le bisettrici.'],
+  [`$$\\tfrac12z_1^2-\\tfrac12z_2^2-1=0\\ \\xrightarrow{w_i=z_i/\\sqrt2}\\ w_1^2-w_2^2-1=0$$`,'Forma metrica, poi affine. Autovalori di segno opposto, c ≠ 0: iperbole equilatera ruotata di 45°.']
+ ],
+ Q2:[
+  [`$$S_3:\\ x^2+y^2+xy-x+2y-2=0$$`,'Lezione 15, pp. 28–35. Che conica è?'],
+  [`$$A=${M('1&\\tfrac12\\\\\\tfrac12&1')},\\quad\\mathbf b=\\left(-\\tfrac12,1\\right),\\quad c=-2$$`,'xy → ½ in A; la parte lineare ha il 2 davanti, quindi b è la metà dei coefficienti.'],
+  [`$$A\\mathbf x_0=-\\mathbf b:\\ \\begin{cases}x+\\tfrac12y=\\tfrac12\\\\\\tfrac12x+y=-1\\end{cases}\\Rightarrow\\ \\mathbf x_0=\\left(\\tfrac43,-\\tfrac53\\right)$$`,'Centro unico: det A = ¾ ≠ 0.'],
+  [`$$\\tilde c=p(\\mathbf x_0)=\\tfrac{16}9+\\tfrac{25}9-\\tfrac{20}9-\\tfrac43-\\tfrac{10}3-2=-\\tfrac{13}3$$`,'Il termine noto è il valore del polinomio nel centro.'],
+  [`$$p_A(\\lambda)=(1-\\lambda)^2-\\tfrac14\\ \\Rightarrow\\ \\lambda=\\tfrac12,\\ \\tfrac32$$`,'Autovalori.'],
+  [`$$\\tfrac12z_1^2+\\tfrac32z_2^2-\\tfrac{13}3=0$$`,'λ stesso segno, c̃ opposto: ellisse (caso Ic).'],
+  [`$$\\text{semiassi: }\\sqrt{\\tfrac{13/3}{1/2}}=\\sqrt{\\tfrac{26}3},\\qquad\\sqrt{\\tfrac{13/3}{3/2}}=\\sqrt{\\tfrac{26}9}$$`,'Autovalore più piccolo ⇒ semiasse più lungo.']
+ ],
+ Q3:[
+  [`$$57x^2+43y^2+48xy+50z^2=900$$`,'Lezione 15, pp. 35–42. Trovare gli estremi dei semiassi.'],
+  [`$$A=${M('57&24&0\\\\24&43&0\\\\0&0&50')},\\quad p_A=(50-\\lambda)\\big[(\\lambda-50)^2-25^2\\big]$$`,'Già centrato. 48xy → 24 fuori diagonale.'],
+  [`$$\\lambda\\in\\{25,\\ 50,\\ 75\\}$$`,'Tutti positivi, termine noto dall\'altra parte: ellissoide.'],
+  [`$$\\mathbf u_1=\\left(\\tfrac35,-\\tfrac45,0\\right),\\quad\\mathbf u_2=(0,0,1),\\quad\\mathbf u_3=\\left(\\tfrac45,\\tfrac35,0\\right)$$`,'Autovettori normalizzati. Il terzo si può prendere come ±u₁ × u₂.'],
+  [`$$25z_1^2+50z_2^2+75z_3^2=900\\iff\\frac{z_1^2}{6^2}+\\frac{z_2^2}{(3\\sqrt2)^2}+\\frac{z_3^2}{(2\\sqrt3)^2}=1$$`,'Forma metrica: semiassi 6, 3√2, 2√3.'],
+  [`$$P_1=6\\mathbf u_1=\\left(\\tfrac{18}5,-\\tfrac{24}5,0\\right),\\quad P_2=(0,0,3\\sqrt2),\\quad P_3=\\left(\\tfrac{8\\sqrt3}5,\\tfrac{6\\sqrt3}5,0\\right)$$`,'Estremi in coordinate originali: x = Q z. Controllo: tutti danno 900 ✓']
+ ],
+ Q4:[
+  [`$$S:\\ (x-y)^2+x+2y=0$$`,'Lezione 15, pp. 52–57. Vertice e asse della parabola.'],
+  [`$$(x-y)^2=0\\text{ su }y=x\\ \\Rightarrow\\ \\mathbf u_2=\\tfrac1{\\sqrt2}(1,1)\\ (\\lambda=0),\\quad\\mathbf u_1=\\tfrac1{\\sqrt2}(1,-1)\\ (\\lambda=2)$$`,'Forma semidefinita: i suoi zeri sono l\'autospazio di 0.'],
+  [`$$z_1=\\tfrac{x-y}{\\sqrt2},\\quad z_2=\\tfrac{x+y}{\\sqrt2}\\ \\Rightarrow\\ 2z_1^2-\\tfrac{\\sqrt2}2z_1+\\tfrac{3\\sqrt2}2z_2=0$$`,'Ruoto gli assi: sparisce il termine misto.'],
+  [`$$\\left(z_1-\\tfrac{\\sqrt2}8\\right)^2-\\tfrac1{32}+\\tfrac{3\\sqrt2}4z_2=0$$`,'Divido per 2 e completo il quadrato in z₁.'],
+  [`$$z_2=\\tfrac{\\sqrt2}{48}-\\tfrac{2\\sqrt2}3\\left(z_1-\\tfrac{\\sqrt2}8\\right)^2$$`,'Parabola che si apre verso z₂ decrescenti. Vertice: z₁ = √2/8, z₂ = √2/48.'],
+  [`$$V=\\left(\\tfrac7{48},-\\tfrac5{48}\\right),\\qquad\\text{asse: }x-y=\\tfrac14\\iff y=x-\\tfrac14$$`,'Torno a x, y: x = (z₁+z₂)/√2, y = (z₂−z₁)/√2.']
+ ],
  RE:[
   [`$$\\ell\\ni P_0(1,2,3),\\qquad\\ell\\perp W=\\mathrm{span}\\{(1,0,1),(2,1,0)\\}$$`,'Lezione 14, pp. 39–46. Equazioni cartesiane e parametriche della retta.'],
   [`$$\\ell_0=W^\\perp=\\ker${M('1&0&1\\\\2&1&0')}:\\quad x+z=0,\\ \\ 2x+y=0$$`,'Esempio A: generatori di W in riga ⇒ equazioni di W⊥.'],
@@ -1068,7 +1409,17 @@ const Q=[
  ['W: 2x − y + 3z = 0. W⊥ = ?',['span{(2,−1,3)}','il piano 2x − y + 3z = 1','span{(1,2,0)}'],0,'W = ker A ⇒ W⊥ = Row(A): i coefficienti.'],
  ['In ℝ⁵, dim W = 2. dim W⊥ = ?',['3','2','5'],0,'V = W ⊕ W⊥ ⇒ 5 − 2 = 3.'],
  ['(0,1,0) × (1,0,0) = ?',['(0,0,1)','(0,0,−1)','(0,0,0)'],1,'ȷ × ı = −(ı × ȷ) = −k.'],
- ['La base (ȷ, k, ı) ha la stessa orientazione di (ı, ȷ, k)?',['Sì, è ciclica (det = +1)','No, è uno scambio (det = −1)'],0,'Una permutazione ciclica sono due scambi: (−1)² = +1. Prova nel widget dell\'orientazione.']
+ ['La base (ȷ, k, ı) ha la stessa orientazione di (ı, ȷ, k)?',['Sì, è ciclica (det = +1)','No, è uno scambio (det = −1)'],0,'Una permutazione ciclica sono due scambi: (−1)² = +1. Prova nel widget dell\'orientazione.'],
+ ['Il piano x + y + z = 1 è un sottospazio vettoriale di ℝ³?',['Sì','No, è affine: non contiene 0'],1,'È il sottospazio x + y + z = 0 traslato. Giacitura: x + y + z = 0.'],
+ ['Distanza tra il piano x − 2y + z = 3 e l\'origine?',['3/√6 = √6/2','3','3/6'],0,'|⟨v, n⟩| / ‖n‖ con v = (3,0,0) − 0 e n = (1,−2,1): 3/√6.'],
+ ['Due rette sghembe in ℝ³: che dimensione ha H = (Ũ + W̃)⊥?',['1','2','0'],0,'Ũ + W̃ ha dimensione 2 (direzioni indipendenti), quindi H ha dimensione 3 − 2 = 1: span{u₁ × u₂}.'],
+ ['Rango della matrice di proiezione su una retta?',['1','2','n'],0,'È colonna × riga: tutte le righe sono multiple di x₀ᵀ.'],
+ ['Autovalori possibili di una matrice di proiezione ortogonale?',['solo 0 e 1','solo ±1','qualsiasi'],0,'P² = P ⇒ λ² = λ.'],
+ ['x² + 4y² − 2x = 3 è…',['un\'ellisse di semiassi 2 e 1','un\'iperbole','una parabola'],0,'Centro (1,0): (x−1)² + 4y² = 4.'],
+ ['Conica con det A < 0 e c̃ = 0?',['due rette incidenti','iperbole','ellisse'],0,'Caso Id: autovalori di segno opposto e termine noto nullo.'],
+ ['x² + 2xy + y² + x = 0 ha un centro?',['No: è una parabola','Sì, unico','Sì, una retta di centri'],0,'A = [[1,1],[1,1]] singolare, b = (½,0): il sistema A x₀ = −b è impossibile.'],
+ ['Forma metrica 2z₁² + 8z₂² − 8 = 0. Semiassi?',['2 e 1','2 e 8','4 e 1'],0,'√(8/2) = 2, √(8/8) = 1. Autovalore più piccolo, semiasse più lungo.'],
+ ['Perché la forma canonica metrica conserva i semiassi e quella affine no?',['La metrica usa solo isometrie','La affine usa solo rotazioni','Sono uguali'],0,'Metrica: M ortogonale. Affine: M invertibile qualsiasi, che può riscalare gli assi.']
 ];
 let score=0;$('tot').textContent=Q.length;
 $('quizbox').innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="why">${q[3]}</div></div>`).join('');

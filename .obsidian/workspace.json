@@ -81,8 +81,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "942553058958a3c4",
@@ -194,6 +193,7 @@
   },
   "active": "ff44a181710d64ea",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md.tmp.368853.b51c86d9c74e",
