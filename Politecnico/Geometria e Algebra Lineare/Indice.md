@@ -87,9 +87,14 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 
 ## 14. Distanze e proiezioni ortogonali
 34. [[Distanza tra sottospazi affini e proiezioni ortogonali|Distanza tra sottospazi affini e proiezioni ortogonali]] (sottospazi affini, algoritmo della distanza, punti più vicini, rette sghembe, matrice di proiezione)
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–15 (sottospazi affini, distanza, punti più vicini, matrice di proiezione, esempi D1–D5)]]
 
 ## 15. Quadriche e coniche (Lezione 15)
 35. [[Quadriche e coniche — forme canoniche e classificazione|Quadriche e coniche — forme canoniche e classificazione]] (centro, forma canonica metrica e affine, classificazione delle coniche, ellissoide, vertice e asse di una parabola)
+    - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–15 (centro, forme canoniche, classificazione coniche, esempi Q1–Q4)]]
+
+## Esercizi interattivi (Lezioni 11–15 + distanze)
+- [[Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html|Esercizi 11–15]] (43 esercizi con suggerimenti, soluzioni e verifica della risposta, più allenamento con esercizi casuali)
 
 ## Video
 - [[GAL3-1 Nucleo e immagine.mp4|GAL3-1 Nucleo e immagine]]

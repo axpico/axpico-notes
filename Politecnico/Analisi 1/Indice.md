@@ -53,6 +53,7 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
     - Esercizi: [[Convessità e studio di funzione — Esercizi|Convessità e studio di funzione — Esercizi]] (23/11 + esercitazione 25/11)
 18. [[Teorema di de L'Hôpital e formula di Taylor|Teorema di de L'Hôpital e formula di Taylor]] (27/11: de L'Hôpital, forme indeterminate, Taylor con resto di Peano e Lagrange, sviluppi di Mac-Laurin, limiti con Taylor)
     - Esercizi: [[Taylor — Esercizi|Taylor — Esercizi]] (30/11: sviluppo di $\log(1+\sin x)$, limiti con Taylor)
+    - Esercitazione: [[Esercitazione 04-12 — Taylor, limiti e serie|Esercitazione 04/12 — Taylor, limiti e serie]] (sviluppi in $x_0\ne0$, derivate da Taylor, limiti, serie con Taylor)
 
 ## 7. Calcolo integrale
 19. [[Integrali indefiniti|Integrali indefiniti]] (30/11: primitive, struttura dell'integrale indefinito, integrali immediati, linearità, sostituzione; 02/12: per parti, funzioni razionali)

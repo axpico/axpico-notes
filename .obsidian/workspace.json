@@ -11,12 +11,12 @@
             "id": "ff44a181710d64ea",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "html-viewer",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md"
+                "file": "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html"
               },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-04 15.17.21.excalidraw"
+              "icon": "code",
+              "title": "Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale"
             }
           }
         ]
@@ -81,7 +81,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "942553058958a3c4",
@@ -193,8 +194,12 @@
   },
   "active": "ff44a181710d64ea",
   "lastOpenFiles": [
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html.tmp.43292.eacb67ebaa4a",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
+    "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md",
+    "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md.tmp.43292.46a0f2c2414b",
+    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md.tmp.368853.b51c86d9c74e",
     "Politecnico/Geometria e Algebra Lineare/Teoria/sedKpHbnj",

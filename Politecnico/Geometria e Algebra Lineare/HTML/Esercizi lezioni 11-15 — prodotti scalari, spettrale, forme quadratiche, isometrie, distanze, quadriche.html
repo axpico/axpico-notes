@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esercizi lezioni 11–15 + distanze</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#151A22;--s1:#1C232E;--s2:#252D3A;--line:#323C4C;--txt:#E6EBF2;--mut:#93A0B3;--acc:#86A8FF;--acc-s:rgba(134,168,255,.14);
+ --ok:#5FD3A0;--ok-s:rgba(95,211,160,.14);--warn:#F2B45C;--warn-s:rgba(242,180,92,.14);--bad:#FF7F93;--bad-s:rgba(255,127,147,.14);
+ --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 var(--fb)}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--s1);border-right:1px solid var(--line);padding:26px 14px}
+.brand{padding:0 10px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eyebrow{font-size:.85rem;font-weight:600;color:var(--acc)}
+h1{font:800 1.5rem/1.1 var(--fd);margin:6px 0}
+.brand p{margin:0;color:var(--mut);font-size:.88rem}
+.prog{height:6px;border-radius:3px;background:var(--s2);margin:12px 0 4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+small.dots{color:var(--mut)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{all:unset;display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:.95rem}
+nav button:hover{background:var(--s2)}nav button.on{background:var(--acc-s);color:var(--acc);font-weight:600}
+nav button span{color:var(--mut);font-size:.8rem;font-variant-numeric:tabular-nums}
+nav button:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{width:100%;max-width:860px;margin:0 auto;padding:40px 28px 80px}
+h2{font:800 2rem/1.15 var(--fd);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 24px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card.done{border-color:var(--ok)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.tag{font-size:.78rem;font-weight:600;color:var(--acc);background:var(--acc-s);padding:2px 9px;border-radius:99px}
+.lv{font-size:.78rem;color:var(--mut)}
+.q{margin:4px 0 10px}
+details{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:var(--s2)}
+summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:.92rem;color:var(--mut)}
+details[open] summary{color:var(--txt);border-bottom:1px solid var(--line)}
+details>div{padding:10px 14px;overflow-x:auto}
+details.sol summary{color:var(--warn)}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.ans input{flex:1;min-width:180px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+button.b{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--s2);font-size:.92rem}
+button.b:hover{border-color:var(--acc)}button.b.pri{background:var(--acc);color:#0D1420;border-color:var(--acc);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.opts button.right{border-color:var(--ok);background:var(--ok-s)}.opts button.wrong{border-color:var(--bad);background:var(--bad-s)}
+.fb{font-size:.92rem;min-height:1.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{color:var(--mut);font-size:.85rem}
+.foot{display:flex;justify-content:flex-end;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.intro ul{margin:6px 0;padding-left:20px}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="eyebrow">Geometria e algebra lineare</div><h1>Esercizi 11–15</h1>
+  <p>Prodotto scalare, Gram-Schmidt, spettrale, forme quadratiche, isometrie, $W^\perp$, prodotto vettoriale, distanze, quadriche</p>
+  <div class="prog"><i id="pb"></i></div><small class="dots" id="pt"></small></div>
+  <nav id="nav"></nav>
+</aside>
+<main id="main"></main>
+</div>
+
+<script>
+// ---------- dati: esercizi ----------
+// a: {k:'num',v} numero · {k:'vec',v:[..]} vettore · {k:'dir',v:[..]} vettore a meno di multipli · {k:'mc',o:[..],c}
+const T={ps:'Lezione 11 · Prodotto scalare',gs:'Lezione 12 · Gram-Schmidt e spettrale',fq:'Lezioni 12bis–tres · Forme quadratiche',
+ iso:'Lezione 14 · Isometrie, W⊥, ×',dist:'Distanze e proiezioni',qd:'Lezione 15 · Quadriche'};
+const R=String.raw;
+const E=[
+// ===== L11
+{t:'ps',l:1,q:R`$L(\mathbf x,\mathbf y)=x_1y_1+x_1y_2+x_2y_1+2x_2y_2$ su $\mathbb R^2$. È un prodotto scalare?`,
+ h:[R`Scrivi la matrice $G$ con $L(\mathbf x,\mathbf y)=\mathbf x^TG\mathbf y$ e controlla: simmetria, poi $L(\mathbf x,\mathbf x)>0$ per $\mathbf x\ne\mathbf 0$.`,R`Completa il quadrato in $L(\mathbf x,\mathbf x)$.`],
+ s:R`$G=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ è simmetrica, quindi $L$ è bilineare e simmetrica. $L(\mathbf x,\mathbf x)=x_1^2+2x_1x_2+2x_2^2=(x_1+x_2)^2+x_2^2\ge0$, e vale $0$ solo se $x_2=0$ e $x_1=0$. <b>Sì, è un prodotto scalare.</b> (Equivalente: $G$ definita positiva, Sylvester $1>0$, $\det G=1>0$.)`,
+ a:{k:'mc',o:['Sì','No: non è simmetrica','No: non è definita positiva'],c:0}},
+{t:'ps',l:1,q:R`Angolo (in gradi) tra $\mathbf u=(1,1,0)$ e $\mathbf v=(1,0,1)$ con il prodotto scalare standard.`,
+ h:[R`$\cos\theta=\dfrac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}$.`],
+ s:R`$\langle\mathbf u,\mathbf v\rangle=1$, $\|\mathbf u\|=\|\mathbf v\|=\sqrt2$. $\cos\theta=\frac12\Rightarrow\theta=60^\circ$.`,a:{k:'num',v:60}},
+{t:'ps',l:1,q:R`$\|\mathbf u\|=3$, $\|\mathbf v\|=4$, angolo $60^\circ$. Quanto vale $\|\mathbf u+\mathbf v\|^2$?`,
+ h:[R`Carnot: $\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2+2\langle\mathbf u,\mathbf v\rangle$.`],
+ s:R`$\langle\mathbf u,\mathbf v\rangle=3\cdot4\cdot\frac12=6$. $\ \|\mathbf u+\mathbf v\|^2=9+16+12=37$.`,a:{k:'num',v:37}},
+{t:'ps',l:2,q:R`Verifica che $\mathcal B=\{(1,1,1),(1,-1,0),(1,1,-2)\}$ è una base ortogonale e trova le coordinate di $\mathbf v=(3,1,2)$ in $\mathcal B$. Scrivi le tre coordinate.`,
+ h:[R`Tre prodotti scalari a due a due: devono essere nulli.`,R`In base ortogonale: $c_i=\dfrac{\langle\mathbf v,\mathbf v_i\rangle}{\|\mathbf v_i\|^2}$. Niente sistema.`],
+ s:R`Prodotti: $1-1+0=0$, $1+1-2=0$, $1-1+0=0$ ✓. Coordinate: $c_1=\frac63=2$, $c_2=\frac22=1$, $c_3=\frac{3+1-4}6=0$. Controllo: $2(1,1,1)+(1,-1,0)=(3,1,2)$ ✓.`,a:{k:'vec',v:[2,1,0]}},
+{t:'ps',l:1,q:R`Proiezione ortogonale ("ombra") di $\mathbf v=(1,2,3)$ sulla retta generata da $\mathbf w=(1,0,1)$.`,
+ h:[R`$\mathrm{proj}_{\mathbf w}\mathbf v=\dfrac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf w\|^2}\mathbf w$.`],
+ s:R`$t_0=\frac{1+3}{2}=2$, ombra $=(2,0,2)$. Controllo: il resto $(-1,2,1)$ è $\perp\mathbf w$: $-1+0+1=0$ ✓.`,a:{k:'vec',v:[2,0,2]}},
+{t:'ps',l:2,q:R`In $\mathbb R_2[t]$ con $\langle p,q\rangle=\int_{-1}^1p(t)q(t)\,dt$: quanto vale $\|t\|^2$? E $1$ e $t$ sono ortogonali?`,
+ h:[R`$\|t\|^2=\langle t,t\rangle=\int_{-1}^1t^2dt$.`,R`Una funzione dispari integrata su $[-1,1]$ dà $0$.`],
+ s:R`$\|t\|^2=\left[\frac{t^3}3\right]_{-1}^1=\frac23$. $\langle1,t\rangle=\int_{-1}^1t\,dt=0$: sì, ortogonali.`,a:{k:'num',v:2/3}},
+// ===== L12
+{t:'gs',l:1,q:R`Gram-Schmidt su $\mathbf v_1=(1,1,0)$, $\mathbf v_2=(1,0,1)$. Trova $\mathbf w_2$ (va bene qualunque multiplo).`,
+ h:[R`$\mathbf w_1=\mathbf v_1$, $\ \mathbf w_2=\mathbf v_2-\dfrac{\langle\mathbf v_2,\mathbf w_1\rangle}{\|\mathbf w_1\|^2}\mathbf w_1$.`],
+ s:R`$\mathbf w_2=(1,0,1)-\frac12(1,1,0)=\left(\frac12,-\frac12,1\right)\leadsto(1,-1,2)$. Controllo: $(1,-1,2)\cdot(1,1,0)=0$ ✓. Base ortonormale: $\frac1{\sqrt2}(1,1,0)$, $\frac1{\sqrt6}(1,-1,2)$.`,a:{k:'dir',v:[1,-1,2]}},
+{t:'gs',l:2,q:R`Gram-Schmidt su $(1,2,2)$, $(2,4,4)$, $(0,1,0)$. Quanti vettori non nulli escono?`,
+ h:[R`Il secondo è multiplo del primo: cosa succede al suo $\mathbf w_2$?`],
+ s:R`$\mathbf w_2=(2,4,4)-\frac{18}{9}(1,2,2)=\mathbf 0$: si scarta. $\mathbf w_3=(0,1,0)-\frac29(1,2,2)=\frac19(-2,5,-4)$. Escono <b>2</b> vettori: lo span ha dimensione 2.`,a:{k:'num',v:2}},
+{t:'gs',l:1,q:R`$Q=\frac13\begin{bmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{bmatrix}$ è ortogonale?`,
+ h:[R`Controlla che le colonne abbiano norma 1 e siano a due a due perpendicolari.`],
+ s:R`Norme: $\frac{4+4+1}9=1$ per ogni colonna. Prodotti: $-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$. <b>Sì</b>: $Q^{-1}=Q^T$.`,a:{k:'mc',o:['Sì','No'],c:0}},
+{t:'gs',l:1,q:R`Per quale $a$ la matrice $\begin{bmatrix}1&a\\2&1\end{bmatrix}$ è ortogonalmente diagonalizzabile?`,
+ h:[R`Teorema spettrale: ortogonalmente diagonalizzabile $\iff$ simmetrica.`],
+ s:R`Serve $A^T=A$: $a=2$. Per $a\ne2$ può essere diagonalizzabile, ma non con una base ortonormale.`,a:{k:'num',v:2}},
+{t:'gs',l:2,q:R`$A=\begin{bmatrix}1&2&0\\2&1&0\\0&0&3\end{bmatrix}$. Trova un generatore dell'autospazio dell'autovalore <b>negativo</b>.`,
+ h:[R`Blocco $2\times2$ in alto: autovalori di $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ sono $1\pm2$.`,R`L'altro autospazio è il complemento ortogonale: non serve risolverlo.`],
+ s:R`$p_A(\lambda)=(3-\lambda)\big((1-\lambda)^2-4\big)$, autovalori $-1,3,3$. $\lambda=-1$: $2x+2y=0$, $z=0$ ⇒ $W_{-1}=\mathrm{span}\{(1,-1,0)\}$. $W_3=W_{-1}^\perp=\mathrm{span}\{(1,1,0),(0,0,1)\}$ (già ortogonali). $Q=\left[\tfrac{1}{\sqrt2}(1,-1,0)\,|\,\tfrac1{\sqrt2}(1,1,0)\,|\,(0,0,1)\right]$, $D=\mathrm{diag}(-1,3,3)$.`,a:{k:'dir',v:[1,-1,0]}},
+{t:'gs',l:2,q:R`Diagonalizza ortogonalmente $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: scrivi $Q$ e $D$ (autovalori in ordine crescente). Quanto vale $q_{11}q_{21}$?`,
+ h:[R`Autovalori: traccia 4, determinante 3.`,R`Normalizza gli autovettori.`],
+ s:R`$\lambda=1$: $(1,-1)$; $\lambda=3$: $(1,1)$. $Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix}$, $D=\mathrm{diag}(1,3)$. $q_{11}q_{21}=\frac1{\sqrt2}\cdot\left(-\frac1{\sqrt2}\right)=-\frac12$ (il segno cambia se scegli $-\mathbf u_1$: anche $+\frac12$ è accettabile).`,a:{k:'num',v:[-.5,.5]}},
+// ===== 12bis-tres
+{t:'fq',l:1,q:R`Matrice simmetrica di $Q=3x^2-4xy+y^2$ e segno di $Q$.`,
+ h:[R`Fuori diagonale va la <b>metà</b> del coefficiente di $xy$.`,R`Caso $2\times2$: $\det A<0\Rightarrow$ indefinita.`],
+ s:R`$A=\begin{bmatrix}3&-2\\-2&1\end{bmatrix}$, $\det A=3-4=-1<0$: <b>indefinita</b>. Verifica: $Q(1,0)=3>0$, $Q(1,1)=0$, $Q(1,2)=3-8+4=-1<0$.`,
+ a:{k:'mc',o:['definita positiva','definita negativa','semidefinita','indefinita'],c:3}},
+{t:'fq',l:1,q:R`$Q=2x^2+2y^2+2z^2+2xy+2yz$. Che segno ha?`,
+ h:[R`$A=\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}$. Usa Sylvester.`],
+ s:R`$\Delta_1=2$, $\Delta_2=3$, $\Delta_3=2(4-1)-1(2-0)=4$. Tutti positivi: <b>definita positiva</b>.`,
+ a:{k:'mc',o:['definita positiva','definita negativa','semidefinita','indefinita'],c:0}},
+{t:'fq',l:2,q:R`$Q=-x^2-2y^2-3z^2+2xz$. Che segno ha?`,
+ h:[R`$A=\begin{bmatrix}-1&0&1\\0&-2&0\\1&0&-3\end{bmatrix}$.`,R`Definita negativa: segni alternati $-,+,-$.`],
+ s:R`$\Delta_1=-1$, $\Delta_2=2$, $\Delta_3=-2\cdot\det\begin{bmatrix}-1&1\\1&-3\end{bmatrix}=-2\cdot2=-4$. Segni $-,+,-$: <b>definita negativa</b>.`,
+ a:{k:'mc',o:['definita positiva','definita negativa','semidefinita','indefinita'],c:1}},
+{t:'fq',l:2,q:R`$Q=x^2+2xy+y^2+z^2$. I minori di testa sono $1,0,0$. Che segno ha?`,
+ h:[R`Con un $\Delta_k=0$ Sylvester non decide: guarda gli autovalori o completa il quadrato.`],
+ s:R`$Q=(x+y)^2+z^2\ge0$, e $Q(1,-1,0)=0$. Autovalori $0,2,1$. <b>Semidefinita positiva</b> (non definita).`,
+ a:{k:'mc',o:['definita positiva','semidefinita positiva','indefinita','Sylvester dice indefinita'],c:1}},
+{t:'fq',l:2,q:R`Per quali $k$ la forma $Q=x^2+2kxy+4y^2$ è definita positiva?`,
+ h:[R`$A=\begin{bmatrix}1&k\\k&4\end{bmatrix}$: servono $a_{11}>0$ e $\det A>0$.`],
+ s:R`$a_{11}=1>0$; $\det A=4-k^2>0\iff|k|<2$. Per $k=\pm2$ semidefinita: $Q=(x\pm2y)^2$.`,
+ a:{k:'mc',o:['$|k|<2$','$k<2$','$|k|\le2$','per ogni $k$'],c:0}},
+{t:'fq',l:3,q:R`Quale autovalore minimo ha la forma $Q=x^2+y^2+z^2+2xy+2yz+2xz$ (ovvero $(x+y+z)^2$)?`,
+ h:[R`$A$ è la matrice di tutti 1: rango 1, traccia 3.`],
+ s:R`Rango 1 ⇒ autovalore $0$ con molteplicità 2; l'altro è la traccia, $3$. Minimo: $0$. Semidefinita positiva, nulla sul piano $x+y+z=0$.`,a:{k:'num',v:0}},
+// ===== L14
+{t:'iso',l:1,q:R`$\begin{bmatrix}3/5&4/5\\4/5&-3/5\end{bmatrix}$ è…`,
+ h:[R`Colonne ortonormali? Poi guarda il segno del determinante.`],
+ s:R`Colonne di norma 1 e perpendicolari ($\frac{12}{25}-\frac{12}{25}=0$): isometria. $\det=-\frac9{25}-\frac{16}{25}=-1$: inverte l'orientazione, è una <b>riflessione</b>.`,
+ a:{k:'mc',o:['rotazione','riflessione','non è un\'isometria'],c:1}},
+{t:'iso',l:1,q:R`$\begin{bmatrix}1&1\\0&1\end{bmatrix}$ ha determinante 1. È un'isometria?`,
+ h:[R`Calcola la lunghezza dell'immagine di $(0,1)$.`],
+ s:R`$(0,1)\mapsto(1,1)$, lungo $\sqrt2\ne1$. <b>No</b>: $\det=\pm1$ è necessario ma non sufficiente.`,a:{k:'mc',o:['Sì','No'],c:1}},
+{t:'iso',l:1,q:R`La base $\{(0,1,0),(1,0,0),(0,0,1)\}$ ha la stessa orientazione della base canonica?`,
+ h:[R`Segno del determinante della matrice con i vettori in colonna.`],
+ s:R`È uno scambio di due vettori: $\det=-1$. <b>No</b>, orientazione opposta.`,a:{k:'mc',o:['Sì','No'],c:1}},
+{t:'iso',l:1,q:R`$W:\ x+2y-z=0$ in $\mathbb R^3$. Trova un generatore di $W^\perp$.`,
+ h:[R`$W=\ker A\Rightarrow W^\perp=\mathrm{Row}(A)$.`],
+ s:R`I coefficienti: $W^\perp=\mathrm{span}\{(1,2,-1)\}$. $\dim W^\perp=3-2=1$ ✓.`,a:{k:'dir',v:[1,2,-1]}},
+{t:'iso',l:2,q:R`$W=\mathrm{span}\{(1,0,1,0),(0,1,0,1)\}\subset\mathbb R^4$. Quanto vale $\dim W^\perp$? Trova anche una base.`,
+ h:[R`Generatori di $W$ in riga ⇒ equazioni di $W^\perp$.`],
+ s:R`$W^\perp:\ x+z=0,\ y+w=0$. Base: $(1,0,-1,0)$, $(0,1,0,-1)$. $\dim W^\perp=4-2=2$.`,a:{k:'num',v:2}},
+{t:'iso',l:1,q:R`$(1,2,3)\times(0,1,1)=\ ?$`,
+ h:[R`Forma ciclica: $(y_1z_2-z_1y_2,\ z_1x_2-x_1z_2,\ x_1y_2-y_1x_2)$.`],
+ s:R`$(2\cdot1-3\cdot1,\ 3\cdot0-1\cdot1,\ 1\cdot1-2\cdot0)=(-1,-1,1)$. Controllo: $\perp$ a entrambi: $-1-2+3=0$, $0-1+1=0$ ✓.`,a:{k:'vec',v:[-1,-1,1]}},
+{t:'iso',l:2,q:R`Area del triangolo di vertici $A=(1,0,0)$, $B=(0,1,0)$, $C=(0,0,1)$.`,
+ h:[R`$\frac12\|\overrightarrow{AB}\times\overrightarrow{AC}\|$.`],
+ s:R`$\overrightarrow{AB}=(-1,1,0)$, $\overrightarrow{AC}=(-1,0,1)$, prodotto $(1,1,1)$. Area $=\frac{\sqrt3}2$.`,a:{k:'num',v:Math.sqrt(3)/2}},
+{t:'iso',l:2,q:R`Piano per $P=(1,0,2)$ che contiene le direzioni $(1,1,0)$ e $(0,1,1)$: scrivi il vettore normale.`,
+ h:[R`Normale = prodotto vettoriale delle direzioni.`],
+ s:R`$(1,1,0)\times(0,1,1)=(1,-1,1)$. Piano: $x-y+z=3$ (passa per $P$: $1-0+2=3$ ✓).`,a:{k:'dir',v:[1,-1,1]}},
+// ===== Distanze
+{t:'dist',l:1,q:R`Distanza di $P=(1,1,1)$ dal piano $2x-y+2z=6$.`,
+ h:[R`$\dfrac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$: è l'algoritmo con $H=\mathrm{span}\{(a,b,c)\}$.`],
+ s:R`$\frac{|2-1+2-6|}{3}=1$.`,a:{k:'num',v:1}},
+{t:'dist',l:1,q:R`Distanza tra i piani paralleli $x+y+z=1$ e $x+y+z=4$.`,
+ h:[R`Prendi un punto sul primo e calcola la distanza dal secondo.`],
+ s:R`$A_0=(1,0,0)$: $\frac{|1-4|}{\sqrt3}=\sqrt3$.`,a:{k:'num',v:Math.sqrt(3)}},
+{t:'dist',l:2,q:R`Distanza di $P=(2,0,1)$ dalla retta $\ell:\ t(1,1,0)$.`,
+ h:[R`Proietta $\mathbf v=\overrightarrow{OP}$ sulla direzione e togli: resta la parte perpendicolare.`],
+ s:R`$\mathrm{proj}=\frac{2}{2}(1,1,0)=(1,1,0)$; $\mathbf v_0=(2,0,1)-(1,1,0)=(1,-1,1)$; distanza $\sqrt3$.`,a:{k:'num',v:Math.sqrt(3)}},
+{t:'dist',l:2,q:R`Distanza tra le rette $r:\ (1,0,0)+t(1,1,0)$ e $s:\ (0,0,2)+u(0,1,1)$.`,
+ h:[R`Controlla che siano sghembe: $\det[\mathbf u_1|\mathbf u_2|\mathbf v]\ne0$.`,R`$H=\mathrm{span}\{\mathbf u_1\times\mathbf u_2\}$, distanza $\frac{|\langle\mathbf v,\mathbf n\rangle|}{\|\mathbf n\|}$.`],
+ s:R`$\mathbf n=(1,1,0)\times(0,1,1)=(1,-1,1)$, $\mathbf v=(0,0,2)-(1,0,0)=(-1,0,2)$, $\langle\mathbf v,\mathbf n\rangle=1\ne0$ (sghembe). Distanza $\frac1{\sqrt3}$.`,a:{k:'num',v:1/Math.sqrt(3)}},
+{t:'dist',l:2,q:R`Punto del piano $x+y+z=0$ più vicino a $P=(3,1,1)$.`,
+ h:[R`Togli da $P$ la sua componente lungo la normale.`],
+ s:R`$\frac{\langle P,(1,1,1)\rangle}{3}=\frac53$. Piede $=P-\frac53(1,1,1)=\left(\frac43,-\frac23,-\frac23\right)$. Controllo: somma $0$ ✓. Distanza $\frac5{\sqrt3}$.`,a:{k:'vec',v:[4/3,-2/3,-2/3]}},
+{t:'dist',l:3,q:R`Rette $r:\ (0,0,0)+t(1,0,0)$, $s:\ (0,1,1)+u(0,1,0)$. Trova il punto $A\in r$ più vicino a $s$.`,
+ h:[R`$\mathbf n=\mathbf u_1\times\mathbf u_2$, $\mathbf v_0$ = proiezione di $\mathbf v$ su $\mathbf n$, poi $\mathbf v-\mathbf v_0=\mathbf v_U+\mathbf v_W$.`,R`$A=A_0+\mathbf v_U$, $B=B_0-\mathbf v_W$.`],
+ s:R`$\mathbf n=(0,0,1)$, $\mathbf v=(0,1,1)$, $\mathbf v_0=(0,0,1)$ (distanza 1). $\mathbf v-\mathbf v_0=(0,1,0)=0\cdot(1,0,0)+1\cdot(0,1,0)$: $\mathbf v_U=\mathbf 0$, $\mathbf v_W=(0,1,0)$. $A=(0,0,0)$, $B=(0,1,1)-(0,1,0)=(0,0,1)$. $\overrightarrow{AB}=\mathbf v_0$ ✓.`,a:{k:'vec',v:[0,0,0]}},
+{t:'dist',l:2,q:R`Matrice $P$ della proiezione ortogonale su $\mathrm{span}\{(1,1,0)\}$. Quanto vale $p_{12}$?`,
+ h:[R`$P=\dfrac{\mathbf x_0\mathbf x_0^T}{\|\mathbf x_0\|^2}$ (colonna × riga).`],
+ s:R`$P=\frac12\begin{bmatrix}1&1&0\\1&1&0\\0&0&0\end{bmatrix}$, $p_{12}=\frac12$. Rango 1, $P^2=P$.`,a:{k:'num',v:.5}},
+{t:'dist',l:3,q:R`Matrice della proiezione sul piano $W:\ x+y+z=0$. Quanto vale $p_{11}$?`,
+ h:[R`Scorciatoia: $P_W=I-P_{W^\perp}$ con $W^\perp=\mathrm{span}\{(1,1,1)\}$.`],
+ s:R`$P_{W^\perp}=\frac13\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}$, $P_W=\frac13\begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix}$, $p_{11}=\frac23$. Traccia $=2=\dim W$ ✓.`,a:{k:'num',v:2/3}},
+// ===== L15
+{t:'qd',l:1,q:R`Centro della conica $x^2+4y^2-4x+8y+4=0$.`,
+ h:[R`Completa i quadrati, oppure risolvi $A\mathbf x_0=-\mathbf b$ con $\mathbf b=(-2,4)$.`],
+ s:R`$(x-2)^2+4(y+1)^2=4$: centro $(2,-1)$, ellisse $\frac{(x-2)^2}{4}+(y+1)^2=1$ con semiassi $2$ e $1$.`,a:{k:'vec',v:[2,-1]}},
+{t:'qd',l:1,q:R`$x^2-y^2+2x+4y=0$ è…`,
+ h:[R`$\det A=-1<0$. Calcola $\tilde c=p(\mathbf x_0)$.`],
+ s:R`$(x+1)^2-(y-2)^2+3=0$: centro $(-1,2)$, $\tilde c=3\ne0$: <b>iperbole</b>.`,
+ a:{k:'mc',o:['ellisse','iperbole','parabola','due rette incidenti'],c:1}},
+{t:'qd',l:2,q:R`$5x^2+4xy+2y^2=6$. Lunghezza del semiasse maggiore?`,
+ h:[R`$A=\begin{bmatrix}5&2\\2&2\end{bmatrix}$: traccia 7, determinante 6.`,R`Semiasse $=\sqrt{|\tilde c/\lambda_i|}$: autovalore più piccolo, semiasse più lungo.`],
+ s:R`$\lambda=1,6$. Forma metrica $z_1^2+6z_2^2=6$: semiassi $\sqrt6$ (lungo $\frac1{\sqrt5}(1,-2)$, autovettore di $1$) e $1$ (lungo $\frac1{\sqrt5}(2,1)$).`,a:{k:'num',v:Math.sqrt(6)}},
+{t:'qd',l:2,q:R`$x^2+2xy+y^2+2x-2y=0$ è…`,
+ h:[R`$\det A=0$. Il sistema $A\mathbf x_0=-\mathbf b$ ha soluzioni?`],
+ s:R`$A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$, $\mathbf b=(1,-1)$: $x+y=-1$ e $x+y=1$, impossibile. Nessun centro: <b>parabola</b>.`,
+ a:{k:'mc',o:['ellisse','iperbole','parabola','due rette parallele'],c:2}},
+{t:'qd',l:2,q:R`$x^2+2xy+y^2-1=0$ è…`,
+ h:[R`Riconosci un quadrato.`],
+ s:R`$(x+y)^2=1$: le rette parallele $x+y=1$ e $x+y=-1$ (caso IIa, infiniti centri sulla retta $x+y=0$).`,
+ a:{k:'mc',o:['parabola','due rette parallele','due rette incidenti','vuota'],c:1}},
+{t:'qd',l:1,q:R`$x^2+ky^2=1$ con $k<0$ è…`,
+ h:[R`Autovalori $1$ e $k$: che segni hanno?`],
+ s:R`Autovalori di segno opposto, $\tilde c=-1\ne0$: <b>iperbole</b>. ($k>0$: ellisse; $k=0$: rette $x=\pm1$.)`,
+ a:{k:'mc',o:['ellisse','iperbole','parabola','vuota'],c:1}},
+{t:'qd',l:1,q:R`$x^2+y^2+xy+1=0$ è…`,
+ h:[R`Parte quadratica definita positiva, termine noto positivo.`],
+ s:R`Autovalori $\frac12,\frac32>0$ e $\tilde c=1>0$: tutto positivo, <b>vuota</b> (caso Ia).`,
+ a:{k:'mc',o:['ellisse','punto','vuota','iperbole'],c:2}},
+{t:'qd',l:3,q:R`Ellissoide $4x^2+9y^2+36z^2=36$: lunghezza del semiasse più corto?`,
+ h:[R`Dividi per 36.`],
+ s:R`$\frac{x^2}{9}+\frac{y^2}{4}+\frac{z^2}{1}=1$: semiassi $3,2,1$. Il più corto è $1$, lungo l'asse $z$ (autovalore più grande, $36$).`,a:{k:'num',v:1}},
+{t:'qd',l:3,q:R`Vertice della parabola $y=x^2-4x+1$ scritta come quadrica: $x^2-4x-y+1=0$.`,
+ h:[R`Completa il quadrato in $x$.`],
+ s:R`$(x-2)^2=y+3$: vertice $(2,-3)$, asse $x=2$.`,a:{k:'vec',v:[2,-3]}}
+];
+
+// ---------- generatori ----------
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v;};
+const fm=v=>Number.isInteger(v)?String(v):(+v.toFixed(4)).toString();
+const frac=(n,d)=>{if(d<0){n=-n;d=-d;}const g=(a,b)=>b?g(b,a%b):Math.abs(a),k=g(n,d)||1;n/=k;d/=k;return d===1?String(n):(n<0?'-':'')+R`\tfrac{`+Math.abs(n)+'}{'+d+'}';};
+const poly=(cs,vs)=>{let s='';cs.forEach((c,i)=>{if(!c)return;const a=Math.abs(c),sg=c<0?'-':(s?'+':'');s+=sg+(a===1&&vs[i]?'':a)+vs[i];});return s||'0';};
+const G={
+ segno:()=>{const a=nz(-4,4),b=ri(-4,4),c=nz(-4,4),d=a*c-b*b;
+  const cl=d<0?3:d===0?2:(a>0?0:1),nm=['definita positiva','definita negativa','semidefinita','indefinita'];
+  return{t:'fq',q:R`Segno di $Q=`+poly([a,2*b,c],['x^2','xy','y^2'])+'$.',h:[R`Matrice: fuori diagonale la metà del coefficiente di $xy$. Poi $\det A$ e $a_{11}$.`],
+   s:R`$A=\begin{bmatrix}${a}&${b}\\${b}&${c}\end{bmatrix}$, $\det A=${d}$`.replace(/\$\{(\w)\}/g,(m,k)=>({a,b,c,d})[k])+(d<0?': indefinita.':d===0?': semidefinita (un autovalore nullo).':R`, $a_{11}=`+a+'$: '+nm[cl]+'.'),
+   a:{k:'mc',o:nm,c:cl}};},
+ cross:()=>{const u=[0,0,0].map(()=>ri(-3,3)),v=[0,0,0].map(()=>ri(-3,3)),w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  return{t:'iso',q:R`$(`+u+R`)\times(`+v+')=\\ ?$',h:[R`$(y_1z_2-z_1y_2,\ z_1x_2-x_1z_2,\ x_1y_2-y_1x_2)$`],
+   s:'$('+w+R`)$. Controllo: $\langle\mathbf w,\mathbf u\rangle=`+(w[0]*u[0]+w[1]*u[1]+w[2]*u[2])+R`$, $\langle\mathbf w,\mathbf v\rangle=`+(w[0]*v[0]+w[1]*v[1]+w[2]*v[2])+'$.',a:{k:'vec',v:w}};},
+ proj:()=>{const v=[0,0,0].map(()=>ri(-3,3)),w=[nz(-2,2),ri(-2,2),ri(-2,2)],vw=v[0]*w[0]+v[1]*w[1]+v[2]*w[2],ww=w[0]**2+w[1]**2+w[2]**2;
+  return{t:'ps',q:R`Proiezione di $\mathbf v=(`+v+R`)$ sulla retta di $\mathbf w=(`+w+')$.',h:[R`$\dfrac{\langle\mathbf v,\mathbf w\rangle}{\|\mathbf w\|^2}\mathbf w$`],
+   s:R`$\langle\mathbf v,\mathbf w\rangle=`+vw+R`$, $\|\mathbf w\|^2=`+ww+R`$, coefficiente $`+frac(vw,ww)+R`$, proiezione $\left(`+w.map(x=>frac(vw*x,ww)).join(',')+R`\right)$.`,a:{k:'vec',v:w.map(x=>vw*x/ww)}};},
+ dpp:()=>{const N=[[1,2,2],[2,1,2],[2,-1,2],[0,3,4],[1,0,0],[2,-2,1],[1,1,1]],n=N[ri(0,N.length-1)],P=[0,0,0].map(()=>ri(-3,3)),d=ri(-6,6),
+  nn=Math.hypot(...n),num=n[0]*P[0]+n[1]*P[1]+n[2]*P[2]-d;
+  return{t:'dist',q:R`Distanza di $P=(`+P+R`)$ dal piano $`+poly(n,['x','y','z'])+'='+d+'$.',h:[R`$\dfrac{|\langle P,\mathbf n\rangle-d|}{\|\mathbf n\|}$`],
+   s:R`$\frac{|`+num+'|}{'+(Number.isInteger(nn)?nn:R`\sqrt{`+(nn*nn).toFixed(0)+'}')+'}='+(Number.isInteger(nn)?frac(Math.abs(num),nn):fm(Math.abs(num)/nn))+'$.',a:{k:'num',v:Math.abs(num)/nn}};},
+ conica:()=>{const p=nz(-3,3),q=ri(-3,3),h=ri(-3,3),k=ri(-3,3),r=ri(-4,4);
+  // p(x-h)^2+q(y-k)^2=r  -> p x^2 + q y^2 -2ph x -2qk y + (ph^2+qk^2-r)=0
+  const cs=[p,q,-2*p*h,-2*q*k,p*h*h+q*k*k-r];let c,nm=['ellisse','iperbole','parabola','due rette','un punto','vuota'];
+  if(q===0)c=r/p>0?3:r===0?3:5;else if(p*q<0)c=r?1:3;else c=r===0?4:(r*p>0?0:5);
+  let eq=poly(cs.slice(0,4),['x^2','y^2','x','y']);eq+=(cs[4]>0?'+':cs[4]<0?'-':'')+(cs[4]?Math.abs(cs[4]):'');
+  return{t:'qd',q:'Che cosa è $'+eq+'=0$?',h:['Completa i quadrati in $x$ e in $y$.'],
+   s:'$'+poly([p],[R`(x`+(h?(h>0?'-':'+')+Math.abs(h):'')+')^2'])+(q?(q>0?'+':'-')+(Math.abs(q)===1?'':Math.abs(q))+'(y'+(k?(k>0?'-':'+')+Math.abs(k):'')+')^2':'')+'='+r+'$: <b>'+nm[c]+'</b>'+(q===0?' (in $y$ non c\'è quadrato né termine lineare: rette parallele o vuota).':'.'),
+   a:{k:'mc',o:nm,c}};}
+};
+const GN={segno:'Segno di una forma 2×2',cross:'Prodotto vettoriale',proj:'Proiezione su una retta',dpp:'Distanza punto–piano',conica:'Che conica è?'};
+
+// ---------- verifica risposte ----------
+function parse(str){
+  let s=str.trim().replace(/√\s*(\d+(?:\.\d+)?)/g,'sqrt($1)').replace(/√/g,'sqrt');
+  if(/^[\[(].*,.*[\])]$/.test(s))s=s.slice(1,-1); // toglie le parentesi esterne di un vettore
+  const parts=[];let dep=0,cur='';for(const ch of s){if(ch==='(')dep++;if(ch===')')dep--;if((ch===','||ch===';')&&!dep){parts.push(cur);cur='';}else cur+=ch;}parts.push(cur);
+  return parts.map(p=>{p=p.trim();if(!/^[0-9+\-*/().\s^a-z]*$/i.test(p)||p.replace(/sqrt|pi/gi,'').match(/[a-z]/i)||!p)return NaN;
+    try{return Function('"use strict";return('+p.replace(/sqrt/gi,'Math.sqrt').replace(/pi/gi,'Math.PI').replace(/\^/g,'**')+')')();}catch(e){return NaN;}});
+}
+const close=(a,b)=>Math.abs(a-b)<=2e-3*Math.max(1,Math.abs(b));
+function check(a,str){const x=parse(str);if(x.some(isNaN))return null;
+  if(a.k==='num')return x.length===1&&[].concat(a.v).some(v=>close(x[0],v));
+  if(a.k==='vec')return x.length===a.v.length&&x.every((v,i)=>close(v,a.v[i]));
+  if(a.k==='dir'){if(x.length!==a.v.length||x.every(v=>Math.abs(v)<1e-9))return false;const i=a.v.findIndex(v=>v),r=x[i]/a.v[i];return !!r&&x.every((v,j)=>close(v,r*a.v[j]));}}
+
+// ---------- rendering ----------
+const $=id=>document.getElementById(id),RM=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('gal-es-1115')||'[]'));}catch(e){}
+const save=()=>{try{localStorage.setItem('gal-es-1115',JSON.stringify([...done]));}catch(e){}};
+E.forEach((e,i)=>e.id='e'+i);
+const ansHtml=e=>!e.a?'<div class="hint">Esercizio di scrittura: confronta con la soluzione.</div>':
+ e.a.k==='mc'?`<div class="opts">${e.a.o.map((o,j)=>`<button class="b" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`:
+ `<div class="ans"><input aria-label="Risposta" placeholder="${e.a.k==='num'?'es. 3/2, sqrt(3), 2*sqrt(6)':'es. (1, -1, 2)  ·  frazioni e sqrt ammessi'}${e.a.k==='dir'?'  (va bene un multiplo)':''}"><button class="b pri">Verifica</button></div><div class="fb" aria-live="polite"></div>`;
+function card(e,n,gen){const d=document.createElement('div');d.className='card'+(done.has(e.id)?' done':'');
+  d.innerHTML=`<div class="head"><span class="tag">${gen?'Allenamento':'Esercizio '+n}</span><span class="lv">${gen?'':'●'.repeat(e.l)+'○'.repeat(3-e.l)}</span></div>
+  <div class="q">${e.q}</div>${ansHtml(e)}
+  ${e.h.map((h,i)=>`<details><summary>Suggerimento ${e.h.length>1?i+1:''}</summary><div>${h}</div></details>`).join('')}
+  <details class="sol"><summary>Soluzione</summary><div>${e.s}</div></details>
+  <div class="foot">${gen?'<button class="b nx">Nuovo esercizio ↻</button>':`<button class="b mk">${done.has(e.id)?'✓ Fatto':'Segna come fatto'}</button>`}</div>`;
+  const fb=d.querySelector('.fb'),ok=()=>{if(!gen){done.add(e.id);save();d.classList.add('done');d.querySelector('.mk').textContent='✓ Fatto';prog();}};
+  if(e.a&&e.a.k==='mc')d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const r=+b.dataset.j===e.a.c;
+    d.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(r?'right':'wrong');
+    fb.className='fb '+(r?'ok':'no');fb.textContent=r?'Giusto!':'No: riprova o apri un suggerimento.';if(r)ok();});
+  else if(e.a){const inp=d.querySelector('input'),go=()=>{const r=check(e.a,inp.value);fb.className='fb '+(r?'ok':'no');
+    fb.textContent=r===null?'Non riesco a leggere la risposta: usa numeri, frazioni, sqrt(…), pi e virgole tra le componenti.':r?'Giusto!':'Non torna: ricontrolla i conti.';if(r)ok();};
+    d.querySelector('.pri').onclick=go;inp.onkeydown=k=>{if(k.key==='Enter')go();};}
+  const mk=d.querySelector('.mk');if(mk)mk.onclick=()=>{if(done.has(e.id)){done.delete(e.id);d.classList.remove('done');mk.textContent='Segna come fatto';}else{done.add(e.id);d.classList.add('done');mk.textContent='✓ Fatto';}save();prog();};
+  RM(d);return d;}
+function prog(){$('pb').style.width=done.size/E.length*100+'%';$('pt').textContent=`${done.size} di ${E.length} esercizi fatti`;
+  document.querySelectorAll('nav button[data-t]').forEach(b=>{const t=b.dataset.t;if(T[t])b.querySelector('span').textContent=E.filter(e=>e.t===t&&done.has(e.id)).length+'/'+E.filter(e=>e.t===t).length;});}
+function show(t){const m=$('main');m.innerHTML='';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='home'){m.innerHTML=`<h2>Esercizi lezioni 11–15</h2><p class="lead">Per capire, non solo per fare i conti.</p>
+   <div class="card intro"><b>Come usarla</b><ul><li>Prova da solo. Se ti blocchi apri <b>un</b> suggerimento, poi riprova.</li>
+   <li>Scrivi la risposta: frazioni (<code>2/3</code>), radici (<code>sqrt(3)</code> o <code>√3</code>), vettori con virgole (<code>(1,-1,2)</code>). Si accettano decimali con 3 cifre.</li>
+   <li>Leggi sempre la soluzione, anche se hai fatto giusto: spesso c'è un controllo o una scorciatoia.</li>
+   <li>● facile · ●● da esame · ●●● ragionamento in più. I progressi restano salvati in questo browser.</li>
+   <li><b>Allenamento</b>: esercizi generati a caso, infiniti.</li></ul></div>
+   <div class="card"><b>Argomenti</b><table>${Object.entries(T).map(([k,v])=>`<tr><td><a href="#${k}" style="color:var(--acc)">${v}</a></td><td>${E.filter(e=>e.t===k).length} esercizi</td></tr>`).join('')}</table>
+   <div class="hint">Teoria: pagina interattiva "Lezioni 11-14 — …" e note in <i>Teoria/</i>.</div></div>`;RM(m);}
+  else if(t==='gen'){m.innerHTML='<h2>Allenamento</h2><p class="lead">Esercizi casuali: premi "Nuovo esercizio" quante volte vuoi.</p>';
+   Object.keys(G).forEach(k=>{const w=document.createElement('div');m.appendChild(w);const h=document.createElement('h3');h.textContent=GN[k];h.style.font='800 1.15rem var(--fd)';
+     const put=()=>{w.innerHTML='';w.appendChild(h);const c=card(G[k](),0,true);c.querySelector('.nx').onclick=put;w.appendChild(c);};put();});}
+  else{m.innerHTML=`<h2>${T[t]}</h2><p class="lead">${E.filter(e=>e.t===t).length} esercizi, dal più facile.</p>`;
+   E.filter(e=>e.t===t).sort((a,b)=>a.l-b.l).forEach((e,i)=>m.appendChild(card(e,i+1)));}
+  history.replaceState(null,'','#'+t);window.scrollTo({top:0});}
+$('nav').innerHTML=`<button data-t="home">Inizio<span></span></button>`+Object.entries(T).map(([k,v])=>`<button data-t="${k}">${v.split(' · ').pop()}<span></span></button>`).join('')+`<button data-t="gen">Allenamento ↻<span>∞</span></button>`;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==document.querySelector('nav button.on')?.dataset.t)show(h);});
+addEventListener('load',()=>{RM(document.querySelector('aside'));prog();const h=location.hash.slice(1);show(T[h]||h==='gen'?h:'home');});
+
+// ---------- autoverifica (console) ----------
+console.assert(check({k:'num',v:Math.sqrt(3)/2},'sqrt(3)/2')&&check({k:'num',v:Math.sqrt(3)/2},'√3/2')&&check({k:'dir',v:[1,-1,2]},'(-2,2,-4)')
+ &&!check({k:'dir',v:[1,-1,2]},'(1,1,2)')&&check({k:'vec',v:[4/3,-2/3,-2/3]},'(4/3, -2/3, -0.667)')&&check({k:'num',v:[-.5,.5]},'1/2')&&check({k:'num',v:2/3},'0.667'),'check() rotto');
+</script>
+</body>
+</html>
