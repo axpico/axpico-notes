@@ -60,6 +60,8 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
     - Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.2 Integrazione per parti (★★)|6.2]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
 20. [[Integrale definito e teorema fondamentale del calcolo integrale|Integrale definito e teorema fondamentale]] (02/12: somme di Riemann, integrabilità, proprietà, media integrale, funzione integrale, teorema fondamentale)
     - Dimostrazioni: [[6.4 Teorema della media integrale (★)|6.4]] · [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]]
+21. [[Calcolo di integrali definiti e integrali impropri|Calcolo di integrali definiti e integrali impropri]] (09/12: dimostrazione del teorema fondamentale, sostituzione e per parti nel definito, aree tra grafici, integrali impropri, $\int\frac1{x^\beta}$, teoremi del confronto)
+    - Dimostrazioni: [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]] · [[6.6 Teorema del confronto per integrali impropri (★)|6.6]]
 
 ## HTML
 - [[1 - Successioni.html|1 - Successioni]]
