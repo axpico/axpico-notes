@@ -117,7 +117,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
+                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -160,7 +160,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
+                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -180,14 +180,23 @@
               "icon": "lucide-info",
               "title": "File properties"
             }
+          },
+          {
+            "id": "af0c6e0389157dab",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 260.01171875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -205,7 +214,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "451c54435fd5792f",
+  "active": "af0c6e0389157dab",
   "lastOpenFiles": [
     "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
     "Excalidraw/Drawing 2026-12-05 15.06.20.excalidraw.md",
