@@ -8,15 +8,13 @@
         "type": "tabs",
         "children": [
           {
-            "id": "451c54435fd5792f",
+            "id": "0f0996e53219838f",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-09 09.28.24.excalidraw"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -98,7 +96,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -117,7 +114,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -160,7 +156,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -174,9 +169,7 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md"
-              },
+              "state": {},
               "icon": "lucide-info",
               "title": "File properties"
             }
@@ -214,13 +207,13 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "451c54435fd5792f",
+  "active": "0f0996e53219838f",
   "lastOpenFiles": [
+    "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
     "Politecnico/Analisi 1/Indice.md.tmp.201424.40c77022b65d",
     "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md.tmp.201424.da8bf4753e21",
     "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md",
     "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md.tmp.201424.0b2fbeafb708",
-    "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
     "Excalidraw/Drawing 2026-12-05 15.06.20.excalidraw.md",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
@@ -235,7 +228,6 @@
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md.tmp.368853.b51c86d9c74e",
     "Politecnico/Geometria e Algebra Lineare/Teoria/sedKpHbnj",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Quadriche e coniche — forme canoniche e classificazione.md",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Quadriche e coniche — forme canoniche e classificazione.md.tmp.368853.2bed7e49dd37",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Distanza tra sottospazi affini e proiezioni ortogonali.md",
     "Excalidraw/Drawing 2026-12-02 15.41.32.excalidraw.md",
     "Excalidraw/Drawing 2026-12-02 10.41.40.excalidraw.md",
