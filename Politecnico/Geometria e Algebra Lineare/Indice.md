@@ -90,7 +90,7 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
     - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–15 (sottospazi affini, distanza, punti più vicini, matrice di proiezione, esempi D1–D5)]]
 
 ## 15. Quadriche e coniche (Lezione 15)
-35. [[Quadriche e coniche — forme canoniche e classificazione|Quadriche e coniche — forme canoniche e classificazione]] (centro, forma canonica metrica e affine, classificazione delle coniche, ellissoide, vertice e asse di una parabola)
+35. [[Quadriche e coniche — forme canoniche e classificazione|Quadriche e coniche — forme canoniche e classificazione]] (centro, forma canonica metrica e affine, classificazione delle coniche, ellissoide, vertice e asse di una parabola; parti 2 e 3: classificazione delle quadriche in R³, cilindri, paraboloidi, vertice/asse, piani di simmetria, quadriche di rotazione)
     - HTML interattivo: [[Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html|Lezioni 11–15 (centro, forme canoniche, classificazione coniche, esempi Q1–Q4)]]
 
 ## Formulario (Lezioni 11–15 + distanze)
@@ -131,6 +131,8 @@ Per ogni tappa: prima la **teoria**, poi gli **esercizi** collegati.
 - [[11 Prodotti scalari. Spazi euclidei. Teoremi di Pitagora e di Carnot. Disuguaglianza di C.S.B. Basi ortogonali ed ortonormali.pdf|Lezione 11]]
 - [[12 Ortogonalizzazione di Gram-Schmidt. Matrici ortogonali. Matrici simmetriche. Teorema spettrale.pdf|Lezione 12]]
 - [[15 Quadriche.pdf|Lezione 15 (Quadriche)]]
+- [[15 Quadriche parte 2.pdf|Lezione 15 (Quadriche, parte 2)]]
+- [[15 Quadriche parte 3.pdf|Lezione 15 (Quadriche, parte 3)]]
 - [[DISTANZA (aggiornato).pdf|Distanza tra sottospazi affini]]
 
 ## PDF — Esercizi

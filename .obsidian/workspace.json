@@ -4,47 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "70809eb5a4c779f3",
+        "id": "dcf5309c52412a55",
         "type": "tabs",
         "children": [
           {
-            "id": "0f0996e53219838f",
+            "id": "4bddfe0ce5c43c28",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 3.pdf"
+                "file": "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "15 Quadriche parte 3"
-            }
-          },
-          {
-            "id": "7433108776bf2655",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 2.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "15 Quadriche parte 2"
-            }
-          },
-          {
-            "id": "a8c1e8f23f3e2480",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-12-11 15.21.17.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-11 15.21.17.excalidraw"
+              "icon": "lucide-file",
+              "title": "Calcolo di integrali definiti e integrali impropri"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -235,13 +212,17 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a8c1e8f23f3e2480",
+  "active": "4bddfe0ce5c43c28",
   "lastOpenFiles": [
+    "Politecnico/Analisi 1/Indice.md",
+    "Excalidraw/Drawing 2026-12-11 15.21.17.excalidraw.md",
+    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 2.pdf",
+    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 3.pdf",
+    "Politecnico/Analisi 1/Indice.md.tmp.432002.9ab98a565bea",
+    "Politecnico/Analisi 1/Esercizi/Integrali indefiniti — Esercizi.md",
+    "Politecnico/Analisi 1/Esercizi/Integrali indefiniti — Esercizi.md.tmp.432002.f83e90178b36",
     "Politecnico/Analisi 1/Esami/Vecchi/2025/Appello gennaio 2025-Soluzioni.pdf",
     "Politecnico/Analisi 1/Esami/Vecchi/2025/Novembre 2025.pdf",
-    "Excalidraw/Drawing 2026-12-11 15.21.17.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 3.pdf",
-    "Politecnico/Geometria e Algebra Lineare/PDF lezioni/15 Quadriche parte 2.pdf",
     "Excalidraw/Drawing 2026-12-09 09.28.24.excalidraw.md",
     "Politecnico/Analisi 1/Indice.md.tmp.201424.40c77022b65d",
     "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md.tmp.201424.da8bf4753e21",
@@ -251,9 +232,6 @@
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
     "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html",
     "Politecnico/Geometria e Algebra Lineare/Indice.md",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Lezioni 11-14 — Prodotti scalari, Gram-Schmidt, teorema spettrale, forme quadratiche, isometrie, prodotto vettoriale.html",
-    "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md.tmp.43292.e17567db076f",
-    "Politecnico/Geometria e Algebra Lineare/HTML/Esercizi lezioni 11-15 — prodotti scalari, spettrale, forme quadratiche, isometrie, distanze, quadriche.html.tmp.43292.eacb67ebaa4a",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
     "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",

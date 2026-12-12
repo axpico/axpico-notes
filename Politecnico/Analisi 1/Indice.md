@@ -58,6 +58,7 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
 ## 7. Calcolo integrale
 19. [[Integrali indefiniti|Integrali indefiniti]] (30/11: primitive, struttura dell'integrale indefinito, integrali immediati, linearità, sostituzione; 02/12: per parti, funzioni razionali)
     - Dimostrazioni: [[6.1 Struttura dell'integrale indefinito (★)|6.1]] · [[6.2 Integrazione per parti (★★)|6.2]] · [[6.3 Integrazione per sostituzione (★★)|6.3]]
+    - Esercizi: [[Integrali indefiniti — Esercizi|Integrali indefiniti — Esercizi]] (11/12)
 20. [[Integrale definito e teorema fondamentale del calcolo integrale|Integrale definito e teorema fondamentale]] (02/12: somme di Riemann, integrabilità, proprietà, media integrale, funzione integrale, teorema fondamentale)
     - Dimostrazioni: [[6.4 Teorema della media integrale (★)|6.4]] · [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]]
 21. [[Calcolo di integrali definiti e integrali impropri|Calcolo di integrali definiti e integrali impropri]] (09/12: dimostrazione del teorema fondamentale, sostituzione e per parti nel definito, aree tra grafici, integrali impropri, $\int\frac1{x^\beta}$, teoremi del confronto)
