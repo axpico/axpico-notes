@@ -10,6 +10,7 @@ tags:
 Fonte: appunti a mano [[Drawing 2026-12-09 09.28.24.excalidraw|lezione del 09/12]].
 Prerequisiti: [[Integrale definito e teorema fondamentale del calcolo integrale]] (media integrale, funzione integrale), [[Integrali indefiniti]] (sostituzione, per parti), [[Teoremi di Rolle e Lagrange, monotonia]] (funzioni a derivata nulla).
 Dimostrazioni: [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]] · [[6.6 Teorema del confronto per integrali impropri (★)|6.6]]
+Continua in: [[Integrali impropri — confronto asintotico e convergenza assoluta]] (14/12).
 
 ## 0. L'idea in parole povere
 

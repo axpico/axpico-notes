@@ -63,6 +63,7 @@ Formulario (asintotici, limiti notevoli): [[Formulario AM1 - asintotici.pdf|Form
     - Dimostrazioni: [[6.4 Teorema della media integrale (★)|6.4]] · [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]]
 21. [[Calcolo di integrali definiti e integrali impropri|Calcolo di integrali definiti e integrali impropri]] (09/12: dimostrazione del teorema fondamentale, sostituzione e per parti nel definito, aree tra grafici, integrali impropri, $\int\frac1{x^\beta}$, teoremi del confronto)
     - Dimostrazioni: [[6.5 Teorema e formula fondamentale del calcolo integrale (★)|6.5]] · [[6.6 Teorema del confronto per integrali impropri (★)|6.6]]
+22. [[Integrali impropri — confronto asintotico e convergenza assoluta|Integrali impropri — confronto asintotico e convergenza assoluta]] (14/12: confronto asintotico, parte positiva/negativa, convergenza assoluta, criterio integrale per serie, singolarità interna)
 
 ## HTML
 - [[1 - Successioni.html|1 - Successioni]]
