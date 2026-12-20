@@ -23,12 +23,14 @@
             "id": "b25ff8098efb4385",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md"
+                "file": "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-15 14.42.01.excalidraw"
+              "icon": "lucide-file",
+              "title": "Dimostrazioni da sapere"
             }
           }
         ],
@@ -225,9 +227,9 @@
   },
   "active": "b25ff8098efb4385",
   "lastOpenFiles": [
+    "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
     "Politecnico/Analisi 1/Teoria/Integrali impropri — confronto asintotico e convergenza assoluta.md",
     "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md",
-    "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
     "Politecnico/Analisi 1/Dimostrazioni/Seconda parte/Sezione 6 - Calcolo integrale/6.6 Teorema del confronto per integrali impropri (★).md",
     "Politecnico/Analisi 1/Dimostrazioni/Indice Dimostrazioni.md",
     "Politecnico/Analisi 1/Dimostrazioni/Programma di massima e bibliografia.pdf",
