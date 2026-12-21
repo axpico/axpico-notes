@@ -32,9 +32,21 @@
               "icon": "lucide-file",
               "title": "Dimostrazioni da sapere"
             }
+          },
+          {
+            "id": "d10b3be9b523273c",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Excalidraw/Drawing 2026-12-21 09.20.22.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2026-12-21 09.20.22.excalidraw"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -225,8 +237,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "b25ff8098efb4385",
+  "active": "d10b3be9b523273c",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
+    "Excalidraw/Drawing 2026-12-21 09.20.22.excalidraw.md",
     "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
     "Politecnico/Analisi 1/Teoria/Integrali impropri — confronto asintotico e convergenza assoluta.md",
     "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md",
