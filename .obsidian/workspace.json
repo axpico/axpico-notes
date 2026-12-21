@@ -32,21 +32,9 @@
               "icon": "lucide-file",
               "title": "Dimostrazioni da sapere"
             }
-          },
-          {
-            "id": "d10b3be9b523273c",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2026-12-21 09.20.22.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-21 09.20.22.excalidraw"
-            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -237,11 +225,12 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "d10b3be9b523273c",
+  "active": "b25ff8098efb4385",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/Indice.md",
+    "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
     "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
     "Excalidraw/Drawing 2026-12-21 09.20.22.excalidraw.md",
-    "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
     "Politecnico/Analisi 1/Teoria/Integrali impropri — confronto asintotico e convergenza assoluta.md",
     "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md",
     "Politecnico/Analisi 1/Dimostrazioni/Seconda parte/Sezione 6 - Calcolo integrale/6.6 Teorema del confronto per integrali impropri (★).md",
@@ -263,7 +252,6 @@
     "Politecnico/Analisi 1/Teoria/Calcolo di integrali definiti e integrali impropri.md.tmp.201424.0b2fbeafb708",
     "Excalidraw/Drawing 2026-12-05 15.06.20.excalidraw.md",
     "Politecnico/Geometria e Algebra Lineare/Teoria/Formulario lezioni 11-15 e distanze.md",
-    "Politecnico/Geometria e Algebra Lineare/Indice.md",
     "Excalidraw/Drawing 2026-12-04 15.17.21.excalidraw.md",
     "Politecnico/Analisi 1/Esercizi/Esercitazione 04-12 — Taylor, limiti e serie.md",
     "Politecnico/Analisi 1/Teoria/Integrale definito e teorema fondamentale del calcolo integrale.md",
