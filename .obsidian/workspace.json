@@ -8,36 +8,18 @@
         "type": "tabs",
         "children": [
           {
-            "id": "cf611ea3f53a5fca",
+            "id": "8d786a86d639b06a",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md"
+                "file": "Excalidraw/Drawing 2026-12-23 15.30.24.excalidraw.md"
               },
               "icon": "excalidraw-icon",
-              "title": "Drawing 2026-12-14 08.15.56.excalidraw"
-            }
-          },
-          {
-            "id": "b25ff8098efb4385",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Dimostrazioni da sapere"
+              "title": "Drawing 2026-12-23 15.30.24.excalidraw"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -228,14 +210,15 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "b25ff8098efb4385",
+  "active": "8d786a86d639b06a",
   "lastOpenFiles": [
+    "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
+    "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md",
+    "Excalidraw/Drawing 2026-12-23 15.30.24.excalidraw.md",
     "Politecnico/Geometria e Algebra Lineare/Indice.md",
     "Excalidraw/Drawing 2026-12-15 14.42.01.excalidraw.md",
-    "Politecnico/Geometria e Algebra Lineare/Dimostrazioni da sapere.md",
     "Excalidraw/Drawing 2026-12-21 09.20.22.excalidraw.md",
     "Politecnico/Analisi 1/Teoria/Integrali impropri — confronto asintotico e convergenza assoluta.md",
-    "Excalidraw/Drawing 2026-12-14 08.15.56.excalidraw.md",
     "Politecnico/Analisi 1/Dimostrazioni/Seconda parte/Sezione 6 - Calcolo integrale/6.6 Teorema del confronto per integrali impropri (★).md",
     "Politecnico/Analisi 1/Dimostrazioni/Indice Dimostrazioni.md",
     "Politecnico/Analisi 1/Dimostrazioni/Programma di massima e bibliografia.pdf",
